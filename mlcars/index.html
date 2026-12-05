@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Cars 's-Hertogenbosch · Eerlijke occasions in elke prijsklasse</title>
+  <meta name="description" content="ML Cars in 's-Hertogenbosch: betaalbare occasions, eerlijk gepresenteerd. In- en verkoop van alle merken, inkoop aan huis, APK &amp; onderhoud en financiering mogelijk.">
+  <meta property="og:title" content="ML Cars · Eerlijke occasions in 's-Hertogenbosch">
+  <meta property="og:description" content="Betaalbare occasions zonder poespas. Bekijk onze actuele voorraad of laat je auto door ons inkopen — wij komen naar je toe.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/logo-360.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="ML Cars home">
+      <img src="assets/img/logo-360.png" alt="ML Cars logo" width="46" height="46">
+      <span class="brand-naam">ML<em>·</em>CARS</span>
+    </a>
+    <nav class="nav-links" aria-label="Hoofdnavigatie">
+      <a href="occasions.html">Occasions</a>
+      <a href="verkopen.html">Auto verkopen</a>
+      <a href="diensten.html">Diensten</a>
+      <a href="over-ons.html">Over ML Cars</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="tel:0648628559">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        06 48628559
+      </a>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu openen"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Autobedrijf · 's-Hertogenbosch
+          <svg class="swoosh" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 60 -2, 160 -2, 218 6"/></svg>
+        </span>
+        <h1>
+          <span class="regel"><span class="chrome">Eerlijke occasions.</span></span>
+          <span class="regel"><span>Zonder <span class="rood-txt">poespas.</span></span></span>
+        </h1>
+        <p class="lead">Geen gladde showroom, wel auto's die kloppen: compleet met documentatie, keurig onderhouden en voor een prijs die eerlijk is. Van eerste autootje tot werkbus — en is er iets aan de hand met een auto, dan staat het er gewoon bij.</p>
+        <div class="hero-cta">
+          <a class="btn btn-rood" href="occasions.html">
+            Bekijk de voorraad
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="verkopen.html">Auto verkopen? Wij komen naar je toe</a>
+        </div>
+        <div class="hero-feiten">
+          <div class="hero-feit reveal">
+            <span class="odo" data-waarde="9"></span>
+            <small>auto's op voorraad</small>
+          </div>
+          <div class="hero-feit reveal" data-delay="1">
+            <span class="feit-groot" style="font-family:var(--font-mono);font-weight:700;">€ <span class="odo" data-waarde="995"></span></span>
+            <small>rijden al vanaf</small>
+          </div>
+          <div class="hero-feit reveal" data-delay="2">
+            <span class="feit-groot" style="font-family:var(--font-mono);font-weight:700;">€ 0</span>
+            <small>afleveringskosten</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- De teller: slaat aan bij binnenkomst, volgt daarna je scroll -->
+      <div class="dial-wrap" aria-hidden="true">
+        <svg viewBox="0 0 520 520" role="img" aria-label="Toerenteller">
+          <defs>
+            <radialGradient id="dialvlak" cx="50%" cy="42%" r="65%">
+              <stop offset="0%" stop-color="#181B21"/>
+              <stop offset="70%" stop-color="#0D0F12"/>
+              <stop offset="100%" stop-color="#08090B"/>
+            </radialGradient>
+            <linearGradient id="dialring" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E9EDF1"/>
+              <stop offset="35%" stop-color="#7E8894"/>
+              <stop offset="65%" stop-color="#C9D1DA"/>
+              <stop offset="100%" stop-color="#5A626C"/>
+            </linearGradient>
+          </defs>
+          <circle cx="260" cy="260" r="252" fill="none" stroke="url(#dialring)" stroke-width="7" opacity="0.9"/>
+          <circle cx="260" cy="260" r="240" fill="url(#dialvlak)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <line class="dial-tick groot" x1="106.9" y1="397.8" x2="121.8" y2="384.5"/>
+          <line class="dial-tick" x1="92.1" y1="379.3" x2="100.2" y2="373.5"/>
+          <line class="dial-tick" x1="79.5" y1="359.2" x2="88.2" y2="354.4"/>
+          <line class="dial-tick" x1="69.3" y1="337.8" x2="78.5" y2="334.1"/>
+          <line class="dial-tick" x1="61.6" y1="315.4" x2="71.2" y2="312.7"/>
+          <line class="dial-tick groot" x1="56.5" y1="292.2" x2="76.3" y2="289.1"/>
+          <line class="dial-tick" x1="54.2" y1="268.6" x2="64.2" y2="268.2"/>
+          <line class="dial-tick" x1="54.6" y1="244.9" x2="64.5" y2="245.6"/>
+          <line class="dial-tick" x1="57.6" y1="221.4" x2="67.5" y2="223.3"/>
+          <line class="dial-tick" x1="63.4" y1="198.4" x2="73.0" y2="201.4"/>
+          <line class="dial-tick groot" x1="71.8" y1="176.2" x2="90.1" y2="184.3"/>
+          <line class="dial-tick" x1="82.7" y1="155.1" x2="91.3" y2="160.2"/>
+          <line class="dial-tick" x1="95.9" y1="135.5" x2="103.9" y2="141.5"/>
+          <line class="dial-tick" x1="111.3" y1="117.4" x2="118.5" y2="124.3"/>
+          <line class="dial-tick" x1="128.7" y1="101.3" x2="135.1" y2="109.0"/>
+          <line class="dial-tick groot" x1="147.8" y1="87.2" x2="158.7" y2="104.0"/>
+          <line class="dial-tick" x1="168.4" y1="75.5" x2="172.9" y2="84.4"/>
+          <line class="dial-tick" x1="190.2" y1="66.2" x2="193.6" y2="75.6"/>
+          <line class="dial-tick" x1="213.0" y1="59.4" x2="215.2" y2="69.2"/>
+          <line class="dial-tick" x1="236.3" y1="55.4" x2="237.5" y2="65.3"/>
+          <line class="dial-tick groot" x1="260.0" y1="54.0" x2="260.0" y2="74.0"/>
+          <line class="dial-tick" x1="283.7" y1="55.4" x2="282.5" y2="65.3"/>
+          <line class="dial-tick" x1="307.0" y1="59.4" x2="304.8" y2="69.2"/>
+          <line class="dial-tick" x1="329.8" y1="66.2" x2="326.4" y2="75.6"/>
+          <line class="dial-tick" x1="351.6" y1="75.5" x2="347.1" y2="84.4"/>
+          <line class="dial-tick groot" x1="372.2" y1="87.2" x2="361.3" y2="104.0"/>
+          <line class="dial-tick" x1="391.3" y1="101.3" x2="384.9" y2="109.0"/>
+          <line class="dial-tick" x1="408.7" y1="117.4" x2="401.5" y2="124.3"/>
+          <line class="dial-tick" x1="424.1" y1="135.5" x2="416.1" y2="141.5"/>
+          <line class="dial-tick" x1="437.3" y1="155.1" x2="428.7" y2="160.2"/>
+          <line class="dial-tick groot rood" x1="448.2" y1="176.2" x2="429.9" y2="184.3"/>
+          <line class="dial-tick rood" x1="456.6" y1="198.4" x2="447.0" y2="201.4"/>
+          <line class="dial-tick rood" x1="462.4" y1="221.4" x2="452.5" y2="223.3"/>
+          <line class="dial-tick rood" x1="465.4" y1="244.9" x2="455.5" y2="245.6"/>
+          <line class="dial-tick rood" x1="465.8" y1="268.6" x2="455.8" y2="268.2"/>
+          <line class="dial-tick groot rood" x1="463.5" y1="292.2" x2="443.7" y2="289.1"/>
+          <line class="dial-tick rood" x1="458.4" y1="315.4" x2="448.8" y2="312.7"/>
+          <line class="dial-tick rood" x1="450.7" y1="337.8" x2="441.5" y2="334.1"/>
+          <line class="dial-tick rood" x1="440.5" y1="359.2" x2="431.8" y2="354.4"/>
+          <line class="dial-tick rood" x1="427.9" y1="379.3" x2="419.8" y2="373.5"/>
+          <line class="dial-tick groot rood" x1="413.1" y1="397.8" x2="398.2" y2="384.5"/>
+          <text class="dial-cijfer" x="141.1" y="373.1">0</text>
+          <text class="dial-cijfer" x="102.0" y="291.0">1</text>
+          <text class="dial-cijfer" x="113.8" y="200.9">2</text>
+          <text class="dial-cijfer" x="172.9" y="131.8">3</text>
+          <text class="dial-cijfer" x="260.0" y="106.0">4</text>
+          <text class="dial-cijfer" x="347.1" y="131.8">5</text>
+          <text class="dial-cijfer rood" x="406.2" y="200.9">6</text>
+          <text class="dial-cijfer rood" x="418.0" y="291.0">7</text>
+          <text class="dial-cijfer rood" x="378.9" y="373.1">8</text>
+          <text class="dial-merk" x="260" y="185">ML Cars</text>
+          <text class="dial-odo-label" x="260" y="330">km op voorraad</text>
+          <g class="dial-naald">
+            <polygon points="256,268 260,88 264,268" fill="#FF2E3C"/>
+            <polygon points="256,268 260,88 264,268" fill="rgba(255,46,60,0.35)" transform="translate(2,2)"/>
+          </g>
+          <circle cx="260" cy="260" r="22" fill="#101216" stroke="url(#dialring)" stroke-width="3"/>
+          <circle cx="260" cy="260" r="6" fill="#FF2E3C"/>
+        </svg>
+        <div class="dial-odo">
+          <span class="odo" data-waarde="2146708"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= USP-TICKER ======================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-baan">
+      <div class="ticker-set">
+        <span>Geen afleveringskosten</span><i>◆</i>
+        <span>Documentatie compleet</span><i>◆</i>
+        <span>DEKRA-keuring op aanvraag</span><i>◆</i>
+        <span>Inkoop aan huis</span><i>◆</i>
+        <span>Financiering mogelijk</span><i>◆</i>
+        <span>APK &amp; onderhoud</span><i>◆</i>
+        <span>RDW-vrijwaring ter plaatse</span><i>◆</i>
+        <span>Alle merken welkom</span><i>◆</i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= VOORRAAD-PREVIEW ======================= -->
+  <section class="sectie">
+    <div class="wrap">
+      <div class="sectie-kop">
+        <span class="kicker">Actuele voorraad
+          <svg class="swoosh" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 60 -2, 160 -2, 218 6"/></svg>
+        </span>
+        <h2>Uitgelicht op het <span class="chrome">terrein</span></h2>
+        <p class="lead">Elke auto compleet met documentatie en een eerlijke omschrijving. Wat je hier leest, is wat je op de Havendwarsstraat aantreft.</p>
+      </div>
+      <div class="auto-grid" id="uitgelicht"><!-- gevuld door js/home.js --></div>
+      <div style="display:flex;justify-content:center;margin-top:44px;">
+        <a class="btn btn-ghost" href="occasions.html">
+          Alle occasions bekijken
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ZEKERHEDEN ======================= -->
+  <section class="sectie" style="padding-top:0;">
+    <div class="wrap">
+      <div class="sectie-kop">
+        <span class="kicker">Waarom ML Cars
+          <svg class="swoosh" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 60 -2, 160 -2, 218 6"/></svg>
+        </span>
+        <h2>Betaalbaar is bij ons <span class="chrome">geen gok</span></h2>
+      </div>
+      <div class="zeker-grid">
+        <div class="zeker-kaart reveal">
+          <div class="kop">
+            <span class="zeker-icoon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 6v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6M4 6l2-3h12l2 3M9 14l2 2 4-4"/></svg></span>
+            <h3>Documentatie compleet</h3>
+          </div>
+          <p>Onderhoudshistorie, boekjes en papieren: alles zit erbij. Zo weet je precies wat je koopt — ook bij een auto van € 995.</p>
+        </div>
+        <div class="zeker-kaart reveal" data-delay="1">
+          <div class="kop">
+            <span class="zeker-icoon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3>DEKRA-keuring op aanvraag</h3>
+          </div>
+          <p>Wil je een onafhankelijk oordeel vóór je koopt? Prima. We laten de auto op aanvraag door DEKRA keuren.</p>
+        </div>
+        <div class="zeker-kaart reveal" data-delay="2">
+          <div class="kop">
+            <span class="zeker-icoon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></span>
+            <h3>Eerlijk over gebreken</h3>
+          </div>
+          <p>Deukje in het scherm of een storingslampje? Dan lees je dat gewoon in de advertentie. Geen verrassingen achteraf.</p>
+        </div>
+        <div class="zeker-kaart reveal">
+          <div class="kop">
+            <span class="zeker-icoon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <h3>Direct geregeld</h3>
+          </div>
+          <p>Papierwerk en RDW-vrijwaring handelen we ter plaatse af. Kom je 's avonds of op zondag beter uit? Op afspraak kan er veel.</p>
+        </div>
+        <div class="zeker-kaart reveal" data-delay="1">
+          <div class="kop">
+            <span class="zeker-icoon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <h3>Financiering mogelijk</h3>
+          </div>
+          <p>Liever gespreid betalen? We denken mee over financiering en verzekering, zodat je vandaag nog kunt rijden.</p>
+        </div>
+        <div class="zeker-kaart reveal" data-delay="2">
+          <div class="kop">
+            <span class="zeker-icoon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6.5a4 4 0 1 0-4 4h4l4 4v3h3M3 21v-3l7-7"/></svg></span>
+            <h3>APK &amp; onderhoud</h3>
+          </div>
+          <p>Ook ná de koop kun je bij ons terecht voor APK en onderhoud. Zo blijft je occasion in vorm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WERKWIJZE ======================= -->
+  <section class="sectie" style="padding-top:0;">
+    <div class="wrap stappen">
+      <div class="stappen-links">
+        <span class="kicker">Zo werkt het
+          <svg class="swoosh" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 60 -2, 160 -2, 218 6"/></svg>
+        </span>
+        <h2 style="font-size:clamp(32px,4.5vw,56px);margin-top:16px;">Van kijken naar <span class="chrome">rijden</span>, in vier stappen</h2>
+        <p class="lead" style="margin-top:18px;">Kopen bij ML Cars is simpel en snel — vaak sta je dezelfde dag nog buiten met je nieuwe auto.</p>
+      </div>
+      <div>
+        <div class="stap">
+          <span class="stap-nr">01</span>
+          <div>
+            <h3>Kom kijken — of bel eerst even</h3>
+            <p>Bekijk de voorraad online en kom langs op de Havendwarsstraat. Buiten openingstijden? Op afspraak kan bijna alles.</p>
+          </div>
+        </div>
+        <div class="stap">
+          <span class="stap-nr">02</span>
+          <div>
+            <h3>Proefrit &amp; alles bekijken</h3>
+            <p>Rustig rondje rijden, motorkap open, documentatie erbij. Vragen stellen mag — het liefst zelfs.</p>
+          </div>
+        </div>
+        <div class="stap">
+          <span class="stap-nr">03</span>
+          <div>
+            <h3>Eerlijk gesprek, eerlijke prijs</h3>
+            <p>Geen valse beloftes en geen kleine lettertjes. Inruilen kan, financiering ook. We komen er samen uit.</p>
+          </div>
+        </div>
+        <div class="stap">
+          <span class="stap-nr">04</span>
+          <div>
+            <h3>Papierwerk ter plaatse, wegrijden maar</h3>
+            <p>Tenaamstelling en vrijwaring regelen we direct. Geen afleveringskosten — de prijs die erbij staat, is de prijs die je betaalt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= INKOOP-BAND ======================= -->
+  <section class="band">
+    <div class="wrap band-grid">
+      <div>
+        <span class="kicker">Inkoop aan huis
+          <svg class="swoosh" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 60 -2, 160 -2, 218 6"/></svg>
+        </span>
+        <h2 style="margin-top:16px;">Auto verkopen? <span class="chrome">Wij komen naar je toe.</span></h2>
+        <p class="lead">Directe afhandeling, RDW-vrijwaring ter plaatse en meteen duidelijkheid over de prijs. Ook je bus, scooter, camper of caravan kopen we in — tegen de beste prijzen.</p>
+        <div class="band-cta">
+          <a class="btn btn-rood" href="verkopen.html">Vraag een bod aan</a>
+          <a class="btn btn-ghost" href="https://wa.me/31648628559?text=Hoi%20ML%20Cars%2C%20ik%20wil%20mijn%20voertuig%20verkopen." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07a8.18 8.18 0 0 1-2.4-1.49 9.05 9.05 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.42 9.42 0 1 1 7.98 4.42zM12.05 1A11.4 11.4 0 0 0 2.2 18.1L.6 24l6.03-1.58A11.4 11.4 0 1 0 12.05 1z"/></svg>
+            App een foto van je auto
+          </a>
+        </div>
+      </div>
+      <div class="band-voertuigen">
+        <div class="voertuig-chip reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M5 11h14M5 11a2 2 0 0 0-2 2v4h2m14-6a2 2 0 0 1 2 2v4h-2m-14 0a2 2 0 1 0 4 0m-4 0h4m6 0a2 2 0 1 0 4 0m-4 0h4"/></svg>Auto</div>
+        <div class="voertuig-chip reveal" data-delay="1"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V7a1 1 0 0 1 1-1h9v11M13 9h4l3 3v5h-2M3 17h2m8 0h4m-9 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m6 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/></svg>Bus</div>
+        <div class="voertuig-chip reveal" data-delay="1"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l2-8h4M12 6h3l1 3"/></svg>Scooter</div>
+        <div class="voertuig-chip reveal" data-delay="2"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8a2 2 0 0 1 2-2h10a4 4 0 0 1 4 4v6M3 16h16m-16 0a2 2 0 1 0 4 0m12 0h2v-2M7 10h4v3H7z"/></svg>Camper &amp; caravan</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= REVIEWS ======================= -->
+  <section class="sectie">
+    <div class="wrap">
+      <div class="sectie-kop">
+        <span class="kicker">Wat klanten zeggen
+          <svg class="swoosh" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 60 -2, 160 -2, 218 6"/></svg>
+        </span>
+        <h2>Geen luxe kantoor. <span class="chrome">Wel tevreden klanten.</span></h2>
+      </div>
+      <div class="review-grid">
+        <figure class="review-kaart reveal">
+          <div class="sterren" aria-label="5 van 5 sterren">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          </div>
+          <blockquote>"Simpel en eerlijk gesprek gehad via berichten en telefoon. Geen valse beloftes, en toen ik na drie uur rijden aankwam was het precies wat ik verwachtte: een eerlijke autoverkoper zonder poespas. Ze dachten mee over een persoonlijke oplossing, waardoor ik tevreden huiswaarts kon."</blockquote>
+          <figcaption><span class="led"></span> Geverifieerde koper</figcaption>
+        </figure>
+        <figure class="review-kaart reveal" data-delay="1">
+          <div class="sterren" aria-label="5 van 5 sterren">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          </div>
+          <blockquote>"Zeer prettig bedrijf in de communicatie. Ze denken graag met je mee en kijken naar de mogelijkheden. Wij zijn zeer tevreden met de service — in de toekomst komen we zeker bij jullie terug!"</blockquote>
+          <figcaption><span class="led"></span> Geverifieerde koper</figcaption>
+        </figure>
+        <figure class="review-kaart reveal" data-delay="2">
+          <div class="sterren" aria-label="5 van 5 sterren">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          </div>
+          <blockquote>"Zeer nette, goede service en mooie auto's. Ik ben blij met wat ik gekocht heb. Bedankt ML Cars voor de mooie auto!"</blockquote>
+          <figcaption><span class="led"></span> Geverifieerde koper</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT-TEASER ======================= -->
+  <section class="band" style="background:var(--ink-2);">
+    <div class="wrap band-grid">
+      <div>
+        <span class="kicker">Havendwarsstraat 5 · Den Bosch
+          <svg class="swoosh" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 60 -2, 160 -2, 218 6"/></svg>
+        </span>
+        <h2 style="margin-top:16px;">Kom langs of <span class="chrome">bel even</span></h2>
+        <p class="lead">Ma t/m vr 09:30–17:00, zaterdag tot 15:00. Buiten openingstijden op afspraak — ook dat is zonder poespas geregeld.</p>
+        <div class="band-cta">
+          <a class="btn btn-rood" href="tel:0648628559">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            06 48628559
+          </a>
+          <a class="btn btn-ghost" href="contact.html">Route &amp; openingstijden</a>
+        </div>
+      </div>
+      <div class="info-kaart">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Openingstijden</h3>
+        <div class="uren">
+          <div class="uur" data-dag="1"><span>Maandag</span><b>09:30 – 17:00</b></div>
+          <div class="uur" data-dag="2"><span>Dinsdag</span><b>09:30 – 17:00</b></div>
+          <div class="uur" data-dag="3"><span>Woensdag</span><b>09:30 – 17:00</b></div>
+          <div class="uur" data-dag="4"><span>Donderdag</span><b>09:30 – 17:00</b></div>
+          <div class="uur" data-dag="5"><span>Vrijdag</span><b>09:30 – 17:00</b></div>
+          <div class="uur" data-dag="6"><span>Zaterdag</span><b>09:30 – 15:00</b></div>
+          <div class="uur" data-dag="0"><span>Zondag</span><b>Gesloten</b></div>
+        </div>
+        <p class="uren-nb">Buiten openingstijden langskomen? Dat kan, op afspraak.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-merk">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-360.png" alt="ML Cars logo" width="46" height="46">
+          <span class="brand-naam">ML<em>·</em>CARS</span>
+        </a>
+        <p>Eerlijke occasions in elke prijsklasse. In- en verkoop van alle merken, inkoop aan huis en APK &amp; onderhoud in 's-Hertogenbosch.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="occasions.html">Occasions</a></li>
+          <li><a href="verkopen.html">Auto verkopen</a></li>
+          <li><a href="diensten.html">Diensten</a></li>
+          <li><a href="over-ons.html">Over ML Cars</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="diensten.html#apk">APK &amp; onderhoud</a></li>
+          <li><a href="diensten.html#financiering">Financiering</a></li>
+          <li><a href="diensten.html#verzekering">Verzekering</a></li>
+          <li><a href="diensten.html#dekra">DEKRA-keuring</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0648628559">06 48628559</a></li>
+          <li><a href="https://wa.me/31648628559" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:info@ml-cars.nl">info@ml-cars.nl</a></li>
+          <li><a href="https://maps.google.com/?q=Havendwarsstraat+5,+5211+VA+%27s-Hertogenbosch" target="_blank" rel="noopener">Havendwarsstraat 5, 's-Hertogenbosch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-onder">
+      <span>© 2026 ML Cars · 's-Hertogenbosch</span>
+      <span>KvK-gegevens op aanvraag · Alle auto's worden verkocht zoals omschreven</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/voorraad.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

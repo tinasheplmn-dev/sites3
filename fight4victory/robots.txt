@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fight4victory.nl/sitemap.xml

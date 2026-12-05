@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.restaurant-lebateau.nl/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.restaurant-lebateau.nl/index-en"/></url>
+  <url><loc>https://www.restaurant-lebateau.nl/menukaart</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.restaurant-lebateau.nl/menukaart-en"/></url>
+  <url><loc>https://www.restaurant-lebateau.nl/reserveren</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.restaurant-lebateau.nl/reserveren-en"/></url>
+  <url><loc>https://www.restaurant-lebateau.nl/over-ons</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.restaurant-lebateau.nl/over-ons-en"/></url>
+  <url><loc>https://www.restaurant-lebateau.nl/contact</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.restaurant-lebateau.nl/contact-en"/></url>
+  <url><loc>https://www.restaurant-lebateau.nl/index-en</loc></url>
+  <url><loc>https://www.restaurant-lebateau.nl/menukaart-en</loc></url>
+  <url><loc>https://www.restaurant-lebateau.nl/reserveren-en</loc></url>
+  <url><loc>https://www.restaurant-lebateau.nl/over-ons-en</loc></url>
+  <url><loc>https://www.restaurant-lebateau.nl/contact-en</loc></url>
+</urlset>

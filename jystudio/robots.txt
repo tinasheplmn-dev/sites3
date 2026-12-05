@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_bouw/
+
+Sitemap: https://www.jystudio.nl/sitemap.xml

@@ -1,0 +1,61 @@
+{
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/about-joelle-alexandra-interiors",
+   "destination": "/over",
+   "permanent": true
+  },
+  {
+   "source": "/interieurdesign-intake",
+   "destination": "/intake",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/project-eindhoven",
+   "destination": "/project-residence-eindhoven",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/project-meerhoven",
+   "destination": "/project-residence-meerhoven",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/project-badkamer-stratum",
+   "destination": "/project-bathroom-stratum",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/project-badkamer-oude-gracht",
+   "destination": "/project-bathroom-oude-gracht",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/project-hotel-spanje",
+   "destination": "/project-hotel-los-limoneros",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/residence-s-gravenmoer-%c2%b7-in-uitvoering",
+   "destination": "/project-residence-gravenmoer",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/residence-geldrop-%c2%b7-in-uitvoering",
+   "destination": "/project-residence-geldrop-poolhouse",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/residence-eindhoven-%c2%b7-in-uitvoering",
+   "destination": "/project-residence-eindhoven-villa",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/residence-geldrop-%c2%b7-in-uitvoering-2",
+   "destination": "/project-residence-geldrop-villa",
+   "permanent": true
+  }
+ ]
+}

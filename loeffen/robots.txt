@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.bakkerij-loeffen.nl/sitemap.xml

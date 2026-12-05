@@ -1,0 +1,71 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/review",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/test/referenties",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/persoonlijk-adviesgesprek-aanvragen",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/aanmelden-workshop",
+      "destination": "/interieur-workshop",
+      "permanent": true
+    },
+    {
+      "source": "/abonnementsvormen",
+      "destination": "/interieur-abonnement",
+      "permanent": true
+    },
+    {
+      "source": "/interieurontwerp-nieuw",
+      "destination": "/interieurontwerp",
+      "permanent": true
+    },
+    {
+      "source": "/bedankt-nieuw",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/vt-wonen-binnenkijker-augustus-2022",
+      "destination": "/in-de-media",
+      "permanent": true
+    },
+    {
+      "source": "/binnenste-buiten-tv-binnenkijker-2019",
+      "destination": "/in-de-media",
+      "permanent": true
+    },
+    {
+      "source": "/binnenenkijker-eigen-huis-en-tuin-lekker-leven",
+      "destination": "/in-de-media",
+      "permanent": true
+    },
+    {
+      "source": "/veelgestelde-vragen",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/reseller-worden",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/interieur-masterclass",
+      "destination": "/interieur-workshop",
+      "permanent": true
+    }
+  ]
+}

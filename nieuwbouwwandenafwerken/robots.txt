@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /beheer
+
+Sitemap: https://nieuwbouwwandenafwerken.nl/sitemap.xml

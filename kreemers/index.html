@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="nl" class="geen-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stucadoorsbedrijf Kreemers · Vakstukadoor ’s-Hertogenbosch en omstreken</title>
+  <meta name="description" content="Stucadoorsbedrijf Kreemers levert glad stucwerk, sierpleister en plafondafwerking in ’s-Hertogenbosch en omstreken. Sinds 2007, voor particulieren, aannemers én collega-stukadoors. Vraag een vrijblijvend gesprek aan.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.classList.replace('geen-js', 'js');
+    try {
+      if (!sessionStorage.getItem('kreemers-intro') && !navigator.webdriver && document.visibilityState !== 'hidden') {
+        document.documentElement.classList.add('intro-actief');
+        sessionStorage.setItem('kreemers-intro', '1');
+      }
+    } catch (e) {}
+  </script>
+  <meta property="og:title" content="Stucadoorsbedrijf Kreemers · Vakstukadoor ’s-Hertogenbosch e.o.">
+  <meta property="og:description" content="Wij maken van elke ruimte een visitekaartje. Glad stucwerk, sierpleister en plafondafwerking, sinds 2007.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Stucadoorsbedrijf Kreemers",
+    "description": "Vakstukadoor voor traditioneel stucadoorwerk, pleisterwerk, schuurwerk, sierpleisters, lijsten & ornamenten en buitenstucwerk in ’s-Hertogenbosch en omstreken.",
+    "founder": "Henk Kreemers",
+    "foundingDate": "2007-06-01",
+    "telephone": "+31654280296",
+    "email": "info@stucadoorsbedrijfkreemers.nl",
+    "url": "https://www.stucadoorsbedrijfkreemers.nl",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Voorstraat 29",
+      "postalCode": "5334 JP",
+      "addressLocality": "Velddriel",
+      "addressCountry": "NL"
+    },
+    "areaServed": ["'s-Hertogenbosch", "Rosmalen", "Vught", "Empel", "Engelen", "Maasdriel", "Bommelerwaard", "Zaltbommel", "Oss"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- intro: de spaan strijkt het scherm open (1x per sessie) -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-vlak">
+      <div class="intro-merk">
+        <span class="logo-boven">Stucadoorsbedrijf</span>
+        <div class="intro-naam">Kreemers</div>
+        <svg viewBox="0 0 120 8" preserveAspectRatio="none"><path d="M2 5 C30 1.5, 60 6.5, 118 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="130"/></svg>
+      </div>
+    </div>
+    <svg class="intro-spaan" viewBox="0 0 64 42" aria-hidden="true">
+      <rect x="2" y="22" width="60" height="14" rx="2.5" fill="#FFFFFF" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M26 22 v-5 h12 v5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <rect x="20" y="4" width="24" height="9" rx="4.5" fill="#B23A2A"/>
+    </svg>
+  </div>
+
+  <header class="kop">
+    <div class="kop-binnen">
+      <a class="logo" href="index.html" aria-label="Stucadoorsbedrijf Kreemers, naar home">
+        <span class="logo-boven">Stucadoorsbedrijf</span>
+        <span class="logo-naam">Kreemers</span>
+        <svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C30 1.5, 60 6.5, 118 3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </a>
+      <nav class="nav-lijst" aria-label="Hoofdnavigatie">
+        <a href="diensten.html">Diensten</a>
+        <a href="projecten.html">Projecten</a>
+        <a href="over-kreemers.html">Over Kreemers</a>
+        <a href="voor-stukadoors.html">Voor stukadoors</a>
+        <a class="knop" href="contact.html"><span>Vrijblijvend gesprek</span></a>
+      </nav>
+      <button class="menuknop" aria-label="Menu openen of sluiten" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="doek">
+    <nav aria-label="Mobiel menu">
+      <a href="index.html">Home <span class="mono">01</span></a>
+      <a href="diensten.html">Diensten <span class="mono">02</span></a>
+      <a href="projecten.html">Projecten <span class="mono">03</span></a>
+      <a href="over-kreemers.html">Over Kreemers <span class="mono">04</span></a>
+      <a href="voor-stukadoors.html">Voor stukadoors <span class="mono">05</span></a>
+      <a href="contact.html">Contact <span class="mono">06</span></a>
+    </nav>
+    <div class="doek-voet">
+      <a href="tel:+31654280296">06 542 802 96</a>
+      <a href="mailto:info@stucadoorsbedrijfkreemers.nl">info@stucadoorsbedrijfkreemers.nl</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- hero: de wand die je zelf gladstrijkt -->
+    <section class="held">
+      <canvas id="wand" aria-hidden="true"></canvas>
+      <div class="stempel" aria-hidden="true">Strak.</div>
+      <div class="omlijst held-inhoud">
+        <p class="kicker">Vakstukadoor · ’s-Hertogenbosch en omstreken</p>
+        <h1 class="heeft-streek">Wij maken van elke ruimte een <em class="streek">visitekaartje<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C30 1.5, 60 6.5, 118 3" pathLength="320"/></svg></em>.</h1>
+        <div class="held-score"><span class="sterren">★★★★★</span><span><b>4,9</b> gemiddeld · particulieren, aannemers en collega-stukadoors</span></div>
+        <div class="held-knoppen">
+          <a class="knop" href="contact.html"><span>Vraag een vrijblijvend gesprek aan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="knop knop--ghost" href="projecten.html"><span>Bekijk ons werk</span></a>
+        </div>
+      </div>
+      <div class="held-meta">
+        <span class="wand-status" id="wandStatus">Beweeg over de wand en strijk hem zelf glad</span>
+        <a href="tel:+31654280296">Bel ons: 06 542 802 96</a>
+      </div>
+    </section>
+
+    <!-- kernwaarden -->
+    <section class="usps">
+      <div class="omlijst usp-grid">
+        <div class="usp onthul">
+          <span class="usp-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l6 6-9 9H5v-6z"/><path d="M5 21h14"/></svg></span>
+          <h3>Vakmanschap sinds 2007</h3>
+          <p>Bijna twintig jaar dagelijks op de steiger, van raaplaag tot ornament. Ervaring die u terugziet in elke hoek.</p>
+        </div>
+        <div class="usp onthul" style="--d:.08s">
+          <span class="usp-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="6" rx="1.5"/><circle cx="12" cy="12" r="1.6"/><path d="M6 9v-2M18 9v-2"/></svg></span>
+          <h3>Perfectie en kwaliteit voorop</h3>
+          <p>Strak onder strijklicht is onze ondergrens. We controleren ons eigen werk kritischer dan wie ook.</p>
+        </div>
+        <div class="usp onthul" style="--d:.16s">
+          <span class="usp-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+          <h3>Netjes opgeruimd de deur uit</h3>
+          <p>Afplakken, afdekken en elke werkdag eindigen met een schone, opgeruimde ruimte. U woont er tenslotte gewoon.</p>
+        </div>
+        <div class="usp onthul" style="--d:.24s">
+          <span class="usp-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a4 4 0 116.3-3.3L12 12l1.7-1.3A4 4 0 1120 14l-8 7z"/></svg></span>
+          <h3>De stukadoor van stukadoors</h3>
+          <p>Ook collega-bedrijven en aannemers besteden hun stucwerk aan ons uit. In dit vak bestaat er geen groter compliment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- diensten -->
+    <section class="diensten" id="diensten">
+      <div class="omlijst">
+        <div class="sectiekop">
+          <p class="kicker">Onze diensten</p>
+          <h2 class="heeft-streek onthul">Zes specialismen, <em class="streek">één handschrift<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C30 1.5, 60 6.5, 118 3" pathLength="320"/></svg></em></h2>
+          <p class="onthul" style="--d:.1s">Van spiegelglad pleisterwerk tot klassiek lijstwerk: elk specialisme voeren we uit met dezelfde aandacht en met advies op maat van uw situatie.</p>
+        </div>
+        <a class="dienst-rij onthul" href="diensten.html#traditioneel">
+          <span class="num">I</span>
+          <h3>Traditioneel stucadoorwerk</h3>
+          <p>Raap- en pleisterwerk in lagen opgebouwd: de sterkste basis die er is.</p>
+          <span class="dienst-thumb"><img src="assets/img/kamer-opgeleverd.webp" alt="Strak gestuukte wand in warm daglicht" loading="lazy"></span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dienst-rij onthul" href="diensten.html#pleisterwerk">
+          <span class="num">II</span>
+          <h3>Pleisterwerk</h3>
+          <p>Spiegelglad, sausklaar of behangklaar, voor wanden en plafonds.</p>
+          <span class="dienst-thumb"><img src="assets/img/werk-plamuurmessen.webp" alt="Plamuurmessen met verse pleister" loading="lazy"></span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dienst-rij onthul" href="diensten.html#schuurwerk">
+          <span class="num">III</span>
+          <h3>Schuurwerk</h3>
+          <p>Fijne, levendige korrelstructuur, mat en tijdloos.</p>
+          <span class="dienst-thumb"><img src="assets/img/textuur-schuurwerk.webp" alt="Fijne schuurwerkstructuur" loading="lazy"></span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dienst-rij onthul" href="diensten.html#sierpleisters">
+          <span class="num">IV</span>
+          <h3>Sierpleisters</h3>
+          <p>Structuur en karakter: van spachtelputz tot kalkpleister.</p>
+          <span class="dienst-thumb"><img src="assets/img/wand-sierpleister.webp" alt="Sierpleisterwand met warm lichtspel" loading="lazy"></span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dienst-rij onthul" href="diensten.html#lijsten">
+          <span class="num">V</span>
+          <h3>Lijsten &amp; ornamenten</h3>
+          <p>Kroonlijsten, rozetten en koven, nieuw of in ere hersteld.</p>
+          <span class="dienst-thumb"><img src="assets/img/ornament-kroonlijst.webp" alt="Rijk gedecoreerde kroonlijst" loading="lazy"></span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dienst-rij onthul" href="diensten.html#buiten">
+          <span class="num">VI</span>
+          <h3>Buiten stucwerk</h3>
+          <p>Gevels, plinten en tuinmuren, weerbestendig en strak.</p>
+          <span class="dienst-thumb"><img src="assets/img/gevel-boognis.webp" alt="Wit gestuukte gevel met boognis" loading="lazy"></span>
+          <span class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- voor/na -->
+    <section>
+      <div class="omlijst">
+        <div class="sectiekop">
+          <p class="kicker">Het resultaat</p>
+          <h2 class="heeft-streek onthul">Het verschil ziet u <em class="streek">meteen<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C30 1.5, 60 6.5, 118 3" pathLength="320"/></svg></em></h2>
+          <p class="onthul" style="--d:.1s">Een goede stukadoor herkent u aan het eindresultaat. Sleep de lijn en vergelijk zelf hoe een wand bij ons binnenkomt en hoe hij wordt opgeleverd.</p>
+        </div>
+        <div class="voorna onthul" role="img" aria-label="Vergelijking van een wand voor en na het stucwerk">
+          <img src="assets/img/wand-oud.webp" alt="">
+          <img class="voorna-na" src="assets/img/kamer-opgeleverd.webp" alt="">
+          <span class="voorna-label voorna-label--voor">Voor</span>
+          <span class="voorna-label voorna-label--na">Na</span>
+          <span class="voorna-greep" aria-hidden="true"></span>
+        </div>
+        <p class="voorna-hint">Sleep de lijn om voor en na te vergelijken</p>
+      </div>
+    </section>
+
+    <!-- waarom Kreemers -->
+    <section id="waarom" style="padding-top:0">
+      <div class="omlijst">
+        <div class="sectiekop">
+          <p class="kicker">Waarom Kreemers</p>
+          <h2 class="heeft-streek onthul">Perfectie is bij ons geen belofte, maar een <em class="streek">gewoonte<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C30 1.5, 60 6.5, 118 3" pathLength="320"/></svg></em></h2>
+        </div>
+        <div class="waarom-grid">
+          <div class="waarom-figuur onthul--veeg onthul">
+            <img src="assets/img/gevel-avondlicht.webp" alt="Strak gestuukte gevel in warm avondlicht" loading="lazy">
+            <figure class="waarom-quote">
+              <blockquote>Er wordt secuur gewerkt en aan het einde van de werkdag is de ruimte netjes opgeruimd. We kunnen dit bedrijf van harte aanbevelen.</blockquote>
+              <figcaption><span class="sterren">★★★★★</span> Opdrachtgever · Maasdriel</figcaption>
+            </figure>
+          </div>
+          <div class="punten">
+            <div class="punt onthul">
+              <span class="punt-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="20" height="6" rx="1.5"/><circle cx="12" cy="12" r="1.6"/><path d="M6 9v-2M18 9v-2"/></svg></span>
+              <div><h3>Secuur tot in de hoek</h3><p>Strak werk ziet u pas echt onder strijklicht. Daarom controleren we ons eigen werk kritischer dan wie ook.</p></div>
+            </div>
+            <div class="punt onthul" style="--d:.08s">
+              <span class="punt-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3l6 6-9 9H5v-6z"/><path d="M5 21h14"/></svg></span>
+              <div><h3>Opgeruimd de deur uit</h3><p>Afplakken, afdekken en aan het eind van elke werkdag vegen we de ruimte schoon. U woont er tenslotte gewoon.</p></div>
+            </div>
+            <div class="punt onthul" style="--d:.16s">
+              <span class="punt-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+              <div><h3>Vrijblijvend advies aan huis</h3><p>We komen langs, bekijken de situatie en adviseren met de nieuwste technieken. Pas daarna beslist u.</p></div>
+            </div>
+            <div class="punt onthul" style="--d:.24s">
+              <span class="punt-icoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a4 4 0 116.3-3.3L12 12l1.7-1.3A4 4 0 1120 14l-8 7z"/></svg></span>
+              <div><h3>De stukadoor van stukadoors</h3><p>Ook collega-bedrijven en aannemers besteden hun werk aan ons uit. Een groter compliment bestaat er in dit vak niet.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- projecten teaser -->
+    <section class="projecten">
+      <div class="omlijst">
+        <div class="sectiekop">
+          <p class="kicker">Gerealiseerde projecten</p>
+          <h2 class="heeft-streek onthul">Werk waar we <em class="streek">trots<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C30 1.5, 60 6.5, 118 3" pathLength="320"/></svg></em> op zijn</h2>
+          <p class="onthul" style="--d:.1s">Van complete nieuwbouwwoningen tot één perfecte wand: een greep uit ons werk in de regio.</p>
+        </div>
+        <div class="project-grid">
+          <a class="projectkaart onthul" href="projecten.html">
+            <img src="assets/img/gevel-modern.webp" alt="Strak gestuukte moderne gevel" loading="lazy">
+            <span class="sfeer-tag">Sfeerbeeld</span>
+            <div class="project-tekst"><h3>Nieuwbouwwoning</h3><span>Velddriel · binnen &amp; buiten</span></div>
+          </a>
+          <a class="projectkaart onthul" style="--d:.08s" href="projecten.html">
+            <img src="assets/img/kamer-opgeleverd.webp" alt="Spiegelglad gestuukte wand met raamlicht" loading="lazy">
+            <span class="sfeer-tag">Sfeerbeeld</span>
+            <div class="project-tekst"><h3>Keuken</h3><span>Ammerzoden · glad pleisterwerk</span></div>
+          </a>
+          <a class="projectkaart onthul" style="--d:.16s" href="projecten.html">
+            <img src="assets/img/wand-sierpleister.webp" alt="Sierpleisterwand met verloop in warm licht" loading="lazy">
+            <span class="sfeer-tag">Sfeerbeeld</span>
+            <div class="project-tekst"><h3>Kantoor</h3><span>’s-Hertogenbosch · sierpleister</span></div>
+          </a>
+          <a class="projectkaart onthul" style="--d:.1s" href="projecten.html">
+            <img src="assets/img/ornament-kroonlijst.webp" alt="Klassieke kroonlijst, in ere hersteld" loading="lazy">
+            <span class="sfeer-tag">Sfeerbeeld</span>
+            <div class="project-tekst"><h3>Kinderkamer</h3><span>Kerkdriel · lijstwerk &amp; glad</span></div>
+          </a>
+          <a class="projectkaart onthul" style="--d:.18s" href="projecten.html">
+            <img src="assets/img/gevel-boognis.webp" alt="Buitenstucwerk met boognis" loading="lazy">
+            <span class="sfeer-tag">Sfeerbeeld</span>
+            <div class="project-tekst"><h3>Tuinmuur</h3><span>Bruchem · buitenstucwerk</span></div>
+          </a>
+        </div>
+        <div class="held-knoppen onthul" style="margin-top:2.4rem">
+          <a class="knop knop--ghost" href="projecten.html"><span>Alle projecten bekijken</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- reviews -->
+    <section id="reviews">
+      <div class="omlijst">
+        <div class="review-top">
+          <div class="sectiekop">
+            <p class="kicker">Reviews</p>
+            <h2 class="heeft-streek onthul">Wat opdrachtgevers <em class="streek">zeggen<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C30 1.5, 60 6.5, 118 3" pathLength="320"/></svg></em></h2>
+          </div>
+          <div class="review-score onthul">
+            <strong>4,9</strong>
+            <div>
+              <span class="sterren">★★★★★</span>
+              <span>gemiddelde van 19 beoordelingen<br>particulier én zakelijk</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-rij">
+          <figure class="review-kaart onthul">
+            <blockquote>Kreemers heeft bij ons de woonkamer, keuken en hal gestuct. Ze denken goed mee, geven eerlijk advies en kwamen zelf met oplossingen waar wij niet aan hadden gedacht. Vooral de afwerking bij de hoeken en plafonds laat zien dat hier echte vakmensen aan het werk zijn.</blockquote>
+            <figcaption><span class="sterren">★★★★★</span> Ad · Vught</figcaption>
+          </figure>
+          <figure class="review-kaart onthul" style="--d:.1s">
+            <blockquote>Voor onze verbouwing hebben we Kreemers ingeschakeld voor het stucwerk. Een hele goede keuze geweest. Het team werkt hard, is netjes en komt afspraken na. Goede kwaliteit voor een nette prijs.</blockquote>
+            <figcaption><span class="sterren">★★★★★</span> Kees · Heusden</figcaption>
+          </figure>
+          <figure class="review-kaart onthul" style="--d:.2s">
+            <blockquote>Een stukadoor vinden is niet moeilijk, maar een goede stukadoor wel. Dit bedrijf onderscheidt zich door oog voor detail en de manier waarop er wordt meegedacht. Het eindresultaat mag er echt zijn.</blockquote>
+            <figcaption><span class="sterren">★★★★★</span> Martijn · Empel</figcaption>
+          </figure>
+        </div>
+        <div class="lint" aria-hidden="true">
+          <div class="lint-baan">
+            <span><b>★★★★★</b> “Kwaliteit belangrijker dan snel klaar zijn” · Harrie, Rosmalen</span>
+            <span><b>★★★★★</b> “Gewoon vakwerk” · Theo, Boxtel</span>
+            <span><b>★★★★★</b> “De prijs was gewoon eerlijk” · Wout, Sint-Michielsgestel</span>
+            <span><b>★★★★★</b> “Overal dezelfde kwaliteit” · Jan, Oss</span>
+            <span><b>★★★★★</b> “Echt trots op zijn vak” · Fons, Vlijmen</span>
+            <span><b>★★★★★</b> “Oog voor detail” · Ruud, Zaltbommel</span>
+            <span><b>★★★★★</b> “Echte aanpakkers” · Gijs, Berlicum</span>
+            <span><b>★★★★★</b> “Eerlijk advies” · Ton, Den Bosch</span>
+            <span><b>★★★★★</b> “De afwerking maakt het verschil” · Rens, Waalwijk</span>
+            <span><b>★★★★★</b> “Duidelijk plezier in het vak” · Sjoerd, Vught</span>
+            <span><b>★★★★★</b> “Het eindresultaat klopt” · Wim, Sint-Oedenrode</span>
+            <span><b>★★★★★</b> “Geen verkooppraatjes” · Willem, Oisterwijk</span>
+            <span><b>★★★★★</b> “Geen moment spijt” · André, Drunen</span>
+            <span><b>★★★★★</b> “Onze woonkamer compleet veranderd” · Jos, Nuland</span>
+            <span><b>★★★★☆</b> “Heel blij met hoe strak alles is” · Peter, Schijndel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- uitbesteden -->
+    <section class="uitbesteden">
+      <div class="omlijst">
+        <div>
+          <p class="kicker">Voor collega-stukadoors &amp; aannemers</p>
+          <h2 class="onthul">Capaciteit nodig? Wij stukadoren mee.</h2>
+          <p class="onthul" style="--d:.1s">Collega-stukadoors en aannemers besteden hun werk al jaren aan ons uit. Wij draaien mee in uw planning, leveren op uw kwaliteitsniveau en uw klant blijft úw klant.</p>
+          <a class="knop onthul" style="--d:.2s" href="voor-stukadoors.html"><span>Zo werkt uitbesteden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <ul class="uitbesteden-punten">
+          <li class="onthul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Meedraaien in uw planning, ook op korte termijn</li>
+          <li class="onthul" style="--d:.08s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Alle disciplines: van raapwerk tot lijstwerk</li>
+          <li class="onthul" style="--d:.16s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Discreet: wij werken onder uw vlag als dat nodig is</li>
+          <li class="onthul" style="--d:.24s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Heldere afspraken per m² of per dag</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- contact-cta -->
+    <section class="cta-strook" style="padding-top:var(--sectie)">
+      <div class="omlijst">
+        <div class="cta-paneel onthul">
+          <p class="kicker">Contact</p>
+          <h2>Plan een vrijblijvende afspraak</h2>
+          <p>We komen langs, bekijken de situatie en doen een helder voorstel. U beslist daarna in alle rust, zonder verplichtingen.</p>
+          <div class="held-knoppen">
+            <a class="knop" href="tel:+31654280296"><span>Bel 06 542 802 96</span></a>
+            <a class="knop knop--ghost" href="contact.html"><span>Stuur een bericht</span></a>
+          </div>
+          <p class="cta-los">Liever mailen? <a href="mailto:info@stucadoorsbedrijfkreemers.nl">info@stucadoorsbedrijfkreemers.nl</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="voet-boven">
+      <div class="voet-merk">
+        <span class="logo-boven">Stucadoorsbedrijf</span>
+        <div class="logo-naam serif">Kreemers</div>
+        <p>Vakstukadoor voor particulieren, aannemers en collega-stukadoors in ’s-Hertogenbosch en omstreken. Sinds 2007.</p>
+      </div>
+      <div class="voet-kolom">
+        <h4>Diensten</h4>
+        <a href="diensten.html#traditioneel">Traditioneel stucadoorwerk</a>
+        <a href="diensten.html#pleisterwerk">Pleisterwerk</a>
+        <a href="diensten.html#schuurwerk">Schuurwerk</a>
+        <a href="diensten.html#sierpleisters">Sierpleisters</a>
+        <a href="diensten.html#lijsten">Lijsten &amp; ornamenten</a>
+        <a href="diensten.html#buiten">Buiten stucwerk</a>
+      </div>
+      <div class="voet-kolom">
+        <h4>Menu</h4>
+        <a href="projecten.html">Projecten</a>
+        <a href="over-kreemers.html">Over Kreemers</a>
+        <a href="voor-stukadoors.html">Voor stukadoors</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="voet-kolom">
+        <h4>Contact</h4>
+        <p>Voorstraat 29<br>5334 JP Velddriel<br><a href="tel:+31654280296">06 542 802 96</a><br><a href="mailto:info@stucadoorsbedrijfkreemers.nl">info@stucadoorsbedrijfkreemers.nl</a></p>
+      </div>
+    </div>
+    <div class="voet-onder">
+      <div>
+        <span>© 2026 Stucadoorsbedrijf Kreemers</span>
+        <span>’s-Hertogenbosch en omstreken</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

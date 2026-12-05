@@ -1,0 +1,21 @@
+{
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/een-impressie-van-het-werk-van-interieurstudio-hp",
+   "destination": "/inspiratie",
+   "permanent": true
+  },
+  {
+   "source": "/een-impressie-van-het-werk-van-interieurstudio-hp-oud",
+   "destination": "/inspiratie",
+   "permanent": true
+  },
+  {
+   "source": "/stel-je-vraag-en-ik-neem-zo-snel-mogelijk-contact-met-je-op-dit-kan-telefonisch-via-email-of-via-een-contactformulier-op-de-site",
+   "destination": "/contact",
+   "permanent": true
+  }
+ ]
+}

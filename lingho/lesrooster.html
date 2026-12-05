@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesrooster | 60+ lessen per week | Ling Ho Gym Den Bosch</title>
+  <meta name="description" content="Het volledige weekrooster van Ling Ho Gym in Den Bosch: kickboksen, boksen, MMA, kids, Girls Only en Power WOD. Filter per dag of per les. Inschrijven via de Ling Ho Gym-app.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--navy-deep); }
+    .rooster-dag { margin-bottom: 44px; }
+    .rooster-dag-kop {
+      font-size: clamp(30px, 3.4vw, 46px); margin-bottom: 14px; letter-spacing: .03em;
+      display: flex; align-items: baseline; gap: 12px;
+    }
+    .rooster-dag-kop span { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: .16em; color: var(--gold); text-transform: uppercase; }
+    .filter-groep { margin-bottom: 18px; }
+    .filter-groep h4 { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(243,239,230,.55); margin-bottom: 10px; }
+    .rooster-leeg { padding: 40px 0; font-size: 17px; color: rgba(243,239,230,.75); }
+    .app-band {
+      display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between;
+      border: 1.5px solid var(--gold); border-radius: 5px; padding: 22px 26px; margin-bottom: 46px;
+      background: linear-gradient(120deg, rgba(227,169,60,.12), transparent 60%);
+    }
+    .app-band p { max-width: 60ch; }
+    .app-band b { color: var(--gold); }
+  </style>
+</head>
+<body class="dark">
+
+<header class="site-header">
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a class="brand" href="index.html" aria-label="Ling Ho Gym, naar home">
+      <img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" width="46" height="46">
+      <span><span class="brand-name">Ling Ho Gym</span><span class="brand-sub">Thai · Kick · Boxing</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu openen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li class="nav-sluit"><button class="nav-toggle" aria-label="Menu sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></li>
+      <li><a href="lessen.html">Lessen</a></li>
+      <li><a href="lesrooster.html" aria-current="page">Lesrooster</a></li>
+      <li><a href="prijzen.html">Prijzen</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="btn btn-gold" href="contact.html#proefles">Gratis proefles</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="dark" style="position:relative">
+  <div class="spot" aria-hidden="true"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker reveal">Van 06:30 tot 21:45 · 7 dagen per week</p>
+      <h1 class="reveal">Het <span style="color:var(--gold)">week&shy;rooster</span></h1>
+      <p class="lede reveal">Ruim 60 lessen per week. Filter op dag of discipline en vind jouw training. Je eerste les is altijd gratis.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ropes" style="color:var(--bone)" aria-hidden="true"><span></span><span></span><span></span></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="app-band reveal">
+        <p><b>Inschrijven verplicht:</b> voor alle lessen schrijf je je vooraf in via de gratis <b>Ling Ho Gym-app</b> (App Store &amp; Google Play). Het rooster kan per week iets verschillen. In de app zie je altijd de actuele versie.</p>
+        <a class="btn btn-gold" href="contact.html#proefles">Eerst een proefles?</a>
+      </div>
+
+      <div class="filter-groep reveal">
+        <h4>Dag</h4>
+        <div class="rooster-tabs">
+          <button class="tab actief" data-dag-tab="alle">Hele week</button>
+          <button class="tab" data-dag-tab="ma">Ma</button>
+          <button class="tab" data-dag-tab="di">Di</button>
+          <button class="tab" data-dag-tab="wo">Wo</button>
+          <button class="tab" data-dag-tab="do">Do</button>
+          <button class="tab" data-dag-tab="vr">Vr</button>
+          <button class="tab" data-dag-tab="za">Za</button>
+          <button class="tab" data-dag-tab="zo">Zo</button>
+        </div>
+      </div>
+      <div class="filter-groep reveal">
+        <h4>Les</h4>
+        <div class="rooster-tabs">
+          <button class="tab actief" data-cat-tab="alle">Alles</button>
+          <button class="tab" data-cat-tab="kickboksen">Kickboksen</button>
+          <button class="tab" data-cat-tab="boksen">Boksen</button>
+          <button class="tab" data-cat-tab="mma">MMA</button>
+          <button class="tab" data-cat-tab="kids">Kids &amp; Jeugd</button>
+          <button class="tab" data-cat-tab="girls">Girls Only</button>
+          <button class="tab" data-cat-tab="kracht">Kracht &amp; Conditie</button>
+          <button class="tab" data-cat-tab="fightteam">Sparren &amp; Fight Team</button>
+        </div>
+      </div>
+
+      <div data-rooster-vol></div>
+
+      <p class="reveal" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:rgba(243,239,230,.55);margin-top:30px">★ Girls Only-lessen worden altijd door dames-trainers gegeven · Fight Team &amp; Sharktank zijn voor wedstrijdvechters (op uitnodiging) · Vrij trainen kan in de Power Corner, zie <a href="lessen.html#vrij-trainen" style="color:var(--gold)">de vrije uren</a>.</p>
+
+      <div class="hero-cta reveal" style="opacity:1;animation:none;margin-top:36px">
+        <a class="btn btn-gold" href="contact.html#proefles">Boek je gratis proefles</a>
+        <a class="btn btn-ghost" href="prijzen.html">Bekijk de prijzen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:1px solid var(--line-dark)">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-merk"><img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" loading="lazy" width="74" height="74">
+          <div><strong style="font-family:var(--display);font-size:22px;letter-spacing:.05em;text-transform:uppercase">Ling Ho Gym</strong>
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--gold)">THAI · KICK · BOXING</p></div>
+        </div>
+        <p style="margin-top:16px">De gezelligste vechtsportschool van Den Bosch. Sinds 1986, opgericht door oud-wereldkampioen John de Ling.</p>
+        <p data-open-nu style="font-family:var(--mono);font-size:12px;letter-spacing:.12em;margin-top:12px"></p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="lessen.html">Lessen</a></li>
+          <li><a href="lesrooster.html">Lesrooster</a></li>
+          <li><a href="prijzen.html">Prijzen</a></li>
+          <li><a href="trainers.html">Trainers</a></li>
+          <li><a href="contact.html">Contact &amp; proefles</a></li>
+          <li><a href="https://www.linghogym.com/webshop" target="_blank" rel="noopener">Webshop ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=Helftheuvelweg+11,+5222AV+'s-Hertogenbosch" target="_blank" rel="noopener">Helftheuvelweg 11<br>5222 AV 's-Hertogenbosch</a></li>
+          <li><a href="tel:+31643961516">06 43 96 15 16</a></li>
+          <li><a href="mailto:info@linghogym.com">info@linghogym.com</a></li>
+          <li><a href="https://www.instagram.com/teamlingho/" target="_blank" rel="noopener">Instagram @teamlingho</a></li>
+          <li><a href="https://www.facebook.com/linghogym" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Openingstijden</h4>
+        <table class="uren-tabel">
+          <tr data-dag="1"><td>Ma</td><td>09:00–11:00 · 16:00–22:00</td></tr>
+          <tr data-dag="2"><td>Di</td><td>09:00–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="3"><td>Wo</td><td>06:30–11:00 · 14:00–22:00</td></tr>
+          <tr data-dag="4"><td>Do</td><td>06:30–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="5"><td>Vr</td><td>07:00–11:00 · 16:30–20:00</td></tr>
+          <tr data-dag="6"><td>Za</td><td>09:00–13:00</td></tr>
+          <tr data-dag="0"><td>Zo</td><td>09:00–13:00</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-onder">
+      <span>© 2026 Ling Ho Gym · Helftheuvelweg 11, 's-Hertogenbosch</span>
+      <span>With fighting spirit ★</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/31643961516?text=Hoi%20Ling%20Ho%20Gym!%20Ik%20wil%20graag%20een%20gratis%20proefles%20boeken." target="_blank" rel="noopener" aria-label="WhatsApp Ling Ho Gym">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.2c1.9 1 3.9 1.5 4.7 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.7c-.3.8-1.5 1.5-2.4 1.7-.6.1-1.4.2-4.1-.9-3.4-1.4-5.6-4.9-5.8-5.1-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.6.3.8.9 2.6 1 2.8.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.2.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.1 1 2.5 1.2.4.2.6.3.7.5.1.1.1.9-.2 1.6z"/></svg>
+</a>
+
+<script src="js/main.js" defer></script>
+<script src="js/rooster.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "producten": [
+    { "id": "rittenkaart", "naam": "10-rittenkaart", "tekst": "Tien keer sporten met groepslessen en fitnessbegeleiding.", "cent": 10000 },
+    { "id": "zonnebank", "naam": "Zonnebanktegoed", "tekst": "Tegoed voor de Ergoline-zonnebank, per blok van 4 minuten.", "cent": 200, "eenheid": "4 minuten", "maxAantal": 30 },
+    { "id": "cadeaubon", "naam": "Cadeaubon", "tekst": "Te besteden bij Healthclub Enjoy.", "varianten": [
+      { "id": "bon-25", "naam": "Cadeaubon €25", "cent": 2500 },
+      { "id": "bon-50", "naam": "Cadeaubon €50", "cent": 5000 },
+      { "id": "bon-100", "naam": "Cadeaubon €100", "cent": 10000 }
+    ] }
+  ]
+}

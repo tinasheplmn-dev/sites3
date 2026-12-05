@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserveren · kies je behandeling en moment | Kaylash Engelen</title>
+  <meta name="description" content="Reserveer online bij Kaylash in Engelen: kies je wimperbehandeling of spraytan, kies een beschikbaar slot en bevestig via WhatsApp. Ná 16:00 geldt €10 avondtoeslag.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zijde" aria-hidden="true"></canvas>
+  <div class="zijde-korrel" aria-hidden="true"></div>
+
+  <header class="kop-balk">
+    <div class="binnen">
+      <a class="wordmark" href="index.html" aria-label="Kaylash, naar home">
+        <svg class="mini-zegel" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="60" y="82" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="66" font-weight="500" fill="currentColor">K</text>
+        </svg>
+        <span class="wm-tekst">
+          <span class="naam">KAYLASH</span>
+          <span class="sub">beauty lounge</span>
+        </span>
+      </a>
+      <nav class="hoofdnav" aria-label="Hoofdmenu">
+        <a class="nav-link" href="wimperextensions.html">Wimpers</a>
+        <a class="nav-link" href="spraytan.html">Spraytan</a>
+        <a class="nav-link" href="over-kaylee.html">Over Kaylee</a>
+        <a class="nav-link" href="huisregels.html">Huisregels</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="knop knop-goud" href="reserveren.html">Reserveren</a>
+      </nav>
+      <button class="menu-knop" aria-label="Menu openen" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu-doek">
+    <nav aria-label="Mobiel menu">
+      <a href="index.html"><span>Home</span><span class="nr">01</span></a>
+      <a href="wimperextensions.html"><span>Wimperextensions</span><span class="nr">02</span></a>
+      <a href="spraytan.html"><span>Spraytan</span><span class="nr">03</span></a>
+      <a href="reserveren.html"><span>Reserveren</span><span class="nr">04</span></a>
+      <a href="over-kaylee.html"><span>Over Kaylee</span><span class="nr">05</span></a>
+      <a href="huisregels.html"><span>Huisregels</span><span class="nr">06</span></a>
+      <a href="contact.html"><span>Contact</span><span class="nr">07</span></a>
+    </nav>
+    <div class="menu-voet">
+      <a class="knop knop-goud" href="reserveren.html">Reserveer je moment</a>
+      <a class="knop knop-lijn" href="https://wa.me/31636079270" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="pagina-hero" style="padding-bottom:1.6rem">
+      <div class="omslag">
+        <p class="kruimel"><a href="index.html">Home</a> · Reserveren</p>
+        <span class="kicker">available appointments</span>
+        <h1>Reserveer je <em>moment</em></h1>
+        <p class="intro">Vier korte stappen en je aanvraag ligt bij Kaylee. Zij bevestigt persoonlijk via WhatsApp. Lees vooraf even de <a href="huisregels.html" style="color:var(--goud);border-bottom:1px solid var(--lijn)">huisregels</a>.</p>
+      </div>
+    </section>
+
+    <section class="sectie" style="padding-top:1.5rem">
+      <div class="omslag">
+        <div class="boek-schil">
+          <div class="boek-voortgang" aria-hidden="true">
+            <div class="vstap actief"><span class="bol">1</span><span class="vlabel">Behandeling</span></div>
+            <div class="vstap"><span class="bol">2</span><span class="vlabel">Moment</span></div>
+            <div class="vstap"><span class="bol">3</span><span class="vlabel">Gegevens</span></div>
+            <div class="vstap"><span class="bol">4</span><span class="vlabel">Bevestigen</span></div>
+          </div>
+
+          <div class="boek-paneel">
+            <noscript>
+              <p style="margin-bottom:1rem">De online boekingsflow heeft JavaScript nodig. Geen probleem: stuur Kaylee direct een bericht via <a href="https://wa.me/31636079270" style="color:var(--goud);border-bottom:1px solid var(--lijn)">WhatsApp (+31 6 36079270)</a> met je gewenste behandeling en moment.</p>
+            </noscript>
+
+            <!-- stap 1: behandeling -->
+            <div class="boek-stap actief">
+              <h2>Waar kom je voor?</h2>
+              <p class="stap-sub">Alle prijzen zoals op Kaylee’s prijslijst, zonder verborgen kosten.</p>
+              <div class="keuze-groep" id="behandeling-lijst"></div>
+              <label class="akkoord" id="remove-optie" style="display:none">
+                <input type="checkbox" id="remove-check">
+                <span>Ik draag nu nog een oude set die eerst verwijderd moet worden <b>(remove + nieuwe set: +€5)</b></span>
+              </label>
+              <div class="boek-acties">
+                <span></span>
+                <button class="knop knop-goud" id="naar-stap-2" disabled>Kies je moment <span class="pijl">→</span></button>
+              </div>
+            </div>
+
+            <!-- stap 2: moment -->
+            <div class="boek-stap">
+              <div class="agenda-kop">
+                <div class="display-kop">AVAILABLE APPOINTMENTS</div>
+                <span class="kicker" id="agenda-soort">Wimperextensions</span>
+              </div>
+              <div class="agenda-dagen" id="agenda-houder"></div>
+              <div class="agenda-legenda">
+                <span><span class="avond-stip" aria-hidden="true"></span>avondslot: ná 16:00 geldt €10 toeslag</span>
+                <span>Staat jouw moment er niet bij? <a href="https://wa.me/31636079270" target="_blank" rel="noopener" style="color:var(--goud);border-bottom:1px solid var(--lijn)">App Kaylee</a>.</span>
+              </div>
+              <div class="boek-acties">
+                <button class="terug-link" id="terug-1">← andere behandeling</button>
+                <button class="knop knop-goud" id="naar-stap-3" disabled>Vul je gegevens in <span class="pijl">→</span></button>
+              </div>
+            </div>
+
+            <!-- stap 3: gegevens -->
+            <div class="boek-stap">
+              <h2>Wie mag Kaylee verwachten?</h2>
+              <p class="stap-sub">Alleen je naam en telefoonnummer zijn nodig. De rest is optioneel.</p>
+              <form id="gegevens-form">
+                <div class="veld-grid">
+                  <div class="veld">
+                    <label for="f-naam">Naam *</label>
+                    <input id="f-naam" type="text" required autocomplete="name" placeholder="Je voor- en achternaam">
+                  </div>
+                  <div class="veld">
+                    <label for="f-tel">Telefoon *</label>
+                    <input id="f-tel" type="tel" required autocomplete="tel" placeholder="06 …">
+                  </div>
+                  <div class="veld breed">
+                    <label for="f-mail">E-mail (optioneel)</label>
+                    <input id="f-mail" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl">
+                  </div>
+                  <div class="veld breed">
+                    <label for="f-opmerking">Opmerking (optioneel)</label>
+                    <textarea id="f-opmerking" rows="3" placeholder="Bijv. eerste keer, gevoelige ogen, allergieën…"></textarea>
+                  </div>
+                </div>
+                <label class="akkoord">
+                  <input type="checkbox" required>
+                  <span>Ik heb de <a href="huisregels.html" target="_blank">huisregels</a> gelezen, waaronder: afzeggen kan kosteloos tot 24 uur van tevoren.</span>
+                </label>
+                <div class="boek-acties">
+                  <button class="terug-link" id="terug-2" type="button">← ander moment</button>
+                  <button class="knop knop-goud" type="submit">Naar het overzicht <span class="pijl">→</span></button>
+                </div>
+              </form>
+            </div>
+
+            <!-- stap 4: overzicht & bevestigen -->
+            <div class="boek-stap">
+              <div id="overzicht-schil">
+                <h2>Klopt dit zo?</h2>
+                <p class="stap-sub">Controleer je aanvraag en verstuur ’m via WhatsApp. Kaylee bevestigt persoonlijk.</p>
+                <div class="overzicht" id="overzicht"></div>
+                <div class="avond-melding" id="avond-melding" style="display:none">
+                  <svg width="16" height="16" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.5 9.5A5.5 5.5 0 1 1 5.5 2.5a4.4 4.4 0 0 0 7 7z" fill="none" stroke="#96793F" stroke-width="1.2"/></svg>
+                  <span>Je koos een <b>avondslot ná 16:00</b>. Hiervoor rekent Kaylee €10 avondtoeslag. Die is in de richtprijs meegenomen.</span>
+                </div>
+                <div class="boek-acties">
+                  <button class="terug-link" id="terug-3">← gegevens aanpassen</button>
+                  <div class="verstuur-opties">
+                    <button class="knop knop-goud" id="verstuur-wa">Verstuur via WhatsApp <span class="pijl">→</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="bevestiging" id="bevestiging" style="display:none">
+                <span class="kicker">dankjewel!</span>
+                <h2 class="serif-kop" style="font-size:clamp(1.8rem,4vw,2.6rem)">Je aanvraag is <em>onderweg</em></h2>
+                <p style="margin-top:1rem">Je bericht staat klaar in WhatsApp. Druk nog even op verzenden als dat niet al gebeurd is. Kaylee bevestigt je afspraak persoonlijk. Tot snel in de studio! ✨</p>
+                <a class="knop knop-lijn" href="index.html" style="margin-top:1.6rem">Terug naar home</a>
+              </div>
+            </div>
+          </div>
+
+          <p style="text-align:center;margin-top:1.6rem;font-size:.82rem;color:var(--inkt-zacht)">Deze agenda toont voorbeeld-beschikbaarheid in Kaylee’s eigen format; de definitieve tijd bevestigt zij altijd persoonlijk via WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <div class="omslag">
+      <div class="voet-grid">
+        <div>
+          <a class="wordmark" href="index.html">
+            <svg class="mini-zegel" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <text x="60" y="82" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="66" font-weight="500" fill="currentColor">K</text>
+            </svg>
+            <span class="wm-tekst">
+              <span class="naam">KAYLASH</span>
+              <span class="sub">beauty lounge</span>
+            </span>
+          </a>
+          <p class="voet-missie">Persoonlijke wimperstudio &amp; spraytan in Engelen, ’s-Hertogenbosch. Eén stoel, alle aandacht voor jou.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="wimperextensions.html">Wimperextensions</a></li>
+            <li><a href="spraytan.html">Spraytan</a></li>
+            <li><a href="reserveren.html">Reserveren</a></li>
+            <li><a href="huisregels.html">Huisregels</a></li>
+            <li><a href="over-kaylee.html">Over Kaylee</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+31636079270">+31 6 36079270</a></li>
+            <li><a href="https://wa.me/31636079270" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/kaylash.nl/" target="_blank" rel="noopener">Instagram @kaylash.nl</a></li>
+            <li><a href="contact.html">Engelen, ’s-Hertogenbosch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="voet-onder">
+        <span>© 2026 Kaylash · Engelen, ’s-Hertogenbosch</span>
+        <span>Op afspraak · ná 16:00 geldt €10 avondtoeslag</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/reserveren.js"></script>
+</body>
+</html>

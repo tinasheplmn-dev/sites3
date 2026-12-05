@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; gratis proefles | Ling Ho Gym Den Bosch</title>
+  <meta name="description" content="Boek je gratis proefles bij Ling Ho Gym: Helftheuvelweg 11, 's-Hertogenbosch (Jamfabriek, tegenover de Makro). Bel of app 06 43 96 15 16 of mail info@linghogym.com.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--navy-deep); }
+    #proefles { scroll-margin-top: 100px; }
+    .form-status { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--gold); min-height: 20px; margin-top: 10px; }
+  </style>
+</head>
+<body class="dark">
+
+<header class="site-header">
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a class="brand" href="index.html" aria-label="Ling Ho Gym, naar home">
+      <img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" width="46" height="46">
+      <span><span class="brand-name">Ling Ho Gym</span><span class="brand-sub">Thai · Kick · Boxing</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu openen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li class="nav-sluit"><button class="nav-toggle" aria-label="Menu sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></li>
+      <li><a href="lessen.html">Lessen</a></li>
+      <li><a href="lesrooster.html">Lesrooster</a></li>
+      <li><a href="prijzen.html">Prijzen</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+      <li><a class="btn btn-gold" href="#proefles">Gratis proefles</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="dark" style="position:relative">
+  <div class="spot" aria-hidden="true"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker reveal">De eerste stap is gratis</p>
+      <h1 class="reveal">Kom de sfeer<br><span style="color:var(--gold)">proeven</span></h1>
+      <p class="lede reveal">Een appje is genoeg, maar het formulier hieronder werkt ook. We plannen samen je gratis proefles in en zorgen dat je je vanaf minuut één thuis voelt.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ropes" style="color:var(--bone)" aria-hidden="true"><span></span><span></span><span></span></div></div>
+
+  <section class="section" id="proefles">
+    <div class="wrap contact-grid">
+
+      <!-- Formulier -->
+      <div class="reveal">
+        <div class="section-head" style="margin-bottom:26px">
+          <p class="kicker">Proefles of vraag</p>
+          <h2 style="font-size:clamp(32px,4vw,52px)">Meld je aan</h2>
+        </div>
+        <form id="proefles-form" novalidate>
+          <div class="form-rij">
+            <div class="veld"><label for="f-naam">Naam</label><input id="f-naam" name="naam" type="text" autocomplete="name" required placeholder="Je naam"></div>
+            <div class="veld"><label for="f-leeftijd">Leeftijd (optioneel)</label><input id="f-leeftijd" name="leeftijd" type="number" min="3" max="99" placeholder="Bijv. 27"></div>
+          </div>
+          <div class="form-rij">
+            <div class="veld"><label for="f-tel">Telefoon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 …"></div>
+            <div class="veld"><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" autocomplete="email" placeholder="jij@voorbeeld.nl"></div>
+          </div>
+          <div class="veld">
+            <label for="f-onderwerp">Waarvoor neem je contact op?</label>
+            <select id="f-onderwerp" name="onderwerp">
+              <option value="Proefles aanvragen" selected>Proefles aanvragen</option>
+              <option value="Vraag over de inhoud van een les">Vraag over de inhoud van een les</option>
+              <option value="Andere vraag">Andere vraag</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="f-les">Welke les lijkt je leuk?</label>
+            <select id="f-les" name="les">
+              <option value="Nog geen idee, verras me" selected>Nog geen idee, verras me</option>
+              <option>Kickboksen</option>
+              <option>Kickboksen Advanced</option>
+              <option>Padstraining Kickboksen</option>
+              <option>Boksen</option>
+              <option>Padstraining Boksen</option>
+              <option>MMA</option>
+              <option>Girls Only Kickboksen</option>
+              <option>Girls Only Advanced</option>
+              <option>Power WOD</option>
+              <option>Bokszaktraining / Pads</option>
+              <option>Worstelen Kids 3–7 jaar</option>
+              <option>Kickboksen Kids 4–7 jaar</option>
+              <option>Jeugd 8–17 jaar</option>
+              <option>Personal Training</option>
+            </select>
+          </div>
+          <div class="veld"><label for="f-bericht">Bericht (optioneel)</label><textarea id="f-bericht" name="bericht" placeholder="Vertel kort iets over jezelf, je ervaring of je vraag…"></textarea></div>
+          <div class="hero-cta" style="opacity:1;animation:none">
+            <button class="btn btn-gold" type="submit">Verstuur via e-mail</button>
+            <button class="btn btn-ghost" type="button" id="wa-verstuur">Of stuur via WhatsApp</button>
+          </div>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <div class="contact-info-blok reveal" style="--rd:.1s">
+        <div class="kaart-svg" aria-label="Kaart: Ling Ho Gym aan de Helftheuvelweg 11, 's-Hertogenbosch">
+          <svg viewBox="0 0 560 400" role="img">
+            <rect width="560" height="400" fill="#0d2450"/>
+            <!-- groen -->
+            <path d="M0 0h560v70L0 130z" fill="#10315e" opacity=".7"/>
+            <path d="M0 320l560-60v140H0z" fill="#10315e" opacity=".7"/>
+            <!-- A59 / randweg -->
+            <path d="M-10 260 C 140 235, 380 225, 570 205" stroke="#1c4585" stroke-width="26" fill="none"/>
+            <path d="M-10 260 C 140 235, 380 225, 570 205" stroke="#0d2450" stroke-width="2.5" stroke-dasharray="14 12" fill="none"/>
+            <text x="30" y="252" fill="#7ea0d6" style="font:700 13px 'JetBrains Mono',monospace" transform="rotate(-3 30 252)">A59 · RANDWEG</text>
+            <!-- Helftheuvelweg -->
+            <path d="M120 400 C 150 300, 200 190, 300 90" stroke="#1c4585" stroke-width="18" fill="none"/>
+            <text x="196" y="248" fill="#7ea0d6" style="font:700 12px 'JetBrains Mono',monospace" transform="rotate(-63 196 248)">HELFTHEUVELWEG</text>
+            <!-- blokken -->
+            <rect x="330" y="240" width="90" height="52" rx="4" fill="#123267"/>
+            <text x="375" y="271" fill="#7ea0d6" text-anchor="middle" style="font:700 11px 'JetBrains Mono',monospace">MAKRO</text>
+            <rect x="440" y="150" width="80" height="46" rx="4" fill="#123267"/>
+            <text x="480" y="178" fill="#7ea0d6" text-anchor="middle" style="font:700 11px 'JetBrains Mono',monospace">KARWEI</text>
+            <!-- Jamfabriek -->
+            <rect x="230" y="120" width="130" height="84" rx="5" fill="#16407e"/>
+            <text x="295" y="150" fill="#a8c4ec" text-anchor="middle" style="font:700 11px 'JetBrains Mono',monospace">DE JAMFABRIEK</text>
+            <text x="295" y="166" fill="#7ea0d6" text-anchor="middle" style="font:400 10px 'JetBrains Mono',monospace">loods D0.05</text>
+            <!-- pin -->
+            <g transform="translate(295 96)">
+              <circle cx="0" cy="76" r="26" fill="#e3a93c" opacity=".18">
+                <animate attributeName="r" values="20;32;20" dur="2.6s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values=".25;.05;.25" dur="2.6s" repeatCount="indefinite"/>
+              </circle>
+              <path d="M0 40 C -15 22, -22 12, -22 0 A 22 22 0 1 1 22 0 C 22 12, 15 22, 0 40z" fill="#e3a93c" transform="translate(0 44)"/>
+              <circle cx="0" cy="44" r="9.5" fill="#061229"/>
+              <path d="M0 39.5l1.6 3.2 3.5.5-2.5 2.5.6 3.5L0 47.6l-3.2 1.6.6-3.5-2.5-2.5 3.5-.5z" fill="#e3a93c"/>
+            </g>
+            <text x="295" y="230" fill="#f3efe6" text-anchor="middle" style="font:800 15px 'Archivo',sans-serif">LING HO GYM</text>
+            <text x="295" y="247" fill="#a8c4ec" text-anchor="middle" style="font:400 11px 'JetBrains Mono',monospace">Helftheuvelweg 11</text>
+            <!-- kompas -->
+            <g transform="translate(516 44)"><circle r="17" fill="none" stroke="#7ea0d6" stroke-width="1.4"/><path d="M0 -11l4 11-4-3-4 3z" fill="#e3a93c"/><text y="30" fill="#7ea0d6" text-anchor="middle" style="font:700 10px 'JetBrains Mono',monospace">N</text></g>
+          </svg>
+        </div>
+
+        <div class="info-kaart">
+          <h3>Zo vind je ons</h3>
+          <p>Locatie D0.05 van de Jamfabriek, tegenover de Makro en links van de Karwei.</p>
+          <ol class="route-stappen">
+            <li>Parkeer op de parkeerplaats aan de Helftheuvelweg, direct voor de poort.</li>
+            <li>Loop het terrein op via de voetgangerspoort.</li>
+            <li>Wij zitten in de 4e loods aan de rechterkant.</li>
+          </ol>
+          <div class="hero-cta" style="opacity:1;animation:none;margin-top:18px">
+            <a class="btn btn-navy" style="border:1.5px solid var(--line-dark)" href="https://maps.google.com/?q=Helftheuvelweg+11,+5222AV+'s-Hertogenbosch" target="_blank" rel="noopener">Route in Google Maps ↗</a>
+          </div>
+        </div>
+
+        <div class="info-kaart">
+          <h3>Direct contact</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+            <li>☎ <a href="tel:+31643961516" style="color:var(--gold)">06 43 96 15 16</a> (bellen of appen)</li>
+            <li>✉ <a href="mailto:info@linghogym.com" style="color:var(--gold)">info@linghogym.com</a></li>
+            <li>◎ <a href="https://www.instagram.com/teamlingho/" target="_blank" rel="noopener" style="color:var(--gold)">@teamlingho</a> op Instagram</li>
+          </ul>
+          <p data-open-nu style="font-family:var(--mono);font-size:12px;letter-spacing:.12em;margin-top:14px"></p>
+          <table class="uren-tabel" style="margin-top:10px">
+            <tr data-dag="1"><td>Ma</td><td>09:00–11:00 · 16:00–22:00</td></tr>
+            <tr data-dag="2"><td>Di</td><td>09:00–11:00 · 16:30–22:00</td></tr>
+            <tr data-dag="3"><td>Wo</td><td>06:30–11:00 · 14:00–22:00</td></tr>
+            <tr data-dag="4"><td>Do</td><td>06:30–11:00 · 16:30–22:00</td></tr>
+            <tr data-dag="5"><td>Vr</td><td>07:00–11:00 · 16:30–20:00</td></tr>
+            <tr data-dag="6"><td>Za</td><td>09:00–13:00</td></tr>
+            <tr data-dag="0"><td>Zo</td><td>09:00–13:00</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:1px solid var(--line-dark)">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-merk"><img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" loading="lazy" width="74" height="74">
+          <div><strong style="font-family:var(--display);font-size:22px;letter-spacing:.05em;text-transform:uppercase">Ling Ho Gym</strong>
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--gold)">THAI · KICK · BOXING</p></div>
+        </div>
+        <p style="margin-top:16px">De gezelligste vechtsportschool van Den Bosch. Sinds 1986, opgericht door oud-wereldkampioen John de Ling.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="lessen.html">Lessen</a></li>
+          <li><a href="lesrooster.html">Lesrooster</a></li>
+          <li><a href="prijzen.html">Prijzen</a></li>
+          <li><a href="trainers.html">Trainers</a></li>
+          <li><a href="contact.html">Contact &amp; proefles</a></li>
+          <li><a href="https://www.linghogym.com/webshop" target="_blank" rel="noopener">Webshop ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=Helftheuvelweg+11,+5222AV+'s-Hertogenbosch" target="_blank" rel="noopener">Helftheuvelweg 11<br>5222 AV 's-Hertogenbosch</a></li>
+          <li><a href="tel:+31643961516">06 43 96 15 16</a></li>
+          <li><a href="mailto:info@linghogym.com">info@linghogym.com</a></li>
+          <li><a href="https://www.instagram.com/teamlingho/" target="_blank" rel="noopener">Instagram @teamlingho</a></li>
+          <li><a href="https://www.facebook.com/linghogym" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Openingstijden</h4>
+        <table class="uren-tabel">
+          <tr data-dag="1"><td>Ma</td><td>09:00–11:00 · 16:00–22:00</td></tr>
+          <tr data-dag="2"><td>Di</td><td>09:00–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="3"><td>Wo</td><td>06:30–11:00 · 14:00–22:00</td></tr>
+          <tr data-dag="4"><td>Do</td><td>06:30–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="5"><td>Vr</td><td>07:00–11:00 · 16:30–20:00</td></tr>
+          <tr data-dag="6"><td>Za</td><td>09:00–13:00</td></tr>
+          <tr data-dag="0"><td>Zo</td><td>09:00–13:00</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-onder">
+      <span>© 2026 Ling Ho Gym · Helftheuvelweg 11, 's-Hertogenbosch</span>
+      <span>With fighting spirit ★</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/31643961516?text=Hoi%20Ling%20Ho%20Gym!%20Ik%20wil%20graag%20een%20gratis%20proefles%20boeken." target="_blank" rel="noopener" aria-label="WhatsApp Ling Ho Gym">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.2c1.9 1 3.9 1.5 4.7 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.7c-.3.8-1.5 1.5-2.4 1.7-.6.1-1.4.2-4.1-.9-3.4-1.4-5.6-4.9-5.8-5.1-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.6.3.8.9 2.6 1 2.8.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.2.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.1 1 2.5 1.2.4.2.6.3.7.5.1.1.1.9-.2 1.6z"/></svg>
+</a>
+
+<script src="js/main.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  const form = document.getElementById('proefles-form');
+  const status = document.getElementById('form-status');
+  const val = (id) => (document.getElementById(id).value || '').trim();
+
+  function bouwBericht() {
+    const regels = [
+      'Hoi Ling Ho Gym!',
+      '',
+      'Onderwerp: ' + val('f-onderwerp'),
+      'Naam: ' + (val('f-naam') || '-'),
+      val('f-leeftijd') ? 'Leeftijd: ' + val('f-leeftijd') : '',
+      'Les: ' + val('f-les'),
+      val('f-tel') ? 'Telefoon: ' + val('f-tel') : '',
+      val('f-mail') ? 'E-mail: ' + val('f-mail') : '',
+      val('f-bericht') ? '\nBericht:\n' + val('f-bericht') : '',
+    ].filter((r) => r !== '');
+    return regels.join('\n');
+  }
+
+  function check() {
+    if (!val('f-naam')) { status.textContent = '★ Vul even je naam in.'; document.getElementById('f-naam').focus(); return false; }
+    if (!val('f-tel') && !val('f-mail')) { status.textContent = '★ Laat een telefoonnummer of e-mailadres achter, dan kunnen we reageren.'; document.getElementById('f-tel').focus(); return false; }
+    return true;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!check()) return;
+    const onderwerp = encodeURIComponent(val('f-onderwerp') + ' - ' + val('f-naam'));
+    location.href = 'mailto:info@linghogym.com?subject=' + onderwerp + '&body=' + encodeURIComponent(bouwBericht());
+    status.textContent = '★ Je e-mailprogramma opent met je aanmelding. Druk daar op verzenden.';
+  });
+
+  document.getElementById('wa-verstuur').addEventListener('click', () => {
+    if (!check()) return;
+    window.open('https://wa.me/31643961516?text=' + encodeURIComponent(bouwBericht()), '_blank', 'noopener');
+    status.textContent = '★ WhatsApp opent met je aanmelding. Druk daar op verzenden.';
+  });
+})();
+</script>
+</body>
+</html>

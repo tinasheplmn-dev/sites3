@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wimperextensions · Light, Volume &amp; Mega Volume | Kaylash Engelen</title>
+  <meta name="description" content="Wimperextensions bij Kaylash in Engelen: Light Volume vanaf €40, Volume vanaf €45 en Mega Volume vanaf €50, met een helder opvulschema. Ontdek welke stijl bij jou past.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="zijde" aria-hidden="true"></canvas>
+  <div class="zijde-korrel" aria-hidden="true"></div>
+
+  <header class="kop-balk">
+    <div class="binnen">
+      <a class="wordmark" href="index.html" aria-label="Kaylash, naar home">
+        <svg class="mini-zegel" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="60" y="82" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="66" font-weight="500" fill="currentColor">K</text>
+        </svg>
+        <span class="wm-tekst">
+          <span class="naam">KAYLASH</span>
+          <span class="sub">beauty lounge</span>
+        </span>
+      </a>
+      <nav class="hoofdnav" aria-label="Hoofdmenu">
+        <a class="nav-link actief" href="wimperextensions.html">Wimpers</a>
+        <a class="nav-link" href="spraytan.html">Spraytan</a>
+        <a class="nav-link" href="over-kaylee.html">Over Kaylee</a>
+        <a class="nav-link" href="huisregels.html">Huisregels</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="knop knop-goud" href="reserveren.html">Reserveren</a>
+      </nav>
+      <button class="menu-knop" aria-label="Menu openen" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu-doek">
+    <nav aria-label="Mobiel menu">
+      <a href="index.html"><span>Home</span><span class="nr">01</span></a>
+      <a href="wimperextensions.html"><span>Wimperextensions</span><span class="nr">02</span></a>
+      <a href="spraytan.html"><span>Spraytan</span><span class="nr">03</span></a>
+      <a href="reserveren.html"><span>Reserveren</span><span class="nr">04</span></a>
+      <a href="over-kaylee.html"><span>Over Kaylee</span><span class="nr">05</span></a>
+      <a href="huisregels.html"><span>Huisregels</span><span class="nr">06</span></a>
+      <a href="contact.html"><span>Contact</span><span class="nr">07</span></a>
+    </nav>
+    <div class="menu-voet">
+      <a class="knop knop-goud" href="reserveren.html">Reserveer je moment</a>
+      <a class="knop knop-lijn" href="https://wa.me/31636079270" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="pagina-hero">
+      <div class="omslag">
+        <p class="kruimel"><a href="index.html">Home</a> · Wimperextensions</p>
+        <span class="kicker">van subtiel tot statement</span>
+        <h1>Wimpers in <em>jouw</em> stijl</h1>
+        <p class="intro">Drie stijlen, één handschrift: netjes gezet, passend bij jouw ogen en je natuurlijke wimpers. Kaylee adviseert eerlijk, ook als dat betekent dat een subtielere set jou mooier staat.</p>
+      </div>
+    </section>
+
+    <section class="sectie" style="padding-top:1rem">
+      <div class="omslag">
+        <div class="stijl-grid">
+          <div class="stijl-kaart reveal">
+            <span class="vlag">natuurlijk</span>
+            <div class="oog" aria-hidden="true">
+              <svg viewBox="0 0 150 66" data-lashes="8" data-spread="66" data-lift="0.82">
+                <path class="lijn-oog" d="M14 60c18 8 104 8 122 0"/>
+              </svg>
+            </div>
+            <h3>Light Volume</h3>
+            <div class="vanaf">€40 <small>nieuwe set</small></div>
+            <p class="omschrijving">Zachte volheid die je eigen wimpers net dat beetje meer geeft. Perfect als je “opgemaakt zonder make-up” wilt. Voor elke dag.</p>
+            <div class="opvul">
+              <span class="caps">Opvullen</span>
+              <div class="opvul-rij"><span>1 week</span><b>€25</b></div>
+              <div class="opvul-rij"><span>2 weken</span><b>€30</b></div>
+              <div class="opvul-rij"><span>3 weken</span><b>€35</b></div>
+            </div>
+            <a class="knop knop-lijn" href="reserveren.html">Reserveer Light</a>
+          </div>
+
+          <div class="stijl-kaart uitgelicht reveal">
+            <span class="vlag">meest gekozen</span>
+            <div class="oog" aria-hidden="true">
+              <svg viewBox="0 0 150 66" data-lashes="14" data-spread="72" data-lift="0.95">
+                <path class="lijn-oog" d="M14 60c18 8 104 8 122 0"/>
+              </svg>
+            </div>
+            <h3>Volume</h3>
+            <div class="vanaf">€45 <small>nieuwe set</small></div>
+            <p class="omschrijving">Vol, gedefinieerd en toch verfijnd. De balans tussen natuurlijk en aanwezig. Dit is de set waar de meeste klanten voor terugkomen.</p>
+            <div class="opvul">
+              <span class="caps">Opvullen</span>
+              <div class="opvul-rij"><span>1 week</span><b>€30</b></div>
+              <div class="opvul-rij"><span>2 weken</span><b>€35</b></div>
+              <div class="opvul-rij"><span>3 weken</span><b>€40</b></div>
+            </div>
+            <a class="knop knop-goud" href="reserveren.html">Reserveer Volume</a>
+          </div>
+
+          <div class="stijl-kaart reveal">
+            <span class="vlag">statement</span>
+            <div class="oog" aria-hidden="true">
+              <svg viewBox="0 0 150 66" data-lashes="22" data-spread="78" data-lift="1.05">
+                <path class="lijn-oog" d="M14 60c18 8 104 8 122 0"/>
+              </svg>
+            </div>
+            <h3>Mega Volume</h3>
+            <div class="vanaf">€50 <small>nieuwe set</small></div>
+            <p class="omschrijving">Maximale volheid en drama, met behoud van een nette wimperrand. Voor wie hoofden wil laten omdraaien, feestje of niet.</p>
+            <div class="opvul">
+              <span class="caps">Opvullen</span>
+              <div class="opvul-rij"><span>1 week</span><b>€35</b></div>
+              <div class="opvul-rij"><span>2 weken</span><b>€40</b></div>
+              <div class="opvul-rij"><span>3 weken</span><b>€45</b></div>
+            </div>
+            <a class="knop knop-lijn" href="reserveren.html">Reserveer Mega</a>
+          </div>
+        </div>
+
+        <div class="midden reveal" style="margin-top:2rem">
+          <span class="avond-noot">
+            <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.5 9.5A5.5 5.5 0 1 1 5.5 2.5a4.4 4.4 0 0 0 7 7z" fill="none" stroke="#96793F" stroke-width="1.2"/></svg>
+            remove + nieuwe set €5 · remove los €10 · ná 16:00 +€10 avondtoeslag
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectie" style="padding-top:0">
+      <div class="omslag">
+        <div class="keuzehulp reveal">
+          <span class="kicker">welke stijl past bij mij?</span>
+          <div class="keuzehulp-rij" style="margin-top:1.2rem">
+            <div class="keuzehulp-item">
+              <h4><span>Light Volume</span> als…</h4>
+              <p>…je fris en verzorgd wilt ogen zonder dat iemand doorheeft waaróm. Ideaal voor werk, een natuurlijke look of je allereerste set.</p>
+            </div>
+            <div class="keuzehulp-item">
+              <h4><span>Volume</span> als…</h4>
+              <p>…je mascara voorgoed wilt overslaan. Duidelijk vollere wimpers die toch zacht en vrouwelijk blijven. Mooi op foto’s én in het echt.</p>
+            </div>
+            <div class="keuzehulp-item">
+              <h4><span>Mega Volume</span> als…</h4>
+              <p>…je van glamour houdt. Dichte, donkere waaiers voor een intense blik. Kaylee kijkt eerst of je natuurlijke wimpers dit aankunnen.</p>
+            </div>
+          </div>
+          <p style="margin-top:1.6rem;font-size:.92rem;color:var(--inkt-zacht)">Twijfel je? Kaylee adviseert bij je afspraak eerlijk wat bij jouw ogen en wimpers past, zo nodig iets natuurlijker dan je vroeg. Daar ben je achteraf blij mee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectie" style="padding-top:0">
+      <div class="omslag">
+        <div class="sectie-kop reveal">
+          <span class="kicker">zo blijven ze mooi</span>
+          <h2 class="serif-kop">Je wimpers wassen, <em>stap voor stap</em></h2>
+          <p>Schone wimpers blijven langer zitten én je ogen blijven gezond. Kaylee’s eigen routine:</p>
+        </div>
+        <div class="nazorg-grid">
+          <div class="nazorg-stap reveal">
+            <div class="nr">1</div>
+            <h4>Water</h4>
+            <p>Vind je het fijn, maak dan eerst je wimpers nat. Het hoeft niet per se.</p>
+          </div>
+          <div class="nazorg-stap reveal">
+            <div class="nr">2</div>
+            <h4>Lashshampoo</h4>
+            <p>Neem een pompje lashshampoo op je kwast; direct op de wimpers kan ook.</p>
+          </div>
+          <div class="nazorg-stap reveal">
+            <div class="nr">3</div>
+            <h4>Wassen</h4>
+            <p>Houd vooral de wimperrand goed schoon, want daar zitten de meeste bacteriën en oliën. Gebruik een wimperborsteltje of oogschaduwkwast.</p>
+          </div>
+          <div class="nazorg-stap reveal">
+            <div class="nr">4</div>
+            <h4>Drogen</h4>
+            <p>Droog met een wimperborsteltje en een waaier. Een föhn werkt ook, op de koudste stand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sectie" style="padding-top:0">
+      <div class="omslag">
+        <div class="cta-band reveal">
+          <span class="glans-band" aria-hidden="true"></span>
+          <span class="kicker">klaar voor jouw set?</span>
+          <h2 class="serif-kop">Reserveer je <em>wimpermoment</em></h2>
+          <p>Kies je stijl en je moment. Kaylee bevestigt persoonlijk via WhatsApp.</p>
+          <div class="hero-cta" style="justify-content:center">
+            <a class="knop knop-goud" href="reserveren.html">Reserveer nu <span class="pijl">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <div class="omslag">
+      <div class="voet-grid">
+        <div>
+          <a class="wordmark" href="index.html">
+            <svg class="mini-zegel" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <text x="60" y="82" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="66" font-weight="500" fill="currentColor">K</text>
+            </svg>
+            <span class="wm-tekst">
+              <span class="naam">KAYLASH</span>
+              <span class="sub">beauty lounge</span>
+            </span>
+          </a>
+          <p class="voet-missie">Persoonlijke wimperstudio &amp; spraytan in Engelen, ’s-Hertogenbosch. Eén stoel, alle aandacht voor jou.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="wimperextensions.html">Wimperextensions</a></li>
+            <li><a href="spraytan.html">Spraytan</a></li>
+            <li><a href="reserveren.html">Reserveren</a></li>
+            <li><a href="huisregels.html">Huisregels</a></li>
+            <li><a href="over-kaylee.html">Over Kaylee</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+31636079270">+31 6 36079270</a></li>
+            <li><a href="https://wa.me/31636079270" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/kaylash.nl/" target="_blank" rel="noopener">Instagram @kaylash.nl</a></li>
+            <li><a href="contact.html">Engelen, ’s-Hertogenbosch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="voet-onder">
+        <span>© 2026 Kaylash · Engelen, ’s-Hertogenbosch</span>
+        <span>Op afspraak · ná 16:00 geldt €10 avondtoeslag</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

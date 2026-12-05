@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaylash · wimperstudio &amp; spraytan in Engelen, ’s-Hertogenbosch</title>
+  <meta name="description" content="Kaylash is de persoonlijke wimperstudio van Kaylee in Engelen (’s-Hertogenbosch): Light, Volume en Mega Volume wimperextensions, en sinds kort ook spraytans. Reserveer je moment online.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <meta property="og:title" content="Kaylash · wimperstudio & spraytan in Engelen">
+  <meta property="og:description" content="Wimpers die je ogen laten spreken, en een zomerse glow om mee naar huis te nemen. Persoonlijke studio van Kaylee in Engelen, ’s-Hertogenbosch.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Kaylash",
+    "description": "Wimperstudio en spraytan-studio van Kaylee in Engelen, 's-Hertogenbosch.",
+    "telephone": "+31636079270",
+    "url": "https://kaylash.nl",
+    "sameAs": ["https://www.instagram.com/kaylash.nl/"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Engelen", "addressRegion": "Noord-Brabant", "addressCountry": "NL" },
+    "priceRange": "€25–€50"
+  }
+  </script>
+</head>
+<body>
+  <canvas id="zijde" aria-hidden="true"></canvas>
+  <div class="zijde-korrel" aria-hidden="true"></div>
+
+  <!-- knipoog-opening: de site opent als een oog, 1x per sessie -->
+  <div id="knipoog" aria-hidden="true">
+    <div class="lid lid-boven">
+      <svg class="franje" viewBox="0 0 520 28" data-lashes="30" data-spread="150" data-lift="0.42" style="transform:translateX(-50%) scaleY(-1)"></svg>
+    </div>
+    <div class="lid lid-onder"></div>
+  </div>
+
+  <header class="kop-balk">
+    <div class="binnen">
+      <a class="wordmark" href="index.html" aria-label="Kaylash, naar home">
+        <svg class="mini-zegel" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="60" y="82" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="66" font-weight="500" fill="currentColor">K</text>
+        </svg>
+        <span class="wm-tekst">
+          <span class="naam">KAYLASH</span>
+          <span class="sub">beauty lounge</span>
+        </span>
+      </a>
+      <nav class="hoofdnav" aria-label="Hoofdmenu">
+        <a class="nav-link" href="wimperextensions.html">Wimpers</a>
+        <a class="nav-link" href="spraytan.html">Spraytan</a>
+        <a class="nav-link" href="over-kaylee.html">Over Kaylee</a>
+        <a class="nav-link" href="huisregels.html">Huisregels</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="knop knop-goud" href="reserveren.html">Reserveren</a>
+      </nav>
+      <button class="menu-knop" aria-label="Menu openen" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu-doek">
+    <nav aria-label="Mobiel menu">
+      <a href="index.html"><span>Home</span><span class="nr">01</span></a>
+      <a href="wimperextensions.html"><span>Wimperextensions</span><span class="nr">02</span></a>
+      <a href="spraytan.html"><span>Spraytan</span><span class="nr">03</span></a>
+      <a href="reserveren.html"><span>Reserveren</span><span class="nr">04</span></a>
+      <a href="over-kaylee.html"><span>Over Kaylee</span><span class="nr">05</span></a>
+      <a href="huisregels.html"><span>Huisregels</span><span class="nr">06</span></a>
+      <a href="contact.html"><span>Contact</span><span class="nr">07</span></a>
+    </nav>
+    <div class="menu-voet">
+      <a class="knop knop-goud" href="reserveren.html">Reserveer je moment</a>
+      <a class="knop knop-lijn" href="https://wa.me/31636079270" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ HERO: monogram-podium ============ -->
+    <section class="hero hero-podium">
+      <div class="omslag">
+        <h1 class="visueel-verborgen">Kaylash, wimperstudio en spraytan in Engelen</h1>
+        <div class="hero-logo op-1">
+          <svg viewBox="0 0 600 600" role="img" aria-label="Kaylash Beauty Lounge">
+            <defs>
+              <linearGradient id="goudfolie" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#C9AD73"/>
+                <stop offset=".5" stop-color="#A98B4F"/>
+                <stop offset="1" stop-color="#C2A365"/>
+              </linearGradient>
+            </defs>
+            <circle cx="300" cy="300" r="282" fill="none" stroke="url(#goudfolie)" stroke-width="2.5"/>
+            <circle cx="300" cy="300" r="272" fill="none" stroke="url(#goudfolie)" stroke-width="1.1"/>
+            <text x="292" y="330" font-family="'Cormorant Garamond', Georgia, serif" font-size="248" font-weight="500" text-anchor="middle" fill="url(#goudfolie)">K</text>
+            <path d="M402 148 C338 92 222 102 198 210 C186 268 206 330 260 352" fill="none" stroke="url(#goudfolie)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M342 326 C400 368 470 376 510 342 C536 318 522 286 496 294 C472 302 478 334 514 338" fill="none" stroke="url(#goudfolie)" stroke-width="5.5" stroke-linecap="round"/>
+            <text x="305" y="420" font-family="'Cormorant Garamond', Georgia, serif" font-size="68" font-weight="500" letter-spacing="10" text-anchor="middle" fill="url(#goudfolie)">KAYLASH</text>
+            <line x1="172" y1="448" x2="280" y2="448" stroke="url(#goudfolie)" stroke-width="1.6"/>
+            <line x1="320" y1="448" x2="428" y2="448" stroke="url(#goudfolie)" stroke-width="1.6"/>
+            <path d="M300 435 l4.5 8.5 8.5 4.5 -8.5 4.5 -4.5 8.5 -4.5 -8.5 -8.5 -4.5 8.5 -4.5 z" fill="url(#goudfolie)"/>
+            <text x="304" y="488" font-family="Jost, sans-serif" font-size="25" font-weight="400" letter-spacing="8" text-anchor="middle" fill="url(#goudfolie)">BEAUTY LOUNGE</text>
+          </svg>
+        </div>
+        <span class="kicker op-2">wimperstudio &amp; spraytan · Engelen</span>
+        <p class="hero-onder op-2">Wimpers die je ogen laten spreken, en een zomerse glow om mee naar huis te nemen.</p>
+        <div class="hero-cta op-3">
+          <a class="knop knop-goud" href="reserveren.html">Reserveer je moment <span class="pijl">→</span></a>
+          <a class="knop knop-lijn" href="wimperextensions.html">Bekijk de stijlen</a>
+        </div>
+        <p class="hero-noot op-4"><span class="ster" aria-hidden="true">★★★★★</span> klanten over Kaylee: “je voelt je meteen op je gemak”</p>
+      </div>
+      <div class="hero-boogstrip" aria-hidden="true">
+        <div class="waaier"><svg viewBox="0 0 300 90" data-lashes="17" data-spread="88"></svg></div>
+        <p class="strip-labels">light volume · volume · mega volume · spraytan</p>
+      </div>
+    </section>
+
+    <!-- ============ DIENSTEN ============ -->
+    <section class="sectie">
+      <div class="omslag">
+        <div class="sectie-kop reveal">
+          <span class="kicker">waarvoor kom je langs?</span>
+          <h2 class="serif-kop">Twee manieren om te <em>stralen</em></h2>
+        </div>
+        <div class="diensten-grid">
+          <a class="dienst-kaart reveal" href="wimperextensions.html">
+            <video data-lui muted loop playsinline preload="metadata" aria-hidden="true">
+              <source src="assets/video/reel-lash-close.mp4" type="video/mp4">
+            </video>
+            <span class="sluier" aria-hidden="true"></span>
+            <span class="glans" aria-hidden="true"></span>
+            <span class="inhoud">
+              <span>
+                <h3>Wimperextensions</h3>
+                <p>Light · Volume · Mega Volume</p>
+              </span>
+              <span class="rondpijl" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 14L14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </span>
+          </a>
+          <a class="dienst-kaart reveal" href="spraytan.html">
+            <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+              <defs>
+                <linearGradient id="dk-lucht" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F3E7CE"/>
+                  <stop offset=".5" stop-color="#E6CFA4"/>
+                  <stop offset="1" stop-color="#C89B5F"/>
+                </linearGradient>
+                <radialGradient id="dk-zon" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#F0D391"/>
+                  <stop offset=".7" stop-color="#DDB068"/>
+                  <stop offset="1" stop-color="#C99B53"/>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="380" fill="url(#dk-lucht)"/>
+              <circle cx="150" cy="150" r="66" fill="url(#dk-zon)"/>
+              <g stroke="#B7924E" stroke-width="1.2" opacity=".5" fill="none">
+                <path d="M-10 236c50-16 270-16 320 0"/>
+                <path d="M-10 268c55-20 275-20 320 0"/>
+                <path d="M-10 302c60-24 280-24 320 0"/>
+                <path d="M-10 338c60-18 280-18 320 0"/>
+              </g>
+              <g fill="#FDF9EF" opacity=".8">
+                <circle cx="60" cy="80" r="2"/>
+                <circle cx="238" cy="60" r="1.6"/>
+                <circle cx="210" cy="108" r="1.3"/>
+                <circle cx="88" cy="48" r="1.4"/>
+              </g>
+            </svg>
+            <span class="sluier" aria-hidden="true"></span>
+            <span class="glans" aria-hidden="true"></span>
+            <span class="nieuw-vlag">nieuw!</span>
+            <span class="inhoud">
+              <span>
+                <h3>Spraytan</h3>
+                <p>Egale, natuurlijke glow · ± 25 min</p>
+              </span>
+              <span class="rondpijl" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 14L14 4M6 4h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRIJSLIJST ============ -->
+    <section class="sectie">
+      <div class="omslag">
+        <div class="prijs-boog reveal">
+          <div class="prijs-kop">
+            <div class="display-kop shimmer">KAYLASH.NL</div>
+            <span class="kicker">price list</span>
+          </div>
+
+          <div class="prijs-groep">
+            <div class="prijs-groep-kop"><span>Light Volume</span><span class="bedrag">€40,00</span></div>
+            <div class="prijs-rij"><span>1 week opvullen</span><span class="stippel"></span><span class="bedrag">€25</span></div>
+            <div class="prijs-rij"><span>2 weken opvullen</span><span class="stippel"></span><span class="bedrag">€30</span></div>
+            <div class="prijs-rij"><span>3 weken opvullen</span><span class="stippel"></span><span class="bedrag">€35</span></div>
+          </div>
+
+          <div class="prijs-groep">
+            <div class="prijs-groep-kop"><span>Volume</span><span class="bedrag">€45,00</span></div>
+            <div class="prijs-rij"><span>1 week opvullen</span><span class="stippel"></span><span class="bedrag">€30</span></div>
+            <div class="prijs-rij"><span>2 weken opvullen</span><span class="stippel"></span><span class="bedrag">€35</span></div>
+            <div class="prijs-rij"><span>3 weken opvullen</span><span class="stippel"></span><span class="bedrag">€40</span></div>
+          </div>
+
+          <div class="prijs-groep">
+            <div class="prijs-groep-kop"><span>Mega Volume</span><span class="bedrag">€50,00</span></div>
+            <div class="prijs-rij"><span>1 week opvullen</span><span class="stippel"></span><span class="bedrag">€35</span></div>
+            <div class="prijs-rij"><span>2 weken opvullen</span><span class="stippel"></span><span class="bedrag">€40</span></div>
+            <div class="prijs-rij"><span>3 weken opvullen</span><span class="stippel"></span><span class="bedrag">€45</span></div>
+          </div>
+
+          <div class="prijs-groep">
+            <div class="prijs-groep-kop"><span>Extra’s</span><span class="bedrag"></span></div>
+            <div class="prijs-rij"><span>Remove + nieuwe set</span><span class="stippel"></span><span class="bedrag">€5</span></div>
+            <div class="prijs-rij"><span>Remove</span><span class="stippel"></span><span class="bedrag">€10</span></div>
+            <div class="prijs-rij"><span>Spraytan</span><span class="stippel"></span><span class="bedrag">€30</span></div>
+          </div>
+
+          <p class="prijs-voetnoot">Voordat je een afspraak maakt: lees a.u.b. eerst <a href="huisregels.html">mijn huisregels</a>.</p>
+        </div>
+        <div class="midden reveal" style="margin-top:1.6rem">
+          <span class="avond-noot">
+            <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><path d="M12.5 9.5A5.5 5.5 0 1 1 5.5 2.5a4.4 4.4 0 0 0 7 7z" fill="none" stroke="#96793F" stroke-width="1.2"/></svg>
+            afspraken ná 16:00 · avondtoeslag +€10
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZO WERKT HET ============ -->
+    <section class="sectie" style="padding-top:0">
+      <div class="omslag">
+        <div class="sectie-kop reveal">
+          <span class="kicker">reserveren</span>
+          <h2 class="serif-kop">Je moment is zo <em>gepland</em></h2>
+        </div>
+        <div class="stappen">
+          <div class="stap reveal">
+            <h3>Kies je behandeling</h3>
+            <p>Nieuwe set, opvullen of een spraytan, met de prijzen er meteen bij. Geen verrassingen.</p>
+          </div>
+          <div class="stap reveal">
+            <h3>Kies je moment</h3>
+            <p>Je ziet de beschikbare sloten per dag, precies zoals in Kaylee’s agenda. Avondslot? Dan zie je de toeslag direct.</p>
+          </div>
+          <div class="stap reveal">
+            <h3>Bevestig via WhatsApp</h3>
+            <p>Je aanvraag gaat rechtstreeks naar Kaylee. Zij bevestigt persoonlijk, en dan is dat moment van jou.</p>
+          </div>
+        </div>
+        <div class="midden reveal" style="margin-top:2.4rem">
+          <a class="knop knop-goud" href="reserveren.html">Start de boekingsflow <span class="pijl">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="sectie">
+      <div class="omslag midden">
+        <div class="waaier" aria-hidden="true"><svg viewBox="0 0 300 90" data-lashes="15" data-spread="82"></svg></div>
+        <div class="sectie-kop reveal">
+          <span class="kicker">lieve woorden</span>
+          <h2 class="serif-kop">Wat klanten over <em>Kaylee</em> zeggen</h2>
+        </div>
+
+        <div class="review-podium reveal">
+          <div class="review-slide">
+            <span class="sterren" aria-label="5 sterren">★★★★★</span>
+            <blockquote>Kaylee is zo iemand die je meteen op je gemak stelt. Ze luistert goed naar wat je mooi vindt en kijkt ook eerlijk mee naar wat bij je past. Het resultaat is precies goed.</blockquote>
+            <cite>Lisa</cite>
+          </div>
+          <div class="review-slide">
+            <span class="sterren" aria-label="5 sterren">★★★★★</span>
+            <blockquote>De salon is klein en persoonlijk, waardoor het niet voelt alsof je zomaar een nummertje bent. Mijn wimpers zijn iedere keer weer prachtig en ik ga altijd ontspannen naar huis.</blockquote>
+            <cite>Femke</cite>
+          </div>
+          <div class="review-slide">
+            <span class="sterren" aria-label="5 sterren">★★★★★</span>
+            <blockquote>Voor het eerst een spraytan laten doen bij Kaylee en ik vond het best spannend. Het resultaat was supermooi en natuurlijk. Je merkt gewoon dat ze weet wat ze doet.</blockquote>
+            <cite>Sophie · spraytan</cite>
+          </div>
+          <div class="review-slide">
+            <span class="sterren" aria-label="5 sterren">★★★★★</span>
+            <blockquote>Ik heb bij verschillende salons mijn wimpers laten doen, maar het verschil zit vooral in de aandacht die zij geeft. Ze kijkt naar wat bij jou past in plaats van standaard hetzelfde te doen bij iedereen.</blockquote>
+            <cite>Britt</cite>
+          </div>
+          <div class="review-slide">
+            <span class="sterren" aria-label="5 sterren">★★★★★</span>
+            <blockquote>Voor mijn bruiloft heb ik mijn wimpers laten doen bij Kaylee en ik ben zo blij met het resultaat. Ze begreep precies wat ik wilde: mooi op foto’s, maar nog steeds mezelf.</blockquote>
+            <cite>Ilse</cite>
+          </div>
+          <div class="review-slide">
+            <span class="sterren" aria-label="5 sterren">★★★★★</span>
+            <blockquote>Ze is perfectionistisch op een goede manier en gaat pas door als ze zelf tevreden is met het resultaat. Dat geeft vertrouwen. Een afspraak voelt echt als een momentje voor jezelf.</blockquote>
+            <cite>Eva</cite>
+          </div>
+          <div class="review-stippen" role="tablist" aria-label="Kies een review"></div>
+        </div>
+      </div>
+
+      <div class="review-lint-houder" aria-hidden="true">
+        <div class="review-lint">
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Demi</strong> · “Ze is heel precies in haar werk en neemt echt de tijd.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Iris</strong> · “De kleur was prachtig en heel natuurlijk.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Romy</strong> · “Wat Kaylee zo goed maakt, is dat ze echt luistert.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Esmee</strong> · “Superlief, professioneel en je voelt je meteen welkom.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Noa</strong> · “Ze neemt de tijd, werkt hygiënisch en vraagt goed naar je wensen.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Fleur</strong> · “Ze is eerlijk. Dat geeft veel vertrouwen.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Sharon</strong> · “De kleur was mooi egaal en precies zoals ik hoopte.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Yara</strong> · “Je gaat met een goed gevoel de deur uit.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Marit</strong> · “Een kleine studio met een groot verschil in kwaliteit.”</span></span>
+          <span class="review-chip"><span class="sterren">★★★★★</span><span><strong>Chantal</strong> · “Kaylee is echt een vakvrouw.”</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OVER KAYLEE TEASER ============ -->
+    <section class="sectie" style="padding-top:0">
+      <div class="omslag">
+        <div class="over-grid">
+          <div class="portret-boog reveal">
+            <div class="portret-leeg">
+              <!-- portretfoto van Kaylee volgt, plek is klaar -->
+              <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="24" r="10" fill="none" stroke="#96793F" stroke-width="1.4"/>
+                <path d="M14 52c3-10 10-15 18-15s15 5 18 15" fill="none" stroke="#96793F" stroke-width="1.4"/>
+              </svg>
+              <span class="kicker">Kaylee</span>
+              <p>portret volgt binnenkort</p>
+            </div>
+          </div>
+          <div class="reveal">
+            <span class="kicker">het gezicht achter Kaylash</span>
+            <h2 class="serif-kop">Hi, ik ben <em>Kaylee</em></h2>
+            <p style="margin-top:1.1rem;color:var(--inkt-zacht)">Mijn passie ligt in beauty en het creëren van looks waarin jij je mooi en zelfverzekerd voelt. Met veel aandacht en plezier zorg ik ervoor dat iedere behandeling persoonlijk en ontspannen aanvoelt.</p>
+            <p style="margin-top:.9rem;color:var(--inkt-zacht)">Bij Kaylash draait het niet alleen om mooie wimpers of een mooie teint, maar ook om een fijn moment voor jezelf.</p>
+            <p class="handtekening">Kaylee</p>
+            <a class="knop knop-lijn" href="over-kaylee.html" style="margin-top:1.2rem">Lees mijn verhaal <span class="pijl">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="sectie" style="padding-top:0">
+      <div class="omslag">
+        <div class="cta-band reveal">
+          <span class="glans-band" aria-hidden="true"></span>
+          <span class="kicker">jouw moment wacht</span>
+          <h2 class="serif-kop">Klaar om te <em>stralen</em>?</h2>
+          <p>Kies je behandeling, kies je moment en bevestig via WhatsApp. Kaylee neemt persoonlijk contact met je op.</p>
+          <div class="hero-cta" style="justify-content:center">
+            <a class="knop knop-goud" href="reserveren.html">Reserveer je moment <span class="pijl">→</span></a>
+            <a class="knop knop-lijn" href="https://wa.me/31636079270" target="_blank" rel="noopener" style="color:var(--ivoor);border-color:rgba(251,248,241,.35)">Liever even appen?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="voet">
+    <div class="omslag">
+      <div class="voet-grid">
+        <div>
+          <a class="wordmark" href="index.html">
+            <svg class="mini-zegel" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <text x="60" y="82" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="66" font-weight="500" fill="currentColor">K</text>
+            </svg>
+            <span class="wm-tekst">
+              <span class="naam">KAYLASH</span>
+              <span class="sub">beauty lounge</span>
+            </span>
+          </a>
+          <p class="voet-missie">Persoonlijke wimperstudio &amp; spraytan in Engelen, ’s-Hertogenbosch. Eén stoel, alle aandacht voor jou.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="wimperextensions.html">Wimperextensions</a></li>
+            <li><a href="spraytan.html">Spraytan</a></li>
+            <li><a href="reserveren.html">Reserveren</a></li>
+            <li><a href="huisregels.html">Huisregels</a></li>
+            <li><a href="over-kaylee.html">Over Kaylee</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+31636079270">+31 6 36079270</a></li>
+            <li><a href="https://wa.me/31636079270" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/kaylash.nl/" target="_blank" rel="noopener">Instagram @kaylash.nl</a></li>
+            <li><a href="contact.html">Engelen, ’s-Hertogenbosch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="voet-onder">
+        <span>© 2026 Kaylash · Engelen, ’s-Hertogenbosch</span>
+        <span>Op afspraak · ná 16:00 geldt €10 avondtoeslag</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

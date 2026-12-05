@@ -1,0 +1,261 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/bouwkundig-zwembad-brabant",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/bouwkundig-zwembad-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/kosten-zwembad-aanleggen-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/landingspagina/zwembad-aanleggen",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/leveringsgebied-zwembadaanleg-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/tilburg-zwembadaanleg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-breda",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-dongen",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-goirle",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-hulten",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-oisterwijk",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-riel",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-rijen",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleg-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-aanleggen-in-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-bouw-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-brabant",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-zwemvijver-aanleg-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembadaanleg-brabant",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembadbouw-brabant",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembadbouw-tilburg",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-siervijver",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/waarom-u-zou-moeten-overwegen-om-deze-zomer-een-zwembad-of-zwemvijver-te-laten-aanleggen",
+      "destination": "/zwembaden",
+      "permanent": true
+    },
+    {
+      "source": "/natuurlijk-zwembad-brabant",
+      "destination": "/zwemvijvers",
+      "permanent": true
+    },
+    {
+      "source": "/natuurlijk-zwembad-tilburg",
+      "destination": "/zwemvijvers",
+      "permanent": true
+    },
+    {
+      "source": "/landingspagina/zwemvijver-aanleggen",
+      "destination": "/zwemvijvers",
+      "permanent": true
+    },
+    {
+      "source": "/zwemvijver-aanleg-tilburg-omstreken",
+      "destination": "/zwemvijvers",
+      "permanent": true
+    },
+    {
+      "source": "/siervijver",
+      "destination": "/zwemvijvers",
+      "permanent": true
+    },
+    {
+      "source": "/category/natuur-oplossingen",
+      "destination": "/zwemvijvers",
+      "permanent": true
+    },
+    {
+      "source": "/koivijver-aanleggen-brabant",
+      "destination": "/zwemvijvers#koi",
+      "permanent": true
+    },
+    {
+      "source": "/koivijver-aanleggen-tilburg",
+      "destination": "/zwemvijvers#koi",
+      "permanent": true
+    },
+    {
+      "source": "/unieke-koi-zwem-vijver",
+      "destination": "/zwemvijvers#koi",
+      "permanent": true
+    },
+    {
+      "source": "/technische-ruimte-zwembad-brabant",
+      "destination": "/techniek-en-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/technische-ruimte-zwembad-tilburg",
+      "destination": "/techniek-en-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-rolluik-tilburg",
+      "destination": "/techniek-en-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-rolluiken-brabant",
+      "destination": "/techniek-en-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/zwembad-onderhoud-en-bouw-tilburg",
+      "destination": "/techniek-en-onderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fotogalerij",
+      "destination": "/projecten",
+      "permanent": true
+    },
+    {
+      "source": "/galerij",
+      "destination": "/projecten",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/projecten",
+      "permanent": true
+    },
+    {
+      "source": "/category/over-zwembaden-en-zwemvijvers",
+      "destination": "/projecten",
+      "permanent": true
+    },
+    {
+      "source": "/over-ons",
+      "destination": "/over-hvd-aqua",
+      "permanent": true
+    },
+    {
+      "source": "/veelgestelde-vragen-over-zwembaden-en-vijvers",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/bedankt-voor-uw-aanvraag",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/offerte-aanvraag",
+      "destination": "/#scan",
+      "permanent": true
+    },
+    {
+      "source": "/offerte-aanvragen",
+      "destination": "/#scan",
+      "permanent": true
+    },
+    {
+      "source": "/landingspagina",
+      "destination": "/#scan",
+      "permanent": true
+    },
+    {
+      "source": "/hvd-aqua-koi-pools",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hvd-aqua-zwembaden-siervijvers-zwemvijvers-koivijvers-alle-soorten-wateroplossingen",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap-van-hvd-aqua-specialist-in-zwembad-en-vijveraanleg",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

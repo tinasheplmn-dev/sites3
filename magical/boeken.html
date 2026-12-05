@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boek online · Magical Hairdesigner, 's-Hertogenbosch</title>
+  <meta name="description" content="Boek online je afspraak bij barbershop Magical Hairdesigner aan het Hinthamereinde in 's-Hertogenbosch. Kies je behandeling, dag en tijd en bevestig via WhatsApp.">
+  <meta property="og:title" content="Boek online · Magical Hairdesigner">
+  <meta property="og:description" content="Je afspraak staat binnen een minuut. Kies behandeling, dag en tijd.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og-magical.jpg">
+  <meta property="og:locale" content="nl_NL">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/supreme-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="boekbody">
+
+  <header id="hoofd" class="vast">
+    <div class="binnen">
+      <a class="logo" href="index.html" aria-label="Magical Hairdesigner, naar de homepage">
+        <span class="l-script">Magical</span>
+        <span class="l-caps">HAIRDESIGNER</span>
+      </a>
+      <nav class="desktop" aria-label="Hoofdmenu">
+        <a href="index.html#diensten">Diensten &amp; prijzen</a>
+        <a href="index.html#werk">Het werk</a>
+        <a href="index.html#over">Over de zaak</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a class="knop knop-goud" href="tel:+31685722098">Bel de zaak</a>
+      </nav>
+      <button id="menuknop" aria-label="Menu openen" aria-expanded="false">
+        <span class="balkjes"></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="doek" aria-hidden="true">
+    <div>
+      <nav aria-label="Mobiel menu">
+        <a href="index.html#diensten" style="--i:1">Diensten</a>
+        <a href="index.html#werk" style="--i:2">Het werk</a>
+        <a href="index.html#over" style="--i:3">Over de zaak</a>
+        <a href="index.html#reviews" style="--i:4">Reviews</a>
+        <a href="index.html" style="--i:5" class="goudtekst">Home</a>
+      </nav>
+      <p class="doek-voet">
+        Hinthamereinde 18 · Den Bosch<br>
+        <a href="tel:+31685722098">+31 6 85 72 20 98</a>
+      </p>
+    </div>
+  </div>
+
+  <main id="boekpagina">
+    <canvas id="stofboek" aria-hidden="true"></canvas>
+    <div class="binnen">
+      <div class="blok-kop">
+        <p class="kicker"><svg class="vonkje" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C8.6 4.6 11.4 7.4 16 8 11.4 8.6 8.6 11.4 8 16 7.4 11.4 4.6 8.6 0 8 4.6 7.4 7.4 4.6 8 0Z"/></svg>Online boeken</p>
+        <h1>Je afspraak staat <span class="goudtekst sweep aan" style="font-style:italic">binnen een minuut.</span></h1>
+      </div>
+
+      <noscript>
+        <div class="overzicht" style="margin-bottom:40px">
+          <p style="line-height:1.8">Voor online boeken heb je JavaScript nodig. Net zo makkelijk:
+          bel <a href="tel:+31685722098" style="color:var(--goud)">+31 6 85 72 20 98</a> of stuur een appje via
+          <a href="https://wa.me/31685722098" style="color:var(--goud)">WhatsApp</a>. Emmanuel plant je zo in.</p>
+        </div>
+      </noscript>
+
+      <div id="boekflow" hidden>
+        <div class="stepper" aria-hidden="true">
+          <span class="punt actief" data-punt="1"><span class="bolletje">1</span><span class="p-label">Behandeling</span></span>
+          <span class="draad" data-draad="1"></span>
+          <span class="punt" data-punt="2"><span class="bolletje">2</span><span class="p-label">Moment</span></span>
+          <span class="draad" data-draad="2"></span>
+          <span class="punt" data-punt="3"><span class="bolletje">3</span><span class="p-label">Gegevens</span></span>
+          <span class="draad" data-draad="3"></span>
+          <span class="punt" data-punt="4"><span class="bolletje">4</span><span class="p-label">Bevestigen</span></span>
+        </div>
+
+        <div class="boek-samenvatting" data-samenvatting aria-live="polite"></div>
+
+        <!-- stap 1: behandeling -->
+        <section class="boekstap actief" data-stap="1" aria-label="Stap 1: kies je behandeling">
+          <h2>Wat mag het worden?</h2>
+          <p class="stap-sub">Alle prijzen zoals op de menukaart: eerlijk en zonder verrassingen.</p>
+          <div class="dienst-grid" role="listbox" aria-label="Behandelingen"></div>
+          <div class="boek-nav">
+            <span></span>
+            <button class="knop knop-goud" data-volgende disabled style="opacity:.5">Kies dag &amp; tijd<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h10M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+
+        <!-- stap 2: moment -->
+        <section class="boekstap" data-stap="2" aria-label="Stap 2: kies dag en tijd">
+          <h2>Wanneer komt het uit?</h2>
+          <p class="stap-sub">Kies een dag in de komende twee weken. Zondag is de zaak dicht.</p>
+          <div class="dagen-strip" role="listbox" aria-label="Dagen"></div>
+          <p class="tijden-kop">Beschikbare tijden</p>
+          <div class="tijden-grid" role="listbox" aria-label="Tijden"></div>
+          <div class="boek-nav">
+            <button class="terug" data-terug><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Behandeling</button>
+            <button class="knop knop-goud" data-volgende disabled style="opacity:.5">Vul je gegevens in<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h10M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+
+        <!-- stap 3: gegevens -->
+        <section class="boekstap" data-stap="3" aria-label="Stap 3: jouw gegevens">
+          <h2>Wie mogen we verwachten?</h2>
+          <p class="stap-sub">Alleen het hoognodige. Je gegevens gaan rechtstreeks naar Emmanuel, nergens anders heen.</p>
+          <div class="veld" data-veld="naam">
+            <label for="in-naam">Je naam</label>
+            <input id="in-naam" type="text" autocomplete="name" placeholder="Voor- en achternaam">
+            <p class="fout-melding">Vul je naam in, dan weet Emmanuel wie er komt.</p>
+          </div>
+          <div class="veld" data-veld="tel">
+            <label for="in-tel">Telefoonnummer</label>
+            <input id="in-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+            <p class="fout-melding">Vul een telefoonnummer in (minimaal 10 cijfers).</p>
+          </div>
+          <div class="veld">
+            <label for="in-opmerking">Opmerking <span style="opacity:.6;text-transform:none;letter-spacing:0">(niet verplicht)</span></label>
+            <textarea id="in-opmerking" rows="3" placeholder="Bijv. gewenste stijl, foto stuur je zo via WhatsApp na"></textarea>
+          </div>
+          <div class="boek-nav">
+            <button class="terug" data-terug><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Dag &amp; tijd</button>
+            <button class="knop knop-goud" data-volgende>Naar het overzicht<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h10M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+
+        <!-- stap 4: overzicht -->
+        <section class="boekstap" data-stap="4" aria-label="Stap 4: overzicht en bevestigen">
+          <h2>Klopt dit zo?</h2>
+          <p class="stap-sub">Eén tik op de knop en je aanvraag staat bij Emmanuel op de telefoon.</p>
+          <div class="overzicht">
+            <div class="o-rij"><span class="o-label">Behandeling</span><span class="o-waarde" data-o="dienst"></span></div>
+            <div class="o-rij"><span class="o-label">Wanneer</span><span class="o-waarde" data-o="moment"></span></div>
+            <div class="o-rij"><span class="o-label">Naam</span><span class="o-waarde" data-o="naam"></span></div>
+            <div class="o-rij"><span class="o-label">Telefoon</span><span class="o-waarde" data-o="tel"></span></div>
+            <div class="o-rij" data-o-rij="opmerking" hidden><span class="o-label">Opmerking</span><span class="o-waarde" data-o="opmerking"></span></div>
+            <div class="o-totaal"><span class="o-label">Richtprijs</span><span class="o-prijs" data-o="prijs"></span></div>
+          </div>
+          <div class="boek-nav">
+            <button class="terug" data-terug><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Gegevens</button>
+            <a class="knop knop-goud" data-whatsapp href="#" target="_blank" rel="noopener">Bevestig via WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3.2-.5v-.5c0-.1-.5-1.4-.7-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+          </div>
+          <div class="agenda-rij"><a class="knop knop-lijn" data-agenda href="#" download="afspraak-magical-hairdesigner.ics"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M8 2v3M16 2v3M3.5 9h17M5 4h14a1.5 1.5 0 0 1 1.5 1.5v14A1.5 1.5 0 0 1 19 21H5a1.5 1.5 0 0 1-1.5-1.5v-14A1.5 1.5 0 0 1 5 4Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Zet alvast in je agenda</a></div>
+          <p class="wa-noot">Je afspraak is definitief zodra Emmanuel hem via WhatsApp bevestigt. Liever bellen? <a href="tel:+31685722098">+31 6 85 72 20 98</a> · Geen WhatsApp? <a data-mailto href="#">Stuur een e-mail</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/boeken.js" defer></script>
+</body>
+</html>

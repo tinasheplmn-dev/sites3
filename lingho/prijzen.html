@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prijzen | Abonnementen, strippenkaart &amp; PT | Ling Ho Gym Den Bosch</title>
+  <meta name="description" content="Prijzen van Ling Ho Gym Den Bosch: abonnementen v.a. €22,50 per maand, maandelijks opzegbaar, geen inschrijfgeld. Strippenkaart 10 lessen €95, personal training en gratis proefles.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--navy-deep); }
+    .voorwaarden { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .voorwaarde { border: 1px solid var(--line-dark); border-radius: 4px; padding: 20px; background: rgba(243,239,230,.04); }
+    .voorwaarde b { font-family: var(--display); font-size: 19px; font-weight: 720; text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 6px; color: var(--gold); }
+    .voorwaarde p { font-size: 13.5px; color: rgba(243,239,230,.82); }
+    @media (max-width: 1020px) { .voorwaarden { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .voorwaarden { grid-template-columns: 1fr; } }
+    .prijs-grid-2 { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 780px) { .prijs-grid-2 { grid-template-columns: 1fr; } }
+
+    /* Koopknoppen */
+    .prijs-kaart .koop-btn { margin-top: auto; width: 100%; }
+    .prijs-kaart ul, .prijs-kaart p { margin-bottom: 18px; }
+    .prijs-kaart .prijs-bedrag + p, .prijs-kaart .prijs-bedrag + ul { margin-top: 10px; }
+    .tabel-koop {
+      font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase;
+      background: transparent; border: 1.5px solid var(--gold); color: var(--gold); border-radius: 3px;
+      padding: 7px 18px; transition: all .2s; display: inline-block;
+    }
+    .tabel-koop:hover { background: var(--gold); color: var(--navy-deep); }
+    .prijs-tabel td:last-child { text-align: right; }
+    .prijs-tabel td:nth-child(2) { text-align: right; font-family: var(--mono); font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+    /* Checkout-modal */
+    .kassa { position: fixed; inset: 0; z-index: 200; display: none; }
+    .kassa.open { display: block; }
+    .kassa-doek { position: absolute; inset: 0; background: rgba(3, 9, 20, .78); backdrop-filter: blur(6px); }
+    .kassa-paneel {
+      position: absolute; inset: 0; margin: auto; width: min(480px, calc(100vw - 32px)); height: fit-content; max-height: 92svh; overflow-y: auto;
+      background: var(--navy); border: 1px solid rgba(227, 169, 60, .4); border-radius: 8px;
+      padding: 30px 28px; animation: kassa-in .35s var(--ease-jab);
+    }
+    @keyframes kassa-in { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+    .kassa-kop { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .kassa-kop h3 { font-size: 26px; letter-spacing: .03em; }
+    .kassa-sluit { background: none; border: 1.5px solid var(--line-dark); border-radius: 50%; width: 36px; height: 36px; color: var(--bone); font-size: 16px; flex: none; }
+    .kassa-sluit:hover { border-color: var(--gold); color: var(--gold); }
+    .kassa-item { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; border: 1px solid var(--line-dark); border-radius: 5px; padding: 14px 16px; margin-bottom: 18px; background: rgba(243, 239, 230, .04); }
+    .kassa-item b { font-size: 15px; }
+    .kassa-item .kassa-prijs { font-family: var(--display); font-weight: 780; font-size: 30px; color: var(--gold); white-space: nowrap; }
+    .kassa-item .kassa-prijs small { font-family: var(--mono); font-size: 10px; font-weight: 400; color: rgba(243, 239, 230, .6); display: block; text-align: right; }
+    .betaalwijzen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .betaalwijze {
+      border: 1.5px solid var(--line-dark); border-radius: 5px; padding: 11px 8px; background: rgba(243, 239, 230, .04); color: var(--bone);
+      font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; display: flex; align-items: center; justify-content: center; gap: 7px; transition: all .2s;
+    }
+    .betaalwijze.actief { border-color: var(--gold); background: rgba(227, 169, 60, .12); color: var(--gold); }
+    .kassa-status { min-height: 20px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--gold); margin-top: 12px; text-align: center; }
+    .kassa-klaar { text-align: center; padding: 26px 0 10px; display: none; }
+    .kassa-klaar .vinkje { width: 74px; height: 74px; border-radius: 50%; background: rgba(62, 201, 126, .15); border: 2px solid #3ec97e; color: #3ec97e; font-size: 34px; display: grid; place-items: center; margin: 0 auto 16px; }
+    .kassa-klaar h4 { font-family: var(--display); font-size: 26px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+    .kassa-klaar p { font-size: 13.5px; color: rgba(243, 239, 230, .75); }
+    .kassa-demo { margin-top: 16px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: rgba(243, 239, 230, .45); text-align: center; }
+  </style>
+</head>
+<body class="dark">
+
+<header class="site-header">
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a class="brand" href="index.html" aria-label="Ling Ho Gym, naar home">
+      <img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" width="46" height="46">
+      <span><span class="brand-name">Ling Ho Gym</span><span class="brand-sub">Thai · Kick · Boxing</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu openen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li class="nav-sluit"><button class="nav-toggle" aria-label="Menu sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></li>
+      <li><a href="lessen.html">Lessen</a></li>
+      <li><a href="lesrooster.html">Lesrooster</a></li>
+      <li><a href="prijzen.html" aria-current="page">Prijzen</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="btn btn-gold" href="contact.html#proefles">Gratis proefles</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="dark" style="position:relative">
+  <div class="spot" aria-hidden="true"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker reveal">Geen inschrijfgeld · maandelijks opzegbaar</p>
+      <h1 class="reveal">Heldere <span style="color:var(--gold)">prijzen</span>,<br>flexibele abonnementen</h1>
+      <p class="lede reveal">Onbeperkt trainen bij (oud-)kampioenen voor minder dan €50 per maand. Je eerste proefles is altijd gratis en alle abonnementen zijn maandelijks opzegbaar. Prijzen gelden vanaf 1 december 2025.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ropes" style="color:var(--bone)" aria-hidden="true"><span></span><span></span><span></span></div></div>
+
+  <!-- Abonnementen -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Abonnementen · per maand</p>
+        <h2>Kies je ritme</h2>
+        <p class="lede">Alle abonnementen zijn maandelijks opzegbaar en bij alle 14+-abonnementen train je gratis vrij in de Power Corner.</p>
+      </div>
+
+      <div class="prijs-grid">
+        <div class="prijs-kaart reveal">
+          <h3>1× per week</h3>
+          <div class="prijs-bedrag"><sup>€</sup>25<small>p/mnd</small></div>
+          <ul>
+            <li>1 groepsles per week</li>
+            <li>Gratis vrij trainen (14+)</li>
+            <li>Maandelijks opzegbaar</li>
+          </ul>
+          <p style="font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:rgba(243,239,230,.55);margin-top:14px">Jeugdles 1× p/w: €22,50 p/mnd</p>
+          <button class="btn btn-ghost koop-btn" data-koop="Abonnement 1× per week" data-prijs="25" data-periode="per maand">Kies dit abonnement</button>
+        </div>
+        <div class="prijs-kaart reveal" style="--rd:.07s">
+          <h3>2× per week</h3>
+          <div class="prijs-bedrag"><sup>€</sup>37<small>p/mnd</small></div>
+          <ul>
+            <li>2 groepslessen per week</li>
+            <li>Gratis vrij trainen (14+)</li>
+            <li>Maandelijks opzegbaar</li>
+          </ul>
+          <p style="font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:rgba(243,239,230,.55);margin-top:14px">Onbeperkt jeugdlessen: €35 p/mnd</p>
+          <button class="btn btn-ghost koop-btn" data-koop="Abonnement 2× per week" data-prijs="37" data-periode="per maand">Kies dit abonnement</button>
+        </div>
+        <div class="prijs-kaart top reveal" style="--rd:.14s">
+          <span class="pop">Meest gekozen</span>
+          <h3>Onbeperkt</h3>
+          <div class="prijs-bedrag"><sup>€</sup>49<small>p/mnd</small></div>
+          <ul>
+            <li>Onbeperkt alle groepslessen</li>
+            <li>Gratis vrij trainen in de Power Corner</li>
+            <li>60+ lessen per week om uit te kiezen</li>
+            <li>Maandelijks opzegbaar</li>
+          </ul>
+          <p style="font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:rgba(243,239,230,.55);margin-top:14px">Jeugd/volwassenen-combinatie: €47 p/mnd</p>
+          <button class="btn btn-gold koop-btn" data-koop="Abonnement Onbeperkt" data-prijs="49" data-periode="per maand">Kies dit abonnement</button>
+        </div>
+      </div>
+
+      <div class="prijs-grid prijs-grid-2" style="margin-top:14px">
+        <div class="prijs-kaart reveal">
+          <h3>Alleen vrij trainen</h3>
+          <div class="prijs-bedrag"><sup>€</sup>5<small>p/mnd</small></div>
+          <p style="font-size:14.5px;color:rgba(243,239,230,.8);margin-top:6px">Onbeperkt krachttraining in de Power Corner. Gratis bij elk 14+-abonnement, of los af te sluiten.</p>
+          <button class="btn btn-ghost koop-btn" data-koop="Alleen vrij trainen" data-prijs="5" data-periode="per maand">Kies dit abonnement</button>
+        </div>
+        <div class="prijs-kaart reveal" style="--rd:.07s">
+          <span class="pop">Bossche Pas</span>
+          <h3>De Bossche Pas</h3>
+          <div class="prijs-bedrag"><sup>€</sup>150<small>totaal · 6 maanden</small></div>
+          <p style="font-size:14.5px;color:rgba(243,239,230,.8);margin-top:6px">Zes maanden lang 1× per week trainen (volwassenen). Speciaal voor houders van de Bossche Pas.</p>
+          <button class="btn btn-ghost koop-btn" data-koop="De Bossche Pas: 6 maanden 1× per week" data-prijs="150" data-periode="eenmalig">Kies dit pakket</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PT-abonnementen -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Personal training · per maand</p>
+        <h2 style="font-size:clamp(32px,4.6vw,60px)">PT-abonnementen</h2>
+        <p class="lede">Elke week vaste één-op-één-begeleiding van je eigen trainer, eventueel gecombineerd met onbeperkt groepslessen.</p>
+      </div>
+      <div class="prijs-grid">
+        <div class="prijs-kaart reveal">
+          <h3>PT 30 min p/w</h3>
+          <div class="prijs-bedrag"><sup>€</sup>139<small>p/mnd</small></div>
+          <ul>
+            <li>Elke week 30 min personal training</li>
+            <li>Persoonlijk trainingsplan</li>
+            <li>Maandelijks opzegbaar</li>
+          </ul>
+          <button class="btn btn-ghost koop-btn" data-koop="PT-abonnement 30 min per week" data-prijs="139" data-periode="per maand">Kies dit abonnement</button>
+        </div>
+        <div class="prijs-kaart reveal" style="--rd:.07s">
+          <h3>PT 30 min + groepslessen</h3>
+          <div class="prijs-bedrag"><sup>€</sup>169<small>p/mnd</small></div>
+          <ul>
+            <li>Elke week 30 min personal training</li>
+            <li>Onbeperkt alle groepslessen</li>
+            <li>Gratis vrij trainen</li>
+          </ul>
+          <button class="btn btn-ghost koop-btn" data-koop="PT-abonnement 30 min per week plus onbeperkt groepslessen" data-prijs="169" data-periode="per maand">Kies dit abonnement</button>
+        </div>
+        <div class="prijs-kaart top reveal" style="--rd:.14s">
+          <span class="pop">Alles erop en eraan</span>
+          <h3>PT 60 min + groepslessen</h3>
+          <div class="prijs-bedrag"><sup>€</sup>299<small>p/mnd</small></div>
+          <ul>
+            <li>Elke week 60 min personal training</li>
+            <li>Onbeperkt alle groepslessen</li>
+            <li>Gratis vrij trainen</li>
+            <li>Maandelijks opzegbaar</li>
+          </ul>
+          <button class="btn btn-gold koop-btn" data-koop="PT-abonnement 60 min per week plus onbeperkt groepslessen" data-prijs="299" data-periode="per maand">Kies dit abonnement</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Losse opties -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Liever los?</p>
+        <h2>Strippenkaart, losse les &amp; PT</h2>
+      </div>
+      <div class="reveal" style="overflow-x:auto">
+        <table class="prijs-tabel">
+          <thead><tr><th>Optie</th><th>Prijs</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Strippenkaart (10 groepslessen, 1 jaar geldig)</td><td>€ 95,-</td><td><button class="tabel-koop koop-btn" data-koop="Strippenkaart 10 groepslessen" data-prijs="95" data-periode="eenmalig">Koop</button></td></tr>
+            <tr><td>Losse groepsles</td><td>€ 12,-</td><td><button class="tabel-koop koop-btn" data-koop="Losse groepsles" data-prijs="12" data-periode="eenmalig">Koop</button></td></tr>
+            <tr><td>Personal training 60 minuten</td><td>€ 75,-</td><td><button class="tabel-koop koop-btn" data-koop="Personal training 60 minuten" data-prijs="75" data-periode="eenmalig">Koop</button></td></tr>
+            <tr><td>Personal training 30 minuten</td><td>€ 40,-</td><td><button class="tabel-koop koop-btn" data-koop="Personal training 30 minuten" data-prijs="40" data-periode="eenmalig">Koop</button></td></tr>
+            <tr><td>Duo personal training 60 minuten</td><td>€ 90,-</td><td><button class="tabel-koop koop-btn" data-koop="Duo personal training 60 minuten" data-prijs="90" data-periode="eenmalig">Koop</button></td></tr>
+            <tr><td>Duo personal training 30 minuten</td><td>€ 50,-</td><td><button class="tabel-koop koop-btn" data-koop="Duo personal training 30 minuten" data-prijs="50" data-periode="eenmalig">Koop</button></td></tr>
+            <tr><td><strong>Proefles</strong></td><td>Gratis ★</td><td><a class="tabel-koop" href="contact.html#proefles" style="text-decoration:none">Boek gratis</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voorwaarden -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><p class="kicker">Goed om te weten</p><h2 style="font-size:clamp(30px,4vw,52px)">Zo werkt het</h2></div>
+      <div class="voorwaarden">
+        <div class="voorwaarde reveal"><b>Opzeggen</b><p>Maandelijks opzegbaar: zeg op vóór de 20e van de maand, via mail of WhatsApp. Ophogen van je abonnement kan op dezelfde manier.</p></div>
+        <div class="voorwaarde reveal" style="--rd:.06s"><b>Betaling</b><p>De abonnementskosten worden rond de 20e van de maand afgeschreven. Je betaalt geen inschrijfgeld.</p></div>
+        <div class="voorwaarde reveal" style="--rd:.12s"><b>Credits</b><p>Voor abonnementen loopt de credit-afgifte van zondag tot en met zaterdag. Inschrijven voor lessen doe je via de Ling Ho Gym-app.</p></div>
+        <div class="voorwaarde reveal" style="--rd:.18s"><b>Aanschaffen</b><p>Een abonnement, strippenkaart of PT-pakket reken je direct online af, of vraag ernaar in de gym.</p></div>
+      </div>
+      <div class="hero-cta reveal" style="opacity:1;animation:none;margin-top:36px">
+        <a class="btn btn-gold" href="https://www.linghogym.com/webshop" target="_blank" rel="noopener">Naar de webshop ↗</a>
+        <a class="btn btn-ghost" href="contact.html#proefles">Eerst gratis proberen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:1px solid var(--line-dark)">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-merk"><img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" loading="lazy" width="74" height="74">
+          <div><strong style="font-family:var(--display);font-size:22px;letter-spacing:.05em;text-transform:uppercase">Ling Ho Gym</strong>
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--gold)">THAI · KICK · BOXING</p></div>
+        </div>
+        <p style="margin-top:16px">De gezelligste vechtsportschool van Den Bosch. Sinds 1986, opgericht door oud-wereldkampioen John de Ling.</p>
+        <p data-open-nu style="font-family:var(--mono);font-size:12px;letter-spacing:.12em;margin-top:12px"></p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="lessen.html">Lessen</a></li>
+          <li><a href="lesrooster.html">Lesrooster</a></li>
+          <li><a href="prijzen.html">Prijzen</a></li>
+          <li><a href="trainers.html">Trainers</a></li>
+          <li><a href="contact.html">Contact &amp; proefles</a></li>
+          <li><a href="https://www.linghogym.com/webshop" target="_blank" rel="noopener">Webshop ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=Helftheuvelweg+11,+5222AV+'s-Hertogenbosch" target="_blank" rel="noopener">Helftheuvelweg 11<br>5222 AV 's-Hertogenbosch</a></li>
+          <li><a href="tel:+31643961516">06 43 96 15 16</a></li>
+          <li><a href="mailto:info@linghogym.com">info@linghogym.com</a></li>
+          <li><a href="https://www.instagram.com/teamlingho/" target="_blank" rel="noopener">Instagram @teamlingho</a></li>
+          <li><a href="https://www.facebook.com/linghogym" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Openingstijden</h4>
+        <table class="uren-tabel">
+          <tr data-dag="1"><td>Ma</td><td>09:00–11:00 · 16:00–22:00</td></tr>
+          <tr data-dag="2"><td>Di</td><td>09:00–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="3"><td>Wo</td><td>06:30–11:00 · 14:00–22:00</td></tr>
+          <tr data-dag="4"><td>Do</td><td>06:30–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="5"><td>Vr</td><td>07:00–11:00 · 16:30–20:00</td></tr>
+          <tr data-dag="6"><td>Za</td><td>09:00–13:00</td></tr>
+          <tr data-dag="0"><td>Zo</td><td>09:00–13:00</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-onder">
+      <span>© 2026 Ling Ho Gym · Helftheuvelweg 11, 's-Hertogenbosch</span>
+      <span>With fighting spirit ★</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/31643961516?text=Hoi%20Ling%20Ho%20Gym!%20Ik%20wil%20graag%20een%20gratis%20proefles%20boeken." target="_blank" rel="noopener" aria-label="WhatsApp Ling Ho Gym">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.2c1.9 1 3.9 1.5 4.7 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.7c-.3.8-1.5 1.5-2.4 1.7-.6.1-1.4.2-4.1-.9-3.4-1.4-5.6-4.9-5.8-5.1-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.6.3.8.9 2.6 1 2.8.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.2.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.1 1 2.5 1.2.4.2.6.3.7.5.1.1.1.9-.2 1.6z"/></svg>
+</a>
+
+<!-- Checkout (demo) -->
+<div class="kassa" id="kassa" role="dialog" aria-modal="true" aria-labelledby="kassa-titel">
+  <div class="kassa-doek" data-kassa-sluit></div>
+  <div class="kassa-paneel">
+    <div class="kassa-vorm">
+      <div class="kassa-kop">
+        <h3 id="kassa-titel">Afrekenen</h3>
+        <button class="kassa-sluit" data-kassa-sluit aria-label="Sluiten">✕</button>
+      </div>
+      <div class="kassa-item">
+        <b id="kassa-naam">…</b>
+        <span class="kassa-prijs">€<span id="kassa-bedrag">0</span><small id="kassa-periode"></small></span>
+      </div>
+      <div class="veld"><label for="k-naam">Naam</label><input id="k-naam" type="text" autocomplete="name" placeholder="Je volledige naam"></div>
+      <div class="veld"><label for="k-mail">E-mail</label><input id="k-mail" type="email" autocomplete="email" placeholder="jij@voorbeeld.nl"></div>
+      <div>
+        <p style="font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Betaalwijze</p>
+        <div class="betaalwijzen">
+          <button type="button" class="betaalwijze actief" data-bw>iDEAL</button>
+          <button type="button" class="betaalwijze" data-bw>Creditcard</button>
+          <button type="button" class="betaalwijze" data-bw>Bancontact</button>
+        </div>
+      </div>
+      <button class="btn btn-gold" id="kassa-betaal" style="width:100%">Betaal €<span id="kassa-betaal-bedrag">0</span></button>
+      <p class="kassa-status" id="kassa-status"></p>
+    </div>
+    <div class="kassa-klaar" id="kassa-klaar">
+      <div class="vinkje">✓</div>
+      <h4>Gelukt!</h4>
+      <p id="kassa-klaar-tekst">Je aankoop is bevestigd. Je ontvangt de bevestiging per e-mail en we verwelkomen je snel in de gym.</p>
+      <button class="btn btn-gold" data-kassa-sluit style="margin-top:20px">Sluiten</button>
+    </div>
+    <p class="kassa-demo">Demo-omgeving · er wordt niets afgeschreven</p>
+  </div>
+</div>
+
+<script src="js/main.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  const kassa = document.getElementById('kassa');
+  const vorm = kassa.querySelector('.kassa-vorm');
+  const klaar = document.getElementById('kassa-klaar');
+  const status = document.getElementById('kassa-status');
+  let laatsteFocus = null;
+
+  function opent(naam, prijs, periode) {
+    document.getElementById('kassa-naam').textContent = naam;
+    document.getElementById('kassa-bedrag').textContent = prijs;
+    document.getElementById('kassa-betaal-bedrag').textContent = prijs;
+    document.getElementById('kassa-periode').textContent = periode;
+    vorm.style.display = 'block';
+    klaar.style.display = 'none';
+    status.textContent = '';
+    kassa.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('k-naam').focus(), 80);
+  }
+  function sluit() {
+    kassa.classList.remove('open');
+    document.body.style.overflow = '';
+    if (laatsteFocus) laatsteFocus.focus();
+  }
+
+  document.querySelectorAll('.koop-btn').forEach((b) => b.addEventListener('click', () => {
+    laatsteFocus = b;
+    opent(b.dataset.koop, b.dataset.prijs, b.dataset.periode === 'per maand' ? 'per maand' : 'eenmalig');
+  }));
+  kassa.querySelectorAll('[data-kassa-sluit]').forEach((b) => b.addEventListener('click', sluit));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kassa.classList.contains('open')) sluit(); });
+
+  kassa.querySelectorAll('[data-bw]').forEach((b) => b.addEventListener('click', () => {
+    kassa.querySelectorAll('[data-bw]').forEach((x) => x.classList.toggle('actief', x === b));
+  }));
+
+  document.getElementById('kassa-betaal').addEventListener('click', () => {
+    const naam = document.getElementById('k-naam').value.trim();
+    const mail = document.getElementById('k-mail').value.trim();
+    if (!naam) { status.textContent = '★ Vul je naam in.'; document.getElementById('k-naam').focus(); return; }
+    if (!mail || !mail.includes('@')) { status.textContent = '★ Vul een geldig e-mailadres in.'; document.getElementById('k-mail').focus(); return; }
+    status.textContent = 'Bezig met betalen…';
+    setTimeout(() => {
+      vorm.style.display = 'none';
+      klaar.style.display = 'block';
+      document.getElementById('kassa-klaar-tekst').textContent =
+        'Bedankt ' + naam.split(' ')[0] + '! Je bestelling "' + document.getElementById('kassa-naam').textContent + '" is bevestigd. Je ontvangt de bevestiging op ' + mail + '.';
+    }, 1100);
+  });
+})();
+</script>
+</body>
+</html>
