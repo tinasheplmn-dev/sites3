@@ -43,7 +43,7 @@
     </a>
     <nav class="nav" aria-label="Hoofdmenu">
       <ul><li><a href="lessen.html">Lessen</a></li><li><a href="kids.html">Kids</a></li><li><a href="rooster.html">Rooster</a></li><li><a href="tarieven.html">Tarieven</a></li><li><a href="familie.html">Over ons</a></li></ul>
-      <a class="knop" href="proefles.html">Gratis proefles</a>
+      <a class="knop" href="proefles.html" data-proefknop>Gratis proefles</a>
     </nav>
     <button class="menuknop" data-menuknop aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen"><svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg></button>
   </div>
@@ -53,7 +53,7 @@
     <a class="logo" href="index.html" aria-label="Fight 4 Victory"><span class="logo-mark" aria-hidden="true">F4V</span><span class="logo-woord" aria-hidden="true">Fight 4 Victory<small>BREDA</small></span></a>
     <button class="menuknop" data-menusluit aria-label="Menu sluiten" style="display:grid"><svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg></button>
   </div>
-  <nav aria-label="Mobiel menu"><a href="index.html">Home<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="lessen.html">Lessen<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="kids.html">Kids<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="rooster.html">Rooster<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="tarieven.html">Tarieven<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="familie.html">Over ons<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="proefles.html">Contact<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a></nav>
+  <nav aria-label="Mobiel menu"><a href="index.html">Home<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="lessen.html">Lessen<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="kids.html">Kids<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="rooster.html">Rooster<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="tarieven.html">Tarieven<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="familie.html">Over ons<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="proefles.html#contact">Contact<svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a></nav>
   <div class="voet">
     <a class="knop groot" href="proefles.html">Plan je gratis proefles <svg class="icoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
     <a class="knop rand" href="tel:+31765413253"><svg class="icoon " aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel 076 541 32 53</a>
@@ -167,5 +167,7 @@
 <script src="js/motion.js" defer></script>
 <script src="js/rooster.js" defer></script>
 <script src="js/main.js" defer></script>
+<script>window.PLANNER={"sleutel":"f4v-proefles","knop":["Gratis proefles","Mijn proefles"]};</script>
+<script src="js/proefles.js" defer></script>
 </body>
 </html>
