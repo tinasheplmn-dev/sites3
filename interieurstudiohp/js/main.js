@@ -3,6 +3,27 @@
   'use strict';
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+  /* Hero: projectfoto's lopen rustig in elkaar over (eerste foto staat er altijd, ook zonder script) */
+  var dias = [].slice.call(document.querySelectorAll('[data-dia]'));
+  if (dias.length > 1 && !kalm) {
+    var noot = document.querySelector('[data-dia-noot]'), nootTekst = document.querySelector('[data-dia-tekst]');
+    var laad = function (d) { if (d.getAttribute('data-src')) { d.srcset = d.getAttribute('data-srcset'); d.src = d.getAttribute('data-src'); d.removeAttribute('data-src'); } };
+    var nu = 0;
+    var volgende = function () {
+      if (document.hidden) return;
+      var n = (nu + 1) % dias.length, d = dias[n];
+      laad(d); laad(dias[(n + 1) % dias.length]);
+      var toon = function () {
+        dias[nu].classList.remove('aan'); d.classList.add('aan'); nu = n;
+        if (noot) { noot.href = d.getAttribute('data-href'); }
+        if (nootTekst) { nootTekst.textContent = d.getAttribute('data-noot'); }
+      };
+      if (d.complete && d.naturalWidth) toon(); else d.addEventListener('load', toon, { once: true });
+    };
+    window.addEventListener('load', function () { laad(dias[1]); setInterval(volgende, 6500); });
+  }
+
   /* De ingreep: de plattegrond verandert per stap terwijl je door de sectie scrolt */
   var ingreep = document.querySelector('[data-ingreep]');
   if (ingreep) {
