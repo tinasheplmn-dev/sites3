@@ -470,7 +470,26 @@
     });
   }
 
-  /* Vervangt de hero-animatie door de eindstand als die klaar is */
-  var hero = document.querySelector('.hero[data-open]');
-  if (hero) setTimeout(function () { hero.querySelectorAll('.hero-lijn, .hero-streep').forEach(function (n) { n.remove(); }); }, 3200);
+  /* Huizen-index: de foto wisselt mee met het huis waar je op staat */
+  document.querySelectorAll('[data-huizen]').forEach(function (h) {
+    var links = [].slice.call(h.querySelectorAll('[data-huis]'));
+    var fotos = h.querySelectorAll('.huis-stapel img');
+    var naam = h.querySelector('[data-huis-naam]');
+    var kies = function (a) {
+      var n = +a.dataset.huis;
+      links.forEach(function (x) { x.classList.toggle('actief', x === a); });
+      fotos.forEach(function (f, i) { f.classList.toggle('actief', i === n); });
+      if (naam) naam.textContent = a.dataset.project;
+    };
+    links.forEach(function (a) { a.addEventListener('mouseenter', function () { kies(a); }); a.addEventListener('focus', function () { kies(a); }); });
+  });
+
+  /* Reviews: bladeren met de pijlen */
+  document.querySelectorAll('[data-blader]').forEach(function (b) {
+    var rij = document.getElementById(b.dataset.blader);
+    if (!rij) return;
+    b.querySelectorAll('button').forEach(function (k) {
+      k.addEventListener('click', function () { var stap = rij.firstElementChild.getBoundingClientRect().width + 20; rij.scrollBy({ left: k.dataset.kant === 'terug' ? -stap : stap, behavior: 'smooth' }); });
+    });
+  });
 })();
