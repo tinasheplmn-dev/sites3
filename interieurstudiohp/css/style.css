@@ -638,6 +638,40 @@ html.js:not(.klaar) .stappen-lijst li.nu .ingreep-foto { display: block; animati
 }
 @media (prefers-reduced-motion: reduce) { .ingreep-fotos img { transform: none; transition: none; } }
 
+/* Home: projecten als mozaiek, tekst op de foto */
+.koprij-link { max-width: none; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem; }
+.koprij-link > div { display: grid; gap: .9rem; }
+.projectraster.mozaiek { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 19.5vw, 330px); gap: clamp(.7rem, 1.2vw, 1.1rem); }
+.mozaiek .pk { grid-column: auto; margin-top: 0; overflow: hidden; background: var(--inkt); }
+.mozaiek .pk.a { grid-column: span 2; grid-row: span 2; }
+.mozaiek .pk .pk-beeld { position: absolute; inset: 0; aspect-ratio: auto; }
+.mozaiek .pk .pk-beeld::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(24,24,19,.88) 0%, rgba(24,24,19,.5) 34%, rgba(24,24,19,0) 62%); pointer-events: none; }
+.mozaiek .pk-tekst { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(.9rem, 1.6vw, 1.4rem); color: #f8f7f3; }
+.mozaiek .pk-tekst h3 { font-size: clamp(1.1rem, .9rem + .5vw, 1.35rem); }
+.mozaiek .pk.a .pk-tekst h3 { font-size: clamp(1.4rem, 1rem + 1vw, 2rem); }
+.mozaiek .pk-tekst h3 .icoon { color: var(--cta); }
+.mozaiek .pk-tekst p { color: rgba(248,247,243,.86); font-size: .98rem; }
+.mozaiek .pk.a .pk-tekst p { font-size: 1.08rem; }
+@media (max-width: 1180px) and (min-width: 861px) { .mozaiek .pk:not(.a) .pk-tekst p { display: none; } }
+@media (max-width: 860px) {
+  .koprij-link { grid-template-columns: minmax(0, 1fr); align-items: start; gap: .6rem; }
+  .projectraster.mozaiek { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 44vw; gap: .6rem; }
+  .mozaiek .pk.a, .mozaiek .pk.b, .mozaiek .pk.c, .mozaiek .pk.d, .mozaiek .pk.e { grid-column: auto; margin-top: 0; }
+  .mozaiek .pk.a { grid-column: span 2; grid-row: span 2; }
+  .mozaiek .pk:not(.a) .pk-tekst p { display: none; }
+  .mozaiek .pk:not(.a) .pk-tekst { padding: .7rem; }
+  .mozaiek .pk:not(.a) .pk-tekst h3 { font-size: 1rem; }
+  .mozaiek .pk:not(.a) .pk-tekst h3 .icoon { display: none; }
+}
+/* Hero op middelbrede schermen: groter en breder, knoppen naast elkaar */
+@media (max-width: 1180px) and (min-width: 861px) {
+  :root { --fs-hero: clamp(3rem, 6.2vw, 5rem); }
+  .hero-tekst { width: min(700px, 74%); }
+  .hero .bullets { font-size: 1.15rem; }
+  .hero .knoppen { flex-wrap: nowrap; }
+  .hero-sluier { background: linear-gradient(to right, rgba(24,24,19,.9) 0%, rgba(24,24,19,.8) 42%, rgba(24,24,19,.45) 66%, rgba(24,24,19,.1) 86%), linear-gradient(to top, rgba(24,24,19,.45) 0%, rgba(24,24,19,0) 30%); }
+}
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.
