@@ -530,31 +530,22 @@ header.balk.zweeft { box-shadow: 0 10px 34px rgba(25, 22, 19, .1); }
 .mobiel-menu .voet { display: grid; gap: .7rem; margin-top: 1.4rem; }
 .mobiel-menu .knop { width: 100%; }
 
-/* HERO: de foto door een stalen pui. Rechts het dichte paneel met de belofte. */
-.hero { position: relative; min-height: calc(100svh - 134px); display: grid; background: var(--inkt); overflow: hidden; }
-.hero-foto { position: absolute; inset: 0; }
-.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
-.hero-pui { position: absolute; inset: 0; pointer-events: none; z-index: 2; --open: 0; }
-.hero-pui i { position: absolute; background: var(--inkt); display: block; box-shadow: 3px 0 10px rgba(0, 0, 0, .12); }
-.hero-pui .st { top: 0; bottom: 0; width: var(--staal); transform-origin: 50% 0; transform: translateX(calc(var(--open) * var(--sch, 0px))); }
-.hero-pui .st1 { left: 18.5%; --sch: -90px; }
-.hero-pui .st2 { left: 37%; --sch: -46px; }
-.hero-pui .rg { left: 0; right: 0; height: var(--staal); top: 21%; }
-html.js .hero[data-hero]:not(.in) .hero-pui .st { transform: scaleY(0); }
-html.js .hero[data-hero]:not(.in) .hero-pui .rg { transform: scaleX(0); }
-.hero-pui .st, .hero-pui .rg { transition: transform .9s var(--gordijn); transform-origin: 0 0; }
-.hero.scrolt .hero-pui .st { transition: none; }
-.hero-paneel { position: relative; z-index: 3; margin-left: auto; align-self: end; width: min(53%, 820px); background: var(--inkt); color: var(--papier); padding: clamp(2rem, 3.6vw, 3.4rem) clamp(1.6rem, 3.6vw, 3.4rem); margin-top: 11vh; display: grid; gap: 1.15rem; }
-.hero-paneel::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(201, 143, 79, .55); pointer-events: none; }
-.hero-paneel > * { position: relative; }
+/* HERO: één rustige foto over de volle breedte, tekst links op een donker verloop. */
+.hero { position: relative; min-height: min(calc(100svh - 134px), 860px); display: grid; align-items: center; background: var(--inkt); overflow: hidden; isolation: isolate; }
+.hero-foto { position: absolute; inset: 0; z-index: -2; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--inkt) 0%, var(--inkt) 37%, rgba(25, 22, 19, .86) 45%, rgba(25, 22, 19, .4) 54%, rgba(25, 22, 19, 0) 64%); }
+.hero-tekst { width: var(--wrap); margin-inline: auto; padding-block: clamp(2.6rem, 7vh, 5rem); display: grid; gap: 1.25rem; justify-items: start; color: var(--papier); }
+.hero-tekst > * { max-width: 640px; }
 .hero .oog { color: var(--tweede); }
-.hero h1 { font-size: var(--fs-hero); color: var(--papier); line-height: .98; }
+.hero h1 { font-size: var(--fs-hero); color: var(--papier); line-height: 1; }
 .hero h1 em { color: var(--tweede); }
 .hero h1 .regel { display: block; white-space: nowrap; }
-.hero-punten { display: grid; gap: .55rem; }
+.hero-punten { display: grid; gap: .6rem; }
 .hero-punten li { display: flex; gap: .8rem; align-items: center; font-size: 1.09rem; font-weight: 500; line-height: 1.25; }
 .bol { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: rgba(201, 143, 79, .2); color: var(--tweede); border: 1px solid var(--tweede); }
 .bol .ico { width: 20px; height: 20px; }
+.hero .knoppen { margin-top: .35rem; }
 .hero .knop { min-height: 66px; font-size: 1.1rem; padding-inline: 2rem; }
 .hero .knop-rand { color: var(--papier); border-color: var(--papier); }
 .hero .knop-rand::before { background: var(--papier); }
@@ -563,10 +554,8 @@ html.js .hero[data-hero]:not(.in) .hero-pui .rg { transform: scaleX(0); }
 .hero .knop:not(.knop-rand)::before { background: var(--papier); }
 .hero .knop:not(.knop-rand):hover { border-color: var(--papier); }
 .hero-bewijs a { display: inline-flex; align-items: center; gap: .4rem; min-height: 32px; }
-.hero-bewijs { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; align-items: center; font-size: 1.02rem; color: var(--dim-op-donker); }
-.hero-label { position: absolute; left: clamp(1rem, 3vw, 2.4rem); bottom: 1.4rem; z-index: 3; background: var(--papier); color: var(--inkt); padding: .55rem .9rem; font-size: .95rem; font-weight: 500; display: inline-flex; gap: .55rem; align-items: center; }
-
-@media (min-width: 861px) { .hero-foto img { width: 124%; max-width: none; margin-left: -17%; } }
+.hero-bewijs { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; align-items: center; font-size: 1.02rem; color: var(--papier); }
+@media (min-width: 861px) { .hero-foto { left: 36%; } .hero-foto img { object-position: 62% 45%; } }
 
 /* USP's: drie ramen in de pui, met verloop-omlijning en een foto erin */
 .usps { background: var(--papier); padding-block: clamp(3.4rem, 6vw, 5.4rem) var(--sectie); }
@@ -584,24 +573,30 @@ html.js .hero[data-hero]:not(.in) .hero-pui .rg { transform: scaleX(0); }
 .usp-tekst .bol .ico { width: 30px; height: 30px; }
 .usp-tekst p { color: var(--dim); }
 
-/* Aanbod: een trap. Elke trede is een stap meer hulp. */
+/* Aanbod: vijf gelijke kaarten, met een review naast de kop. */
 .aanbod { background: var(--greige); }
-.trap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 0; }
-.trede { display: flex; flex-direction: column; background: var(--papier); border-top: var(--staal) solid var(--inkt); border-right: 2px solid var(--inkt); transition: background .25s var(--zacht), transform .22s var(--zacht); position: relative; }
-.trede:first-child { border-left: 2px solid var(--inkt); }
-.trede:hover { transform: translateY(-6px); }
-.trede-beeld { overflow: hidden; }
+.aanbod-kop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(2rem, 3.4vw, 3rem); }
+.aanbod-kop .kop { margin-bottom: 0; }
+.aanbod-review { background: var(--papier); border-left: var(--staal) solid var(--inkt); padding: 1.5rem 1.6rem 1.4rem; display: grid; gap: .8rem; }
+.aanbod-review .sterren { color: var(--merk); font-size: 1.05rem; }
+.aanbod-review blockquote { font-family: var(--display); font-size: clamp(1.2rem, 1.5vw, 1.4rem); line-height: 1.3; color: var(--inkt); }
+.aanbod-review figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; font-size: 1rem; color: var(--dim); }
+.aanbod-review figcaption b { color: var(--inkt); font-weight: 700; }
+.aanbod-review figcaption .pijl-link { margin-left: auto; font-size: 1rem; }
+.treden { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.7rem, 1.1vw, 1rem); }
+.trede { display: flex; flex-direction: column; background: var(--papier); border-top: var(--staal) solid var(--inkt); transition: transform .22s var(--zacht), box-shadow .3s; position: relative; }
+.trede:hover { transform: translateY(-5px); box-shadow: var(--schaduw-2); }
+.trede-beeld { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
 .trede-beeld img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--vlot); }
 .trede:hover .trede-beeld img { transform: scale(1.04); }
-.trede:nth-child(1) .trede-beeld { height: 90px; }
-.trede:nth-child(2) .trede-beeld { height: 165px; }
-.trede:nth-child(3) .trede-beeld { height: 240px; }
-.trede:nth-child(4) .trede-beeld { height: 315px; }
-.trede:nth-child(5) .trede-beeld { height: 390px; }
-.trede-tekst { padding: 1.3rem 1.2rem 1.5rem; display: grid; gap: .45rem; align-content: start; min-height: 268px; }
+.trede-voor { position: absolute; left: 0; bottom: 0; background: var(--inkt); color: var(--papier); font-size: .88rem; font-weight: 700; letter-spacing: .04em; padding: .4rem .75rem; line-height: 1.2; }
+.trede-tekst { padding: 1.2rem 1.15rem 1.35rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.trede-tekst h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); }
 .prijs { font-family: var(--display); font-size: clamp(1.8rem, 2.5vw, 2.5rem); line-height: 1; color: var(--merk); }
+.trede .prijs { font-size: clamp(1.35rem, 1.9vw, 2rem); white-space: nowrap; }
 .trede-tekst p { font-size: 1.01rem; line-height: 1.45; color: var(--dim); }
-.trede-tekst .pijl-link { margin-top: auto; justify-self: start; font-size: 1rem; }
+.trede-tekst .pijl-link { margin-top: auto; align-self: flex-start; font-size: 1rem; }
+.trede-tekst p { flex: 1; }
 .wacht { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; color: var(--tekst); font-weight: 500; }
 .wacht span { display: inline-flex; gap: .6rem; align-items: center; }
 
@@ -832,13 +827,12 @@ form.vorm { display: grid; gap: 1.1rem; }
 .scroll-balk { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--tweede); transform: scaleX(var(--scroll, 0)); transform-origin: 0 50%; z-index: 100; pointer-events: none; }
 
 @media (max-width: 1020px) {
-  .trap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
-  .trede { border-left: 2px solid var(--inkt); }
-  .trede:nth-child(n) .trede-beeld { height: 170px; }
-  .trede-tekst { min-height: 0; }
+  .aanbod-kop { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .treden { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-inline: 1.25rem; margin-inline: -1.25rem; scrollbar-width: none; }
+  .treden::-webkit-scrollbar { display: none; }
+  .trede { flex: 0 0 38%; scroll-snap-align: start; }
   .voet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blog-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-paneel { width: min(56%, 640px); }
   .dienst-rij { grid-template-columns: minmax(0, 1fr); }
   .project-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -854,25 +848,20 @@ form.vorm { display: grid; gap: 1.1rem; }
   .topbalk .links { display: none; }
   .topbalk .wrap { justify-content: center; }
   .topbalk .rechts { gap: 1.1rem; }
-  .hero { min-height: 0; grid-template-rows: 44svh auto; }
-  .hero-foto { position: relative; grid-row: 1; height: 44svh; }
-  .hero-foto img { object-position: 36% 50%; }
-  .hero-pui { bottom: auto; height: 44svh; }
-  .hero-pui .st1 { left: 33%; }
-  .hero-pui .st2 { left: 66%; }
-  .hero-pui .rg { top: 30%; }
-  .hero-paneel { grid-row: 2; width: 100%; margin: 0; padding: 1.7rem 1.3rem 1.8rem; gap: .95rem; }
+  .hero { min-height: 0; display: block; }
+  .hero::before { display: none; }
+  .hero-foto { position: relative; height: 42svh; min-height: 260px; }
+  .hero-foto img { object-position: 54% 40%; }
+  .hero-tekst { width: 100%; padding: 1.8rem 1.25rem 2rem; gap: 1rem; }
   .hero h1 { font-size: clamp(2rem, 9.1vw, 4rem); }
   .hero-punten li { font-size: 1.03rem; }
-  .hero-paneel::before { inset: 8px; }
-  .hero-label { display: none; }
+  .hero .knoppen { width: 100%; }
   .hero .knoppen .knop { width: 100%; }
   .usp-rij, .rij-carrousel { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 1.25rem; margin-inline: -1.25rem; scrollbar-width: none; }
   .usp-rij::-webkit-scrollbar, .rij-carrousel::-webkit-scrollbar { display: none; }
   .usp-rij > *, .rij-carrousel > * { flex: 0 0 84%; scroll-snap-align: center; }
-  .trap { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-inline: 1.25rem; margin-inline: -1.25rem; scrollbar-width: none; align-items: stretch; }
-  .trap::-webkit-scrollbar { display: none; }
   .trede { flex: 0 0 76%; scroll-snap-align: center; }
+  .aanbod-review figcaption .pijl-link { margin-left: 0; }
   .schuif-grid { grid-template-columns: minmax(0, 1fr); }
   .schuif { aspect-ratio: 4 / 5; }
   .mens-grid, .werk-grid, .slot-grid, .dienst-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }

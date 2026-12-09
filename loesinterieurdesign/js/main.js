@@ -374,23 +374,6 @@
   var menuKnop = document.querySelector('.menu-knop');
   if (sluitMenu && menuKnop) sluitMenu.addEventListener('click', function () { menuKnop.click(); menuKnop.focus(); });
 
-  /* De stalen pui schuift een stukje open terwijl je wegscrolt */
-  var hero = document.querySelector('.hero');
-  var pui = hero && hero.querySelector('.hero-pui');
-  if (pui && !kalm) {
-    var bezig = false;
-    var zet = function () {
-      bezig = false;
-      var h = hero.offsetHeight || 1;
-      var p = Math.min(1, Math.max(0, window.scrollY / h));
-      pui.style.setProperty('--open', p.toFixed(3));
-      hero.classList.toggle('scrolt', p > 0.001);
-    };
-    window.addEventListener('scroll', function () {
-      if (!bezig) { bezig = true; requestAnimationFrame(zet); }
-    }, { passive: true });
-  }
-
   /* De schuifpui: van 3D-ontwerp naar het echte resultaat */
   document.querySelectorAll('[data-schuif]').forEach(function (bak) {
     var veld = bak.querySelector('input');
