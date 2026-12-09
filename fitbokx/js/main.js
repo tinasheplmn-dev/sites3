@@ -41,26 +41,22 @@
     });
   });
 
-  /* Proefles-formulier: stelt een WhatsApp- of mailbericht op met de keuzes, er gaat niets naar een server */
-  var form = document.querySelector('[data-proefles]');
+  /* Proefles gepland? Dan heet de knop in het menu "Mijn proefles" */
+  try {
+    var pl = JSON.parse(localStorage.getItem('fitbokx-proefles'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+  } catch (e) {}
+
+  /* Vraagformulier: stelt een WhatsApp- of mailbericht op, er gaat niets naar een server */
+  var form = document.querySelector('[data-vraag]');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(form);
-      var regels = [
-        'Hoi Werner, ik wil graag een gratis proefles doen bij Fit-Bokx.',
-        'Naam: ' + (d.get('naam') || ''),
-        'Les: ' + (d.get('les') || 'weet ik nog niet'),
-        'Voorkeur: ' + (d.get('moment') || 'maakt niet uit')
-      ];
-      if (d.get('opmerking')) regels.push('Opmerking: ' + d.get('opmerking'));
-      var bericht = regels.join('\n');
+      var bericht = 'Hoi Werner, ik heb een vraag over Fit-Bokx.\nNaam: ' + (d.get('naam') || '') + '\nVraag: ' + (d.get('vraag') || '');
       var via = e.submitter && e.submitter.getAttribute('data-via');
-      if (via === 'mail') {
-        location.href = 'mailto:info@fit-bokx.nl?subject=' + encodeURIComponent('Proefles Fit-Bokx') + '&body=' + encodeURIComponent(bericht);
-      } else {
-        window.open('https://wa.me/31652534253?text=' + encodeURIComponent(bericht), '_blank', 'noopener');
-      }
+      if (via === 'mail') location.href = 'mailto:info@fit-bokx.nl?subject=' + encodeURIComponent('Vraag over Fit-Bokx') + '&body=' + encodeURIComponent(bericht);
+      else window.open('https://wa.me/31652534253?text=' + encodeURIComponent(bericht), '_blank', 'noopener');
     });
   }
 })();

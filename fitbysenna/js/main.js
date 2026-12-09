@@ -48,23 +48,21 @@
     });
   });
 
-  /* Proefles-formulier: stelt een WhatsApp- of mailbericht op, er gaat niets naar een server */
-  var form = document.querySelector('[data-proefles]');
+  /* Proefles gepland? Dan heet de knop in het menu "Mijn proefles" */
+  try {
+    var pl = JSON.parse(localStorage.getItem('fitbysenna-proefles'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+  } catch (e) {}
+
+  /* Vraagformulier: stelt een WhatsApp- of mailbericht op, er gaat niets naar een server */
+  var form = document.querySelector('[data-vraag]');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(form);
-      var regels = [
-        'Hoi Senna, ik wil graag een gratis proefles doen bij Fit by Senna.',
-        'Naam: ' + (d.get('naam') || ''),
-        'Proefles: ' + (d.get('soort') || ''),
-        'Ervaring: ' + (d.get('ervaring') || ''),
-        'Voorkeursdag: ' + (d.get('dag') || 'maakt niet uit')
-      ];
-      if (d.get('opmerking')) regels.push('Opmerking: ' + d.get('opmerking'));
-      var bericht = regels.join('\n');
+      var bericht = 'Hoi Senna, ik heb een vraag over Fit by Senna.\nNaam: ' + (d.get('naam') || '') + '\nVraag: ' + (d.get('vraag') || '');
       var via = e.submitter && e.submitter.getAttribute('data-via');
-      if (via === 'mail') location.href = 'mailto:fitbysenna@icloud.com?subject=' + encodeURIComponent('Proefles Fit by Senna') + '&body=' + encodeURIComponent(bericht);
+      if (via === 'mail') location.href = 'mailto:fitbysenna@icloud.com?subject=' + encodeURIComponent('Vraag over Fit by Senna') + '&body=' + encodeURIComponent(bericht);
       else window.open('https://wa.me/31643866188?text=' + encodeURIComponent(bericht), '_blank', 'noopener');
     });
   }
