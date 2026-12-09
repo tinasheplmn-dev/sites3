@@ -509,9 +509,9 @@ footer.voet { background: var(--inkt); color: #f2f0e8; padding-block: clamp(2.6r
   .wa { bottom: 76px; }
   footer.voet { padding-bottom: 6.4rem; }
 
-  .hero { display: block; min-height: 0; padding-top: 58vw; }
-  .hero-decor { inset: 0 0 auto 0; height: 112vw; max-height: 74svh; }
-  .hero-sluier { background: linear-gradient(to bottom, rgba(24,24,19,.05) 0, rgba(24,24,19,.1) 30vw, rgba(24,24,19,.88) 66vw, var(--inkt) 84vw); }
+  .hero { --foto-h: min(44vw, 28svh); display: block; min-height: 0; padding-top: var(--foto-h); }
+  .hero-decor { inset: 0 0 auto 0; height: calc(var(--foto-h) + 34vw); max-height: none; }
+  .hero-sluier { background: linear-gradient(to bottom, rgba(24,24,19,.04) 0, rgba(24,24,19,.12) calc(var(--foto-h) * .55), rgba(24,24,19,.86) calc(var(--foto-h) + 8vw), var(--inkt) calc(var(--foto-h) + 34vw)); }
   .hero-inhoud { padding-block: 0 2.2rem; justify-content: flex-start; }
   .hero-tekst { width: 100%; }
   .hero-noot { display: none; }
