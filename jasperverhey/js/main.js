@@ -473,30 +473,46 @@
     dialoog.addEventListener('click', function (e) { if (e.target === dialoog) dialoog.close(); });
   }
 
-  /* ---------- Slepen van tekening naar thuis ---------- */
-  document.querySelectorAll('[data-sleep]').forEach(function (vlak) {
-    var inv = vlak.querySelector('input');
-    var zet = function (w) { vlak.style.setProperty('--pos', w + '%'); };
-    inv.addEventListener('input', function () { zet(inv.value); gebruikt = true; });
-    var gebruikt = false;
-    if (kalm || !('IntersectionObserver' in window)) return;
-    var kijk = new IntersectionObserver(function (items) {
-      if (!items[0].isIntersecting) return;
-      kijk.disconnect();
-      var t0 = null;
-      var loop = function (t) {
-        if (gebruikt) return;
-        if (!t0) t0 = t;
-        var p = Math.min(1, (t - t0) / 1800);
-        var e = 1 - Math.pow(1 - p, 3);
-        var w = 88 - e * 38;
-        zet(w.toFixed(1)); inv.value = w;
-        if (p < 1) requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
-    }, { threshold: .35 });
-    kijk.observe(vlak);
-  });
+  /* ---------- Acht stappen: lijn met een stap in beeld ---------- */
+  var stapVlak = document.querySelector('[data-stappen]');
+  if (stapVlak) {
+    var sKnoppen = [].slice.call(stapVlak.querySelectorAll('.stap-knop'));
+    var sPanelen = [].slice.call(stapVlak.querySelectorAll('.stap-paneel'));
+    var sLijn = stapVlak.querySelector('.stap-voortgang');
+    var sNu = 0, sKlok = null, sZelf = false, sInBeeld = false, sRust = false;
+    var zetStap = function (i) {
+      sNu = (i + sPanelen.length) % sPanelen.length;
+      sKnoppen.forEach(function (k, n) {
+        k.classList.toggle('aan', n === sNu);
+        k.classList.toggle('geweest', n < sNu);
+        k.setAttribute('aria-pressed', n === sNu ? 'true' : 'false');
+      });
+      sPanelen.forEach(function (pn, n) { pn.classList.toggle('aan', n === sNu); });
+      if (sLijn) sLijn.style.setProperty('--p', (sNu / (sPanelen.length - 1)).toFixed(4));
+    };
+    var kies = function (i) { sZelf = true; clearInterval(sKlok); zetStap(i); };
+    sKnoppen.forEach(function (k, n) { k.addEventListener('click', function () { kies(n); }); });
+    stapVlak.querySelectorAll('[data-stap-vorige]').forEach(function (b2) { b2.addEventListener('click', function () { kies(sNu - 1); }); });
+    stapVlak.querySelectorAll('[data-stap-volgende]').forEach(function (b2) { b2.addEventListener('click', function () { kies(sNu + 1); }); });
+    stapVlak.addEventListener('pointerenter', function () { sRust = true; });
+    stapVlak.addEventListener('pointerleave', function () { sRust = false; });
+    var sx0 = null;
+    stapVlak.addEventListener('touchstart', function (e) { sx0 = e.touches[0].clientX; }, { passive: true });
+    stapVlak.addEventListener('touchend', function (e) {
+      if (sx0 === null) return;
+      var d = e.changedTouches[0].clientX - sx0;
+      if (Math.abs(d) > 60) kies(sNu + (d < 0 ? 1 : -1));
+      sx0 = null;
+    }, { passive: true });
+    zetStap(0);
+    if (!kalm && !foto && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (it) { sInBeeld = it[0].isIntersecting; }, { threshold: .35 }).observe(stapVlak);
+      sKlok = setInterval(function () {
+        if (sZelf || sRust || !sInBeeld || document.hidden) return;
+        zetStap(sNu + 1);
+      }, 4800);
+    }
+  }
 
   /* ---------- Lichtbak in de projectgalerij ---------- */
   var galerij = [].slice.call(document.querySelectorAll('[data-galerij] a'));
