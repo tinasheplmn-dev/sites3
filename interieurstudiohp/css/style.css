@@ -612,6 +612,32 @@ html.js:not(.klaar) .stappen-lijst li.nu .ingreep-foto { display: block; animati
 @media (max-width: 860px) { .topbalk a { min-width: 44px; justify-content: center; } }
 @media (max-width: 860px) { .hero h1 { font-size: clamp(2.1rem, 9.4vw, 4rem); } .hero h1 .regel { white-space: normal; } }
 
+/* Projectverloop Drunen: echte foto per stap, plattegrond als ingelijste kaart erover */
+@media (min-width: 861px) { .ingreep-rij { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.ingreep-beeld { position: relative; margin: 0 1.2rem 1.6rem 0; }
+.ingreep-fotos { position: relative; width: 100%; aspect-ratio: 4 / 3.1; max-height: calc(100vh - var(--kop-h) - 8rem); overflow: hidden; background: #2a2a22; }
+.ingreep-fotos figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s var(--zacht); }
+.ingreep-fotos img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 6s ease-out; }
+[data-stap="0"] [data-beeld="0"], [data-stap="1"] [data-beeld="1"], [data-stap="2"] [data-beeld="2"], [data-stap="3"] [data-beeld="3"] { opacity: 1; }
+[data-stap="0"] [data-beeld="0"] img, [data-stap="1"] [data-beeld="1"] img, [data-stap="2"] [data-beeld="2"] img, [data-stap="3"] [data-beeld="3"] img { transform: scale(1); }
+.ingreep-fotos figcaption { position: absolute; left: 1rem; top: 1rem; display: grid; gap: .15rem; padding: .55rem .9rem; background: rgba(24,24,19,.84); border-left: 2px solid var(--cta); color: #f8f7f3; font-size: 1rem; line-height: 1.3; }
+.ingreep-fotos figcaption span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cta); }
+.ingreep-plan { position: absolute; right: -1.2rem; bottom: -1.6rem; width: 52%; padding: .7rem .8rem .4rem; background: rgba(24,24,19,.95); border: 1px solid var(--lijn-licht); box-shadow: 0 26px 60px rgba(0,0,0,.5); }
+.ingreep-plan .plan { max-height: none; display: block; }
+.ingreep-plan .plan text { font-size: 27px; }
+.ingreep-plan .plan .klein { font-size: 21px; }
+.ingreep-plan .plan .muur { stroke-width: 6; }
+@media (max-width: 1180px) { .ingreep-plan { width: 58%; } }
+@media (max-width: 860px) {
+  .ingreep-beeld { margin: .4rem .6rem 1.2rem 0; }
+  .ingreep-fotos { aspect-ratio: 4 / 3; max-height: 44svh; }
+  .ingreep-fotos figcaption { left: .6rem; top: .6rem; font-size: .88rem; padding: .4rem .65rem; }
+  .ingreep-plan { width: 54%; right: -.6rem; bottom: -1.2rem; padding: .4rem .45rem .2rem; }
+  .ingreep-plan .plan text { font-size: 34px; }
+  .ingreep-plan .plan .klein { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ingreep-fotos img { transform: none; transition: none; } }
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.
