@@ -40,7 +40,13 @@
      zodat het de rest van de pagina niet vertraagt. De knop eronder is een
      gewone link naar dezelfde agenda: werkt het script niet, dan boek je daar. */
   var agenda = document.querySelector('[data-agenda]');
-  if (agenda) {
+  /* Op een telefoon en in een smal venster (onder ongeveer 700 px, getest in
+     december 2026) stuurt het script van onlineafspraken.nl de hele pagina weg
+     naar hun boekingssite zodra de agenda in beeld komt. Daar laden we het dus
+     niet: de knop "Open de agenda" opent dezelfde agenda in een nieuw tabblad. */
+  var telefoon = /Mobi|iPhone|iPod|Android.+Mobile|Windows Phone/i.test(navigator.userAgent);
+  var breedGenoeg = window.matchMedia('(min-width: 720px)').matches;
+  if (agenda && !telefoon && breedGenoeg) {
     /* De widget hangt zichzelf onderaan de body; wij zetten hem in de agendakaart. */
     var verhuis = function () {
       var w = document.getElementById('oa_widget');
