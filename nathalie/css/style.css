@@ -155,6 +155,22 @@ html.js:not(.klaar) [data-hero]:not(.in) .stift::after, html.js:not(.klaar) [dat
 .hoofdnav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .1rem; height: .32em; background: var(--merk); opacity: .7; border-radius: 4px; z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform .28s var(--vlot); }
 .hoofdnav ul a:hover::after, .hoofdnav ul a[aria-current="page"]::after { transform: scaleX(1); }
 .hoofdnav .knop { min-height: 50px; padding: .7rem 1.35rem; font-size: 1rem; }
+.balk .logo { flex: none; }
+.hoofdnav ul li { flex: none; }
+.hoofdnav ul a, .hoofdnav .knop { white-space: nowrap; }
+/* smaller dan iPad liggend: menuknop, anders past het menu niet op één regel */
+@media (max-width: 1010px) {
+  .hoofdnav ul, .hoofdnav .knop { display: none; }
+  .menuknop { display: inline-flex; }
+}
+/* tablet liggend (iPad): menu compacter zodat elk item op één regel past */
+@media (min-width: 1011px) and (max-width: 1240px) {
+  .balk .wrap { gap: 1rem; }
+  .hoofdnav { gap: 1rem; }
+  .hoofdnav ul { gap: .9rem; }
+  .hoofdnav ul a { font-size: .94rem; }
+  .hoofdnav .knop { min-height: 46px; padding: .6rem 1rem; font-size: .93rem; gap: .45rem; }
+}
 .menuknop { display: none; width: 50px; height: 50px; border-radius: 50%; align-items: center; justify-content: center; background: var(--ijs); color: var(--inkt); }
 .menuknop .ikoon { width: 24px; height: 24px; }
 .mobiel-menu { position: fixed; inset: 0; z-index: 80; background: var(--inkt); color: #fff; padding: 1.1rem var(--gutter) 2rem; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .38s var(--vlot), visibility 0s linear .38s; overflow-y: auto; }
