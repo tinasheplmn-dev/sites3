@@ -149,18 +149,46 @@
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.speld')) spelden.forEach(function (x) { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); }); });
 
-  /* ---------- logboek: zoeken ---------- */
-  var zoek = document.querySelector('[data-logboek-zoek]');
+  /* ---------- logboek: zoeken, filteren en stapsgewijs tonen ----------
+     Alle boten staan in de HTML (zonder JavaScript is de lijst compleet).
+     Hier tonen we er eerst 18 en groeit de lijst per klik. */
   var boek = document.querySelector('[data-logboek]');
-  var teller = document.querySelector('[data-logboek-teller]');
-  if (zoek && boek) {
+  if (boek) {
     var regels = [].slice.call(boek.children);
-    var totaal = regels.length;
-    zoek.addEventListener('input', function () {
-      var q = zoek.value.trim().toLowerCase(), n = 0;
-      regels.forEach(function (li) { var raak = !q || li.textContent.toLowerCase().indexOf(q) !== -1; li.hidden = !raak; if (raak) n++; });
-      if (teller) teller.textContent = q ? n + ' van ' + totaal.toLocaleString('nl-NL') + ' boten' : totaal.toLocaleString('nl-NL') + ' boten';
-    });
+    var zoek = document.querySelector('[data-logboek-zoek]');
+    var teller = document.querySelector('[data-logboek-teller]');
+    var meer = document.querySelector('[data-lb-meer]');
+    var wis = document.querySelector('[data-lb-wis]');
+    var keuze = document.querySelector('[data-lb-merkkeuze]');
+    var soortKnoppen = [].slice.call(document.querySelectorAll('[data-lb-soort]'));
+    var merkKnoppen = [].slice.call(document.querySelectorAll('[data-lb-merk]'));
+    var STAP = 18, staat = { q: '', soort: 'alles', merk: '', max: STAP };
+    var teksten = regels.map(function (li) { return li.textContent.toLowerCase(); });
+    var toon = function () {
+      var woorden = staat.q.split(/\s+/).filter(Boolean), raak = 0;
+      regels.forEach(function (li, i) {
+        var ok = (staat.soort === 'alles' || li.dataset.soort === staat.soort) && (!staat.merk || li.dataset.merk === staat.merk) &&
+          woorden.every(function (w) { return teksten[i].indexOf(w) !== -1; });
+        if (ok) raak++;
+        li.hidden = !ok || raak > staat.max;
+      });
+      var zichtbaar = Math.min(raak, staat.max);
+      teller.textContent = raak === 0 ? 'Geen boten gevonden. Probeer een ander merk of wis de filters.' : zichtbaar + ' van ' + raak.toLocaleString('nl-NL') + (raak === 1 ? ' boot' : ' boten');
+      meer.hidden = raak <= staat.max;
+      if (!meer.hidden) meer.textContent = 'Toon nog ' + Math.min(36, raak - staat.max) + ' boten';
+      wis.hidden = !(staat.q || staat.merk || staat.soort !== 'alles');
+      soortKnoppen.forEach(function (k) { k.setAttribute('aria-pressed', String(k.dataset.lbSoort === staat.soort)); });
+      merkKnoppen.forEach(function (k) { k.setAttribute('aria-pressed', String(k.dataset.lbMerk === staat.merk)); });
+      if (keuze) keuze.value = staat.merk;
+    };
+    var zet = function (wijziging) { for (var k in wijziging) staat[k] = wijziging[k]; staat.max = STAP; toon(); };
+    if (zoek) zoek.addEventListener('input', function () { zet({ q: zoek.value.trim().toLowerCase() }); });
+    soortKnoppen.forEach(function (k) { k.addEventListener('click', function () { zet({ soort: k.dataset.lbSoort }); }); });
+    merkKnoppen.forEach(function (k) { k.addEventListener('click', function () { zet({ merk: staat.merk === k.dataset.lbMerk ? '' : k.dataset.lbMerk }); }); });
+    if (keuze) keuze.addEventListener('change', function () { zet({ merk: keuze.value }); });
+    meer.addEventListener('click', function () { staat.max += 36; toon(); });
+    wis.addEventListener('click', function () { if (zoek) zoek.value = ''; zet({ q: '', soort: 'alles', merk: '' }); });
+    toon();
   }
 
   /* ---------- contact: onderwerp uit de link ---------- */

@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#8b181b">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/raleway.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="css/style.css">
@@ -40,13 +40,10 @@
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Jos Beeres Wijnkoperij, naar de homepage"><img src="assets/logo.svg" width="72" height="62" alt="Jos Beeres Wijnkoperij, van 1879"></a>
     <nav class="nav" aria-label="Hoofdmenu">
-      <a href="wijnen.html">Alle wijnen</a>
-      <a href="wijnen.html?soort=rood">Rood</a>
-      <a href="wijnen.html?soort=wit">Wit</a>
-      <a href="wijnen.html?soort=mousserend">Mousserend</a>
+      <a href="wijnen.html">Wijnen</a>
       <a class="nadruk" href="wijnen.html?aanbieding=1">Aanbiedingen</a>
       <a href="wijnen.html?soort=pakket">Wijnpakketten</a>
-      <a href="verhaal.html">Over Jos Beeres</a>
+      <a href="verhaal.html">Over ons</a>
       <a href="service.html" aria-current="page">Service</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -90,9 +87,9 @@
     <span class="eyebrow" data-hero-item>Service en bezorging</span>
     <h1 data-hero-item>Vandaag besteld, <em>morgen op tafel</em></h1>
     <ul class="belofterij" data-hero-item>
-      <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bus"/></svg></span>Vóór 18.00 uur besteld, de volgende werkdag bezorgd</li>
-      <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-doos"/></svg></span>Gratis bezorging vanaf 6 flessen of boven € 50</li>
-      <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-zegel"/></svg></span>14 dagen bedenktijd en 100% tevredenheidsgarantie</li>
+      <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bus"/></svg></span><div><strong>Morgen in huis</strong><span class="sub">Op werkdagen vóór 18.00 uur besteld</span></div></li>
+      <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-twaalf"/></svg></span><div><strong>Gratis bezorging</strong><span class="sub">Vanaf 6 flessen of boven € 50</span></div></li>
+      <li><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-garantie"/></svg></span><div><strong>100% tevredenheidsgarantie</strong><span class="sub">En 14 dagen bedenktijd</span></div></li>
     </ul>
   </div>
 </section>
@@ -105,21 +102,18 @@
     </div>
     <div class="stappen rij-carrousel" data-rev data-stagger>
       <article class="stap">
-        <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mandje"/></svg></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mandje"/></svg></span><h3>U bestelt en betaalt</h3></div>
         <span class="tijd">Werkdagen vóór 18.00 uur</span>
-        <h3>U bestelt en betaalt</h3>
         <p>Met iDEAL | Wero wordt uw betaling direct verwerkt. Bestelt u tussen vrijdag 18.00 en maandag 18.00 uur, dan leveren wij op dinsdag.</p>
       </article>
       <article class="stap">
-        <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-doos"/></svg></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-doos"/></svg></span><h3>Wij pakken zorgvuldig in</h3></div>
         <span class="tijd">Dezelfde dag</span>
-        <h3>Wij pakken zorgvuldig in</h3>
-        <p>Elke fles wordt beschermd verpakt. U ontvangt per e-mail de bevestiging en, zodra de zending onderweg is, de verwachte levertijd met track &amp; trace.</p>
+        <p>Elke fles wordt beschermd verpakt. U ontvangt de bevestiging per e-mail en, zodra de zending onderweg is, de verwachte levertijd met track &amp; trace.</p>
       </article>
       <article class="stap">
-        <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bus"/></svg></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bus"/></svg></span><h3>Bezorgd aan huis</h3></div>
         <span class="tijd">De volgende werkdag</span>
-        <h3>Bezorgd aan huis</h3>
         <p>TransMission bezorgt van maandag tot en met zaterdag, met een leeftijdscontrole aan de deur. België en de Waddeneilanden: één tot twee dagen extra.</p>
       </article>
     </div>
@@ -127,25 +121,55 @@
 </section>
 
 <section class="sectie licht-2" aria-label="Bezorgkosten en 11 plus 1">
-  <div class="wrap twee" style="align-items:start">
-    <div data-rev>
-      <div class="sectiekop"><span class="eyebrow">Bezorgkosten</span><h2>In één oogopslag</h2></div>
-      <div class="kostentabel diepte">
-        <div class="rij"><span>Bestelling</span><span>Kosten</span></div>
-        <div class="rij"><div>Nederland, vanaf 6 flessen of boven € 50<span class="sub">per zending, per adres</span></div><span class="gratis">Gratis</span></div>
-        <div class="rij"><div>Nederland, minder dan 6 flessen<span class="sub">en onder € 50</span></div><strong>€ 10,00</strong></div>
-        <div class="rij"><div>België, vanaf € 100<span class="sub">1 à 2 dagen extra levertijd</span></div><span class="gratis">Gratis</span></div>
-        <div class="rij"><div>België, tot € 100</div><strong>€ 15,00</strong></div>
-        <div class="rij"><div>Geschenkkist<span class="sub">per kist, afhankelijk van het formaat mogelijk een toeslag</span></div><strong>€ 10,00</strong></div>
-        <div class="rij"><div>Grote orders vanaf 48 flessen<span class="sub">vóór 11.30 uur besteld voor levering de volgende werkdag</span></div><span class="gratis">Gratis</span></div>
-      </div>
+  <div class="wrap">
+    <div class="sectiekop" data-rev><span class="eyebrow">Bezorgkosten</span><h2>Wat bezorging kost, in één oogopslag</h2></div>
+    <div class="tarieven rij-carrousel" data-rev data-stagger>
+      <article class="tarief">
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bus"/></svg></span><div><h3>Nederland</h3><span class="sub">De volgende werkdag in huis</span></div></div>
+        <div class="regels">
+      <div class="regel"><div>Vanaf 6 flessen of boven € 50<span class="sub">per zending, per adres</span></div><span class="gratis">Gratis</span></div>
+      <div class="regel"><div>Minder dan 6 flessen<span class="sub">en onder € 50</span></div><strong>€ 10,00</strong></div>
+      <div class="regel"><div>Grote orders vanaf 48 flessen<span class="sub">vóór 11.30 uur besteld, morgen geleverd</span></div><span class="gratis">Gratis</span></div>
+        </div>
+        <div class="voet"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>Waddeneilanden: één tot twee dagen extra</div>
+      </article>
+      <article class="tarief">
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><div><h3>België</h3><span class="sub">Eén tot twee dagen extra levertijd</span></div></div>
+        <div class="regels">
+      <div class="regel"><div>Vanaf € 100<span class="sub">per zending, per adres</span></div><span class="gratis">Gratis</span></div>
+      <div class="regel"><div>Tot € 100</div><strong>€ 15,00</strong></div>
+      <div class="regel"><div>Geschenkkist<span class="sub">per kist</span></div><strong>€ 15,00</strong></div>
+        </div>
+        <div class="voet"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Bezorging van maandag tot en met zaterdag</div>
+      </article>
+      <article class="tarief">
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-cadeau"/></svg></span><div><h3>Geschenken en retour</h3><span class="sub">Kisten, dozen en terugsturen</span></div></div>
+        <div class="regels">
+      <div class="regel"><div>Geschenkkist in Nederland<span class="sub">per kist; bij grote formaten mogelijk een toeslag</span></div><strong>€ 10,00</strong></div>
+      <div class="regel"><div>Retour zelf opsturen<span class="sub">naar Heereweg 276 in Lisse</span></div><strong>Eigen kosten</strong></div>
+      <div class="regel"><div>Retour laten ophalen<span class="sub">per colli</span></div><strong>€ 15,00</strong></div>
+        </div>
+        <div class="voet"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg>Meld een retour vooraf via verkoop@josbeeres.nl</div>
+      </article>
     </div>
-    <div data-rev>
-      <div class="sectiekop"><span class="eyebrow">11 + 1</span><h2>Twaalf flessen, de twaalfde gratis</h2></div>
-      <p class="dim">Bestelt u 12 flessen van dezelfde wijn, dan betaalt u er 11. Dat voordeel zit verwerkt in de 12-flessenprijs die u bij elke wijn ziet. De regeling geldt niet voor aanbiedingswijnen.</p>
-      <div class="elfplusEen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="gratis"></i></div>
-      <div class="sectiekop" style="margin-top:2.5rem;margin-bottom:1rem"><span class="eyebrow">Spaarpunten</span><h3>Sparen bij elke fles</h3></div>
-      <p class="dim">Elke fles levert een punt op; 12 flessen 15 punten, 24 flessen 40 en 36 flessen 70. Punten wisselt u in voor accessoires, glaswerk, een proeverij of een rondleiding. De spaarregeling loopt via uw account bij Jos Beeres.</p>
+    <div class="extra" data-rev data-stagger>
+      <div class="elfplus">
+        <div class="getal" aria-hidden="true">11 + 1</div>
+        <div>
+          <h3>Twaalf flessen, de twaalfde gratis</h3>
+          <p>Bestelt u 12 flessen van dezelfde wijn, dan betaalt u er 11. Dat voordeel zit verwerkt in de 12-flessenprijs die u bij elke wijn ziet. De regeling geldt niet voor aanbiedingswijnen.</p>
+        </div>
+      </div>
+      <div class="spaarpunten">
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-medaille"/></svg></span><h3>Sparen bij elke fles</h3></div>
+        <div class="staffels">
+          <div><b>1</b><span>punt per fles</span></div>
+          <div><b>15</b><span>bij 12 flessen</span></div>
+          <div><b>40</b><span>bij 24 flessen</span></div>
+          <div><b>70</b><span>bij 36 flessen</span></div>
+        </div>
+        <p>Punten wisselt u in voor accessoires, glaswerk, een proeverij of een rondleiding. De spaarregeling loopt via uw account bij Jos Beeres.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -166,7 +190,7 @@
       </div>
       <p class="dim">Bestelt u via deze site, dan ontvangt u na uw bestelling een betaallink of pro-forma factuur per e-mail. Bij betaling op factuur gaat de wijn op weg zodra het bedrag is ontvangen. Uw factuur ontvangt u digitaal binnen twee werkdagen.</p>
     </div>
-    <div class="beeldkader liggend diepte" id="retour" data-rev="gordijn">
+    <div class="beeldkader liggend diepte" data-rev="gordijn">
       <img src="assets/img/sommelier-opent-fles-kaarslicht-900.webp" alt="Een sommelier opent een fles wijn bij kaarslicht" loading="lazy" width="900" height="601">
       <span class="kaderrand" aria-hidden="true"></span>
       <div class="badge rb" data-zweef="6"><strong>100%</strong><span>tevredenheidsgarantie</span></div>
@@ -174,30 +198,24 @@
   </div>
 </section>
 
-<section class="sectie licht-2" aria-label="Retour en garantie">
+<section class="sectie licht-2" id="retour" aria-label="Retour en garantie">
   <div class="wrap">
     <div class="sectiekop" data-rev><span class="eyebrow">Retour en garantie</span><h2>Niet tevreden? Dan lossen wij het op</h2></div>
     <div class="beloftekaarten rij-carrousel" data-rev data-stagger>
       <article class="beloftekaart">
-        <div class="tekst">
-          <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg></div>
-          <h3>14 dagen bedenktijd</h3>
-          <p>Meld een retour vooraf via verkoop@josbeeres.nl en stuur de wijn, zo mogelijk in de originele verpakking, naar Heereweg 276, 2161 BT Lisse. Niet naar de winkel in Noordbroek.</p>
-        </div>
+        <div class="beeld"><img src="assets/img/flessen-in-wijnrek-donker-900.webp" alt="" loading="lazy" width="900" height="1354"></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg></span><h3>14 dagen bedenktijd</h3></div>
+        <div class="inhoud"><p>Meld een retour vooraf via verkoop@josbeeres.nl en stuur de wijn, zo mogelijk in de originele verpakking, naar Heereweg 276, 2161 BT Lisse. Niet naar de winkel in Noordbroek.</p></div>
       </article>
       <article class="beloftekaart">
-        <div class="tekst">
-          <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-zegel"/></svg></div>
-          <h3>Kwaliteitsgarantie</h3>
-          <p>Een fles met kurk of een andere afwijking? Mail ons en wij regelen een nieuwe fles of uw geld terug. Zo werkt onze 100% tevredenheidsgarantie.</p>
-        </div>
+        <div class="beeld"><img src="assets/img/rode-wijn-schenken-donker-900.webp" alt="" loading="lazy" width="900" height="1350"></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-garantie"/></svg></span><h3>Kwaliteitsgarantie</h3></div>
+        <div class="inhoud"><p>Een fles met kurk of een andere afwijking? Mail ons en wij regelen een nieuwe fles of uw geld terug. Zo werkt onze 100% tevredenheidsgarantie.</p></div>
       </article>
       <article class="beloftekaart">
-        <div class="tekst">
-          <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bus"/></svg></div>
-          <h3>Retourkosten</h3>
-          <p>De kosten van terugsturen zijn voor uw rekening. Laat u de wijn door ons ophalen, dan rekenen wij 15 euro per colli.</p>
-        </div>
+        <div class="beeld"><img src="assets/img/kurkentrekker-fles-detail-900.webp" alt="" loading="lazy" width="900" height="1350"></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-terug"/></svg></span><h3>Retourkosten</h3></div>
+        <div class="inhoud"><p>De kosten van terugsturen zijn voor uw rekening. Laat u de wijn door ons ophalen, dan rekenen wij 15 euro per colli.</p></div>
       </article>
     </div>
   </div>
@@ -211,18 +229,18 @@
     </div>
     <div class="zakelijk rij-carrousel" data-rev data-stagger>
       <article>
-        <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-glas"/></svg></div>
-        <h3>Horeca</h3>
-        <p>Wijnleverancier voor restaurants, eetcafés en cateraars. Wij proeven samen voor uw huiswijn, adviseren bij wijn en spijs, trainen uw personeel en beheren desgewenst uw wijnkaart. Ruim 1.400 wijnen uit voorraad, scherp geprijsd door directe import.</p>
+        <div class="beeld"><img src="assets/img/rode-wijnglazen-op-tafel-warm-900.webp" alt="" loading="lazy" width="900" height="600"></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-glas"/></svg></span><h3>Horeca</h3></div>
+        <p>Wijnleverancier voor restaurants, eetcafés en cateraars. Wij proeven samen voor uw huiswijn, adviseren bij wijn en spijs, trainen uw personeel en beheren desgewenst uw wijnkaart. Ruim 1.400 wijnen uit voorraad.</p>
       </article>
       <article>
-        <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-cadeau"/></svg></div>
-        <h3>Relatiegeschenken</h3>
+        <div class="beeld"><img src="assets/img/champagneglazen-op-dienblad-900.webp" alt="" loading="lazy" width="900" height="600"></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-cadeau"/></svg></span><h3>Relatiegeschenken</h3></div>
         <p>Maatwerk en advies, kisten en dozen met uw bedrukte logo, een wijnkaartje met uw eigen tekst en de "niet goed, nieuwe fles"-service voor de ontvanger.</p>
       </article>
       <article>
-        <div class="ikoonvlak"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-handen"/></svg></div>
-        <h3>Bedrijven en verenigingen</h3>
+        <div class="beeld"><img src="assets/img/proeftafel-bij-eiken-vaten-900.webp" alt="" loading="lazy" width="900" height="600"></div>
+        <div class="kop"><span class="bullet-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-handen"/></svg></span><h3>Bedrijven en verenigingen</h3></div>
         <p>Grotere aantallen, vaste leveringen of een proeverij op locatie met Wietze Snaak. Bel 050 - 313 22 41 of mail verkoop@josbeeres.nl voor de mogelijkheden.</p>
       </article>
     </div>

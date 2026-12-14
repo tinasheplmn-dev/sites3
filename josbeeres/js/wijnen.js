@@ -51,19 +51,21 @@
   function geld(n) { return '€ ' + Number(n).toFixed(2).replace('.', ','); }
   function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var STEMPEL = '<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8b181b"/><circle cx="50" cy="50" r="36" fill="#fffdf9"/><path d="M36 51l9 9 19-20" fill="none" stroke="#d9962c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text font-family="Albert Sans, sans-serif" font-size="9.5" font-weight="700" fill="#fff" letter-spacing="1.6"><textPath href="#stempelpad" startOffset="2%">GEPROEFD DOOR JOS · SINDS 1879 ·</textPath></text></svg>';
+  function ik(id) { return '<svg class="ikoon" aria-hidden="true"><use href="' + prefix + 'assets/iconen.svg#' + id + '"/></svg>'; }
   function kaart(p) {
-    var beeld = p.f ? '<img src="' + prefix + 'assets/img/producten/' + p.id + '.webp" alt="' + esc(p.n) + '" loading="lazy" width="520" height="904">' : '<div><svg class="ikoon" aria-hidden="true"><use href="' + prefix + 'assets/iconen.svg#i-fles"/></svg>Foto volgt</div>';
+    var beeld = p.f ? '<img src="' + prefix + 'assets/img/producten/' + p.id + '.webp" alt="' + esc(p.n) + '" loading="lazy" width="520" height="904">' : '<div>' + ik('i-fles') + 'Foto volgt</div>';
     var labels = (p.aanb ? '<span class="label">Aanbieding</span>' : '') + (p.nieuw ? '<span class="label nieuw">Nieuw</span>' : '') + (p.bio ? '<span class="label bio">Bio</span>' : '');
     var m = /^([\d.,]+)\/10/.exec(p.rt || '');
-    var sc = m ? '<span class="score"><svg class="ikoon" aria-hidden="true"><use href="' + prefix + 'assets/iconen.svg#i-tp"/></svg>' + String(Math.round(parseFloat(m[1].replace(',', '.')) * 10) / 10).replace('.', ',') + '</span>' : '';
+    var sc = m ? '<span class="score">' + ik('i-tp') + String(Math.round(parseFloat(m[1].replace(',', '.')) * 10) / 10).replace('.', ',') + '</span>' : '';
     var isWijn = ['rood', 'wit', 'rose', 'mousserend', 'dessert', 'alcoholvrij'].indexOf(p.s) !== -1;
-    var kenmerken = [p.dk, p.sm, p.j, p.e && p.e !== '750 ml' ? p.e : ''].filter(Boolean).slice(0, 3).map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('');
+    var kenmerken = [[p.dk, 'i-druif'], [p.sm, 'i-glas'], [p.j, 'i-kalender'], [p.e && p.e !== '750 ml' ? p.e : '', 'i-fles']].filter(function (k) { return k[0]; }).slice(0, 3).map(function (k) { return '<span>' + ik(k[1]) + esc(k[0]) + '</span>'; }).join('');
     var uit = p.b === 'momenteel niet leverbaar';
+    var staffel = p.st ? '<span class="staffel">' + ik('i-twaalf') + '<span>Vanaf ' + p.stn + ' flessen ' + geld(p.st) + ' per fles</span></span>' : uit ? '<span class="staffel leeg">' + ik('i-klok') + '<span>Tijdelijk niet leverbaar</span></span>' : '<span class="staffel leeg">' + ik('i-bus') + '<span>Vóór 18.00 uur besteld, morgen in huis</span></span>';
     return '<article class="product" data-id="' + p.id + '"><div class="beeld' + (p.f ? '' : ' leeg') + '"><div class="labels">' + labels + '</div>' + sc + beeld + STEMPEL + '</div>' +
-      '<div class="tekst"><span class="producent">' + esc(p.pr || soortNaam[p.s] || '') + '</span><h3><a href="' + prefix + p.u + '">' + esc(p.n) + '</a></h3><span class="herkomst">' + esc([p.r, p.l].filter(Boolean).join(', ') || p.ds || '') + '</span>' +
-      (kenmerken ? '<div class="kenmerken">' + kenmerken + '</div>' : '') +
-      '<div class="onder"><div class="prijs">' + geld(p.p) + '<small>' + (p.st ? 'per fles · vanaf ' + p.stn + ' flessen ' + geld(p.st) : (isWijn ? 'per fles, incl. btw' : 'per stuk, incl. btw')) + '</small></div>' +
-      (uit ? '<span class="voorraad uit">Niet leverbaar</span>' : '<button class="knop-mand" type="button" data-mand-toevoegen="' + p.id + '" aria-label="' + esc(p.n) + ' in het mandje"><svg class="ikoon" aria-hidden="true"><use href="' + prefix + 'assets/iconen.svg#i-mandje"/></svg>In mandje</button>') + '</div></div></article>';
+      '<div class="tekst"><span class="producent">' + esc(p.pr || soortNaam[p.s] || '') + '</span><h3><a href="' + prefix + p.u + '">' + esc(p.n) + '</a></h3><span class="herkomst">' + ik('i-pin') + '<span>' + esc([p.r, p.l].filter(Boolean).join(', ') || p.ds || soortNaam[p.s] || '') + '</span></span>' +
+      '<div class="kenmerken">' + kenmerken + '</div>' + staffel +
+      '<div class="onder"><div class="prijs"><b>' + geld(p.p) + '</b><small>per ' + (isWijn ? 'fles' : 'stuk') + ', incl. btw</small></div>' +
+      (uit ? '<span class="voorraad uit">Niet leverbaar</span>' : '<button class="knop-mand" type="button" data-mand-toevoegen="' + p.id + '" aria-label="' + esc(p.n) + ' in het mandje">' + ik('i-mandje') + 'In mandje</button>') + '</div></div></article>';
   }
 
   function teken(reset) {

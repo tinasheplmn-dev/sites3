@@ -67,14 +67,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !waKaart.hidden) zet(false); });
   }
 
-  /* proefles: les voorselecteren via ?les= */
-  var les = new URLSearchParams(location.search).get('les');
-  if (les) {
-    var kaart = { kickboksen: 'Kickboksen', boksen: 'Boksen', mma: 'MMA', kapap: 'Kapap', bokszaktraining: 'Bokszaktraining', hiit: 'HIIT', jeugd: 'Kickboksen jeugd' }[les];
-    var radio = kaart && document.querySelector('input[name="les"][value="' + kaart + '"]');
-    if (radio) radio.checked = true;
-  }
-
   /* formulieren: naar de eigen backend, met WhatsApp als vangnet */
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {

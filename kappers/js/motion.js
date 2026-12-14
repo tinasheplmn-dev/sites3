@@ -206,8 +206,9 @@
     /* Vangnet 4b: na 1,2 s mag niets dat in beeld staat nog verborgen zijn.
        Is dat toch zo, dan is er iets mis en tonen we alles. */
     setTimeout(function () {
+      controleer();
       var vast = [].slice.call(document.querySelectorAll('[data-rev]:not(.in)'))
-        .some(function (el) { return inBeeld(el, window.innerHeight); });
+        .some(function (el) { return inBeeld(el, window.innerHeight * 0.9); });
       if (vast) {
         document.querySelectorAll('[data-rev]:not(.in)').forEach(onthul);
         wachtend = [];

@@ -89,36 +89,41 @@
     werkBij();
   }
 
-  /* ---------- gangenteller: het cijfer telt mee met de gang in beeld ---------- */
-  var teller = document.querySelector('[data-teller]');
-  var gangenLijst = document.querySelector('[data-gangen]');
-  if (teller && gangenLijst) {
-    var cijfers = teller.querySelectorAll('.teller-cijfer span');
-    var items = [].slice.call(gangenLijst.querySelectorAll('.gang'));
+  /* ---------- de avond: het beeld en het cijfer lopen mee met de stap in beeld,
+     de gouden lijn vult traploos met het scrollen ---------- */
+  var avond = document.querySelector('[data-avond]');
+  if (avond) {
+    var lijst = avond.querySelector('.avond-stappen');
+    var stappen = [].slice.call(avond.querySelectorAll('.stap'));
+    var fotos = avond.querySelectorAll('.avond-fotos img');
+    var cijfers = avond.querySelectorAll('.avond-cijfer span');
     var huidig = -1;
     var zet = function (i) {
       if (i === huidig) return;
       huidig = i;
-      cijfers.forEach(function (c, j) { c.classList.toggle('aan', j === i); });
-      items.forEach(function (g, j) { g.classList.toggle('actief', j === i); });
-      teller.style.setProperty('--avond-p', ((i + 1) / items.length).toFixed(3));
+      fotos.forEach(function (f, k) { f.classList.toggle('aan', k === i); });
+      cijfers.forEach(function (c, k) { c.classList.toggle('aan', k === i); });
+      stappen.forEach(function (s, k) { s.classList.toggle('actief', k === i); s.classList.toggle('geweest', k < i); });
     };
-    /* de gang die het dichtst bij het midden van het scherm staat, telt */
     var bezig = false;
     var meet = function () {
       bezig = false;
-      var midden = window.innerHeight * 0.5;
-      var beste = 0, afstand = Infinity;
-      items.forEach(function (g, j) {
-        var r = g.getBoundingClientRect();
-        var d = Math.abs((r.top + r.height / 2) - midden);
-        if (d < afstand) { afstand = d; beste = j; }
+      /* de lijn loopt tot 62% van de schermhoogte; een stap gaat aan zodra de lijn zijn punt raakt */
+      var grens = window.innerHeight * 0.62;
+      var r = lijst.getBoundingClientRect();
+      var p = r.height ? (grens - r.top) / r.height : 0;
+      lijst.style.setProperty('--avond-p', Math.max(0, Math.min(1, p)).toFixed(4));
+      var beste = 0;
+      stappen.forEach(function (s, k) {
+        var punt = s.querySelector('.stap-nr').getBoundingClientRect();
+        if (punt.top + punt.height / 2 <= grens) beste = k;
       });
       zet(beste);
     };
     var vraag = function () { if (!bezig) { bezig = true; requestAnimationFrame(meet); } };
     window.addEventListener('scroll', vraag, { passive: true });
     window.addEventListener('resize', vraag, { passive: true });
+    window.addEventListener('load', vraag);
     meet();
   }
 

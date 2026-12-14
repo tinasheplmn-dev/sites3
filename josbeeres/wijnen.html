@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#8b181b">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/raleway.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="css/style.css">
@@ -40,13 +40,10 @@
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="Jos Beeres Wijnkoperij, naar de homepage"><img src="assets/logo.svg" width="72" height="62" alt="Jos Beeres Wijnkoperij, van 1879"></a>
     <nav class="nav" aria-label="Hoofdmenu">
-      <a href="wijnen.html" aria-current="page">Alle wijnen</a>
-      <a href="wijnen.html?soort=rood">Rood</a>
-      <a href="wijnen.html?soort=wit">Wit</a>
-      <a href="wijnen.html?soort=mousserend">Mousserend</a>
+      <a href="wijnen.html" aria-current="page">Wijnen</a>
       <a class="nadruk" href="wijnen.html?aanbieding=1">Aanbiedingen</a>
       <a href="wijnen.html?soort=pakket">Wijnpakketten</a>
-      <a href="verhaal.html">Over Jos Beeres</a>
+      <a href="verhaal.html">Over ons</a>
       <a href="service.html">Service</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -102,10 +99,10 @@
     </div>
     <div class="wijnzoeker in-kop" aria-label="Wijnzoeker">
       <form action="wijnen.html" method="get" data-wijnzoeker>
-        <div class="veld"><label for="wz-soort">Kleur of soort</label><select id="wz-soort" name="soort"><option value="">Alle soorten</option><option value="rood">Rode wijn</option><option value="wit">Witte wijn</option><option value="rose">Rosé</option><option value="mousserend">Champagne en mousserend</option><option value="dessert">Dessertwijn en port</option><option value="alcoholvrij">Alcoholvrij</option><option value="pakket">Wijnpakketten</option><option value="accessoire">Glaswerk en accessoires</option></select></div>
-        <div class="veld"><label for="wz-land">Land</label><select id="wz-land" name="land"><option value="">Alle landen</option><option value="Argentinië">Argentinië</option><option value="Australië">Australië</option><option value="Bulgarije">Bulgarije</option><option value="Chili">Chili</option><option value="Duitsland">Duitsland</option><option value="Frankrijk">Frankrijk</option><option value="Griekenland">Griekenland</option><option value="Hongarije">Hongarije</option><option value="Italië">Italië</option><option value="Libanon">Libanon</option><option value="Nederland">Nederland</option><option value="Nieuw-Zeeland">Nieuw-Zeeland</option><option value="Oostenrijk">Oostenrijk</option><option value="Portugal">Portugal</option><option value="Spanje">Spanje</option><option value="Verenigde Staten">Verenigde Staten</option><option value="Zuid-Afrika">Zuid-Afrika</option><option value="Zwitserland">Zwitserland</option></select></div>
-        <div class="veld"><label for="wz-druif">Druivenras</label><select id="wz-druif" name="druif"><option value="">Alle druiven</option><option value="Chardonnay">Chardonnay</option><option value="Pinot Noir">Pinot Noir</option><option value="Sauvignon Blanc">Sauvignon Blanc</option><option value="Riesling">Riesling</option><option value="Tempranillo">Tempranillo</option><option value="Cabernet Sauvignon Carignan Cinsault">Cabernet Sauvignon Carignan Cinsault</option><option value="Gamay">Gamay</option><option value="Syrah">Syrah</option><option value="Merlot">Merlot</option><option value="Pinot Grigio">Pinot Grigio</option><option value="Viognier">Viognier</option><option value="Verdejo">Verdejo</option><option value="Chenin Blanc">Chenin Blanc</option><option value="Negroamaro">Negroamaro</option><option value="Grüner Veltliner">Grüner Veltliner</option><option value="Cabernet Sauvignon Merlot">Cabernet Sauvignon Merlot</option><option value="Sangiovese">Sangiovese</option><option value="Syrah Grenache Noir">Syrah Grenache Noir</option></select></div>
-        <div class="veld"><label for="wz-prijs">Prijs per fles</label><select id="wz-prijs" name="prijs"><option value="">Elke prijs</option><option value="tot8">Tot € 8</option><option value="8-15">€ 8 tot € 15</option><option value="15-25">€ 15 tot € 25</option><option value="25-50">€ 25 tot € 50</option><option value="50plus">Vanaf € 50</option></select></div>
+        <div class="veld"><label for="wz-soort"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-glas"/></svg>Kleur of soort</label><select id="wz-soort" name="soort"><option value="">Alle soorten</option><option value="rood">Rode wijn</option><option value="wit">Witte wijn</option><option value="rose">Rosé</option><option value="mousserend">Champagne en mousserend</option><option value="dessert">Dessertwijn en port</option><option value="alcoholvrij">Alcoholvrij</option><option value="pakket">Wijnpakketten</option><option value="accessoire">Glaswerk en accessoires</option></select></div>
+        <div class="veld"><label for="wz-land"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg>Land</label><select id="wz-land" name="land"><option value="">Alle landen</option><option value="Argentinië">Argentinië</option><option value="Australië">Australië</option><option value="Bulgarije">Bulgarije</option><option value="Chili">Chili</option><option value="Duitsland">Duitsland</option><option value="Frankrijk">Frankrijk</option><option value="Griekenland">Griekenland</option><option value="Hongarije">Hongarije</option><option value="Italië">Italië</option><option value="Libanon">Libanon</option><option value="Nederland">Nederland</option><option value="Nieuw-Zeeland">Nieuw-Zeeland</option><option value="Oostenrijk">Oostenrijk</option><option value="Portugal">Portugal</option><option value="Spanje">Spanje</option><option value="Verenigde Staten">Verenigde Staten</option><option value="Zuid-Afrika">Zuid-Afrika</option><option value="Zwitserland">Zwitserland</option></select></div>
+        <div class="veld"><label for="wz-druif"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-druif"/></svg>Druivenras</label><select id="wz-druif" name="druif"><option value="">Alle druiven</option><option value="Chardonnay">Chardonnay</option><option value="Pinot Noir">Pinot Noir</option><option value="Sauvignon Blanc">Sauvignon Blanc</option><option value="Riesling">Riesling</option><option value="Tempranillo">Tempranillo</option><option value="Cabernet Sauvignon Carignan Cinsault">Cabernet Sauvignon Carignan Cinsault</option><option value="Gamay">Gamay</option><option value="Syrah">Syrah</option><option value="Merlot">Merlot</option><option value="Pinot Grigio">Pinot Grigio</option><option value="Viognier">Viognier</option><option value="Verdejo">Verdejo</option><option value="Chenin Blanc">Chenin Blanc</option><option value="Negroamaro">Negroamaro</option><option value="Grüner Veltliner">Grüner Veltliner</option><option value="Cabernet Sauvignon Merlot">Cabernet Sauvignon Merlot</option><option value="Sangiovese">Sangiovese</option><option value="Syrah Grenache Noir">Syrah Grenache Noir</option></select></div>
+        <div class="veld"><label for="wz-prijs"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-euro"/></svg>Prijs per fles</label><select id="wz-prijs" name="prijs"><option value="">Elke prijs</option><option value="tot8">Tot € 8</option><option value="8-15">€ 8 tot € 15</option><option value="15-25">€ 15 tot € 25</option><option value="25-50">€ 25 tot € 50</option><option value="50plus">Vanaf € 50</option></select></div>
         <button type="submit"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-zoek"/></svg>Toon wijnen</button>
       </form>
     </div>

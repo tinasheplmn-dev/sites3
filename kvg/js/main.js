@@ -120,4 +120,12 @@
       if (klaar) { klaar.hidden = false; klaar.focus(); }
     });
   }
+
+  /* ---------- Wie al een proefles heeft staan, ziet "Mijn proefles" in het menu ---------- */
+  try {
+    var pl = JSON.parse(localStorage.getItem('kvg-proefles') || 'null');
+    if (pl && pl.account && pl.boeking) {
+      document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+    }
+  } catch (e) {}
 })();

@@ -481,3 +481,50 @@
   if (window.innerWidth > 640) return;
   document.querySelectorAll('[data-vouw-mobiel]').forEach(function (d, i) { if (i > 0) d.removeAttribute('open'); });
 })();
+
+/* ---------- Film: speelt alleen als hij in beeld is ----------
+   De video laadt pas als de sectie in beeld komt (preload none plus poster).
+   De knop zet hem stil of weer aan. Bij "minder beweging" start hij niet vanzelf. */
+(function () {
+  'use strict';
+  var film = document.querySelector('[data-film]');
+  var knop = document.querySelector('[data-film-knop]');
+  if (!film || !knop) return;
+  var wil = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var inBeeld = false;
+  function stand() { knop.setAttribute('aria-pressed', String(!film.paused)); }
+  function regel() {
+    if (wil && inBeeld) { var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+    else film.pause();
+  }
+  film.addEventListener('play', stand);
+  film.addEventListener('pause', stand);
+  knop.addEventListener('click', function () { wil = film.paused; inBeeld = true; regel(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (items) { inBeeld = items[0].isIntersecting; regel(); }, { threshold: 0.35 }).observe(film);
+  }
+  stand();
+})();
+
+/* ---------- Sluitingsdagen: melding bovenaan ----------
+   Komt uit de instellingen van het boekingssysteem. De zaak voegt een dag toe
+   op het dagoverzicht; site en boekpagina volgen vanzelf. */
+(function () {
+  'use strict';
+  var kop = document.querySelector('[data-balk]');
+  if (!kop) return;
+  var DAG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  fetch('/api/boek-config').then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok || !j.dicht || !j.dicht.length) return;
+    var tekst = j.dicht.slice(0, 3).map(function (d) {
+      var p = d.datum.split('-'), x = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      return DAG[x.getDay()] + ' ' + x.getDate() + ' ' + MND[x.getMonth()] + (d.reden ? ' (' + d.reden + ')' : '');
+    }).join(', ');
+    var el = document.createElement('p');
+    el.className = 'sluitmelding';
+    el.setAttribute('role', 'status');
+    el.textContent = 'Let op: gesloten op ' + tekst + '.';
+    kop.parentNode.insertBefore(el, kop);
+  }).catch(function () {});
+})();

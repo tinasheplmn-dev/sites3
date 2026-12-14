@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/familjen-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-peperstraat.webp" as="image" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-denbosch-2048.webp" imagesrcset="assets/img/hero-denbosch-1024.webp 1024w, assets/img/hero-denbosch-2048.webp 2048w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/motion.css">
   <script type="application/ld+json">
@@ -114,38 +114,32 @@
 
 <main id="inhoud">
 
-  <!-- hero: de deur gaat open -->
-  <section class="hero" data-hero data-parallax aria-label="Welkom bij HertogWonen">
-    <div class="wrap hero-grid">
-      <div class="hero-tekst">
-        <span class="eyebrow" data-hero-item><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg> Verhuurmakelaar in Den Bosch</span>
-        <h1 data-hero-item>Jouw sleutel tot wonen in <span class="oranje">hartje Den&nbsp;Bosch</span></h1>
-        <ul class="hero-bullets" data-hero-item>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-euro"/></svg></span>Huren via ons kost jou niets</li>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-appartement"/></svg></span>Ook gemeubileerd, ook voor expats</li>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-document"/></svg></span>Gratis inschrijven, een jaar geldig</li>
-        </ul>
-        <div class="hero-knoppen" data-hero-item>
-          <a class="knop knop-vol knop-groot" href="woningaanbod.html">Bekijk het woningaanbod <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
-          <a class="knop knop-lijn knop-groot" href="huren.html#inschrijven">Schrijf je in</a>
-        </div>
-        <div class="hero-chips" data-hero-item>
-          <span class="chip" data-open-status>Open op maandag, dinsdag en donderdag 09.00-17.00</span>
-          <span class="chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Kantoor twee minuten van het station</span>
-        </div>
+  <!-- hero: de stad over de volle breedte, tekst links en hoog -->
+  <section class="hero hero-vol" data-hero aria-label="Welkom bij HertogWonen">
+    <div class="hero-foto">
+      <img src="assets/img/hero-denbosch-2048.webp" srcset="assets/img/hero-denbosch-1024.webp 1024w, assets/img/hero-denbosch-2048.webp 2048w" sizes="100vw" alt="Uitzicht over de daken van de Bossche binnenstad met de Sint-Janskathedraal" width="2048" height="1100" fetchpriority="high">
+    </div>
+    <div class="wrap hero-inhoud">
+      <span class="eyebrow" data-hero-item><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg> Verhuurmakelaar in Den Bosch</span>
+      <h1 data-hero-item aria-label="Jouw huurwoning in hartje Den Bosch"><span class="regel">Jouw huurwoning</span> <span class="regel">in <span class="accent">hartje Den&nbsp;Bosch</span></span></h1>
+      <ul class="hero-bullets" data-hero-item>
+        <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-euro"/></svg></span>Huren via ons kost jou niets</li>
+        <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-appartement"/></svg></span>Ook gemeubileerd, ook voor expats</li>
+        <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-document"/></svg></span>Gratis inschrijven, een jaar geldig</li>
+      </ul>
+      <div class="hero-knoppen" data-hero-item>
+        <a class="knop knop-vol knop-groot" href="woningaanbod.html">Bekijk het woningaanbod <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a class="knop knop-lijn knop-groot" href="huren.html#inschrijven">Schrijf je in</a>
       </div>
-
-      <div class="hero-beeld" data-laag style="--laag: -5">
-        <div class="deur-kader diepte-kader">
-          <img class="diepte" src="assets/img/hero-peperstraat.webp" alt="Monumentale gevel aan de Peperstraat in het centrum van Den Bosch, een appartement dat HertogWonen verhuurde" width="1200" height="1200" fetchpriority="high" data-hero-beeld>
-          <div class="deur" aria-hidden="true"><span class="deurklink"></span></div>
-        </div>
-        <a class="sleutellabel" href="woning-1074.html" data-zweef="7" data-laag style="--laag: 16">
-          <img src="assets/img/woningen/1074-01.webp" alt="" width="120" height="120" loading="lazy">
-          <span class="sleutellabel-tekst"><small>Zojuist verhuurd</small><strong>Peperstraat 5-B</strong><span>€ 1.850 p/m · 69 m² · gestoffeerd</span></span>
-        </a>
+      <div class="hero-chips" data-hero-item>
+        <span class="chip" data-open-status>Open op maandag, dinsdag en donderdag 09.00-17.00</span>
+        <span class="chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Kantoor twee minuten van het station</span>
       </div>
     </div>
+    <a class="sleutellabel hero-label" href="woning-1074.html">
+      <img src="assets/img/woningen/1074-01.webp" alt="" width="120" height="120" loading="lazy">
+      <span class="sleutellabel-tekst"><small>Zojuist verhuurd</small><strong>Peperstraat 5-B</strong><span>€ 1.850 p/m · 69 m² · gestoffeerd</span></span>
+    </a>
   </section>
 
   <!-- drie sleutellabels: waarom hier -->
@@ -244,68 +238,95 @@
     </div>
   </section>
 
-  <!-- zo werkt huren -->
-  <section class="sectie" id="zo-werkt-het" aria-label="Zo werkt huren via HertogWonen">
-    <div class="wrap twee-kolommen stappen-grid">
-      <div class="plak" style="--plak-top: 120px" data-rev>
-        <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg> Zo werkt het</span>
-        <h2>Van inschrijven tot sleutel in vier stappen</h2>
-        <p>Geen wachtrijen, geen verrassingen. Je weet bij elke stap wat we van je nodig hebben en wat je van ons krijgt.</p>
-        <a class="knop knop-vol" href="huren.html#inschrijven">Schrijf je in</a>
+  <!-- zo werkt huren: vier fotokaarten aan één sleutelrail -->
+  <section class="sectie stappen-sectie" id="zo-werkt-het" aria-label="Huren in vier stappen">
+    <div class="wrap">
+      <div class="kop-rij" data-rev>
+        <div class="kop-blok">
+          <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg> Zo werkt het</span>
+          <h2>Huren in vier stappen</h2>
+          <p>Je weet bij elke stap wat we van je nodig hebben en wat je van ons krijgt.</p>
+        </div>
+        <a class="knop knop-vol" href="huren.html#inschrijven">Schrijf je in <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
       </div>
-      <ol class="stappen" data-rev data-stagger>
-        <li class="stap">
-          <span class="stap-nummer">1</span>
-          <div>
-            <h3>Schrijf je in</h3>
-            <p>Vijf minuten werk: je gegevens, je woonwensen, een geldig identiteitsbewijs en een recente salarisstrook of werkgeversverklaring. Je inschrijving is een jaar geldig.</p>
-          </div>
+      <ol class="stapkaarten" data-rev data-stagger aria-roledescription="carrousel">
+        <li class="stapkaart">
+          <div class="stapkaart-beeld"><img src="assets/img/stap-inschrijven.webp" alt="Vrouw vult thuis aan tafel een formulier in op haar laptop" width="900" height="675" loading="lazy"></div>
+          <div class="stap-rail" aria-hidden="true"><span class="stapnummer">1</span><i></i></div>
+          <h3>Schrijf je in</h3>
+          <p>Vul je gegevens en woonwensen in. Houd je identiteitsbewijs en een recente salarisstrook bij de hand.</p>
+          <span class="stap-feit"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-document"/></svg> Gratis, een jaar geldig</span>
         </li>
-        <li class="stap">
-          <span class="stap-nummer">2</span>
-          <div>
-            <h3>Bezichtig op afspraak</h3>
-            <p>Past een woning bij je profiel, dan nodigen we je uit. Bezichtigingen zijn op werkdagen tussen 09.00 en 17.00 uur, samen met ons.</p>
-          </div>
+        <li class="stapkaart">
+          <div class="stapkaart-beeld"><img src="assets/img/stap-bezichtigen.webp" alt="Makelaar laat een stel een licht appartement zien" width="900" height="675" loading="lazy"></div>
+          <div class="stap-rail" aria-hidden="true"><span class="stapnummer">2</span><i></i></div>
+          <h3>Bezichtig op afspraak</h3>
+          <p>Past een woning bij je profiel, dan nodigen we je uit en lopen we er samen doorheen.</p>
+          <span class="stap-feit"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Werkdagen 09.00-17.00</span>
         </li>
-        <li class="stap">
-          <span class="stap-nummer">3</span>
-          <div>
-            <h3>Teken het contract</h3>
-            <p>We regelen het huurcontract, de waarborgsom en de inventarisatiestaat, zodat jij en de verhuurder precies weten waar je aan toe bent.</p>
-          </div>
+        <li class="stapkaart">
+          <div class="stapkaart-beeld"><img src="assets/img/stap-contract.webp" alt="Huurcontract wordt ondertekend" width="900" height="675" loading="lazy"></div>
+          <div class="stap-rail" aria-hidden="true"><span class="stapnummer">3</span><i></i></div>
+          <h3>Teken het contract</h3>
+          <p>Wij regelen het huurcontract, de waarborgsom en de inventarisatiestaat.</p>
+          <span class="stap-feit"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg> Alles vooraf op papier</span>
         </li>
-        <li class="stap">
-          <span class="stap-nummer">4</span>
-          <div>
-            <h3>Ontvang je sleutel</h3>
-            <p>Bij de sleuteloverdracht lopen we de woning samen na. Doen wij ook het beheer, dan blijven we daarna je aanspreekpunt voor huur, storingen en onderhoud.</p>
-          </div>
+        <li class="stapkaart">
+          <div class="stapkaart-beeld"><img src="assets/img/stap-sleutel.webp" alt="Hand houdt de sleutel van de nieuwe woning omhoog" width="900" height="675" loading="lazy"></div>
+          <div class="stap-rail" aria-hidden="true"><span class="stapnummer">4</span><i></i><span class="rail-einde"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg></span></div>
+          <h3>Ontvang je sleutel</h3>
+          <p>Bij de sleuteloverdracht lopen we de woning samen na. Daarna is hij van jou.</p>
+          <span class="stap-feit"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg> Welkom thuis</span>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- verhuurders -->
-  <section class="sectie zacht" id="verhuren" aria-label="Je woning verhuren of laten beheren">
-    <div class="wrap twee-kolommen verhuur-grid">
-      <figure class="parallax-scroll diepte verhuur-beeld" data-sectie-p style="--plx: 40px" data-rev="gordijn">
-        <img src="assets/img/woningen/947-02.webp" alt="Lichte zolderverdieping met houten balken van een appartement aan de Hinthamerstraat, verhuurd via HertogWonen" width="640" height="480" loading="lazy">
-      </figure>
-      <div data-rev>
-        <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-deur"/></svg> Voor verhuurders</span>
-        <h2>Je pand verhuurd, zonder omkijken</h2>
-        <p>Heb je een appartement, studio of woning in Den Bosch of omgeving? Wij zoeken de juiste huurder en nemen, als je wilt, het hele beheer uit handen.</p>
-        <ul class="vinklijst" data-stagger>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg></span>Screening van kandidaten op inkomen en identiteit</li>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>Professionele foto's en presentatie van je woning</li>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-document"/></svg></span>Huurcontract, waarborgsom en inventarisatiestaat</li>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-euro"/></svg></span>Financieel beheer: incasso, maandrapportage, jaarlijkse indexering</li>
-          <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-hamer"/></svg></span>Technisch beheer: storingen, onderhoud en inspectierapporten</li>
-        </ul>
-        <div class="knoppen">
-          <a class="knop knop-vol" href="verhuren.html#offerte">Vraag een vrijblijvende offerte</a>
-          <a class="knop knop-lijn" href="verhuren.html">Lees hoe verhuren werkt</a>
+  <!-- verhuurders: donker, met de sleuteloverdracht en het beheerkaartje -->
+  <section class="sectie donker verhuurders" id="verhuren" aria-label="Voor verhuurders">
+    <svg class="vh-sleutel" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/iconen.svg#i-sleutel"/></svg>
+    <div class="wrap vh-grid">
+      <div class="vh-beeld">
+        <figure class="vh-foto" data-rev="gordijn"><img src="assets/img/sleuteloverdracht.webp" alt="Een sleutel gaat van de ene hand naar de andere" width="1120" height="1400" loading="lazy"></figure>
+        <div class="vh-rapport" data-rev style="--d:.25s">
+          <span class="vh-rapport-kop"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-rapport"/></svg> Beheer, deze maand</span>
+          <ul>
+            <li><span class="vh-vink"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span>Huur geïncasseerd</li>
+            <li><span class="vh-vink"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span>Maandrapportage verstuurd</li>
+            <li><span class="vh-vink"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span>Storing afgehandeld</li>
+          </ul>
+        </div>
+        <span class="vh-tag" data-rev style="--d:.4s"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg> Elke huurder gescreend</span>
+      </div>
+      <div class="vh-tekst">
+        <div class="kop-blok" data-rev>
+          <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-deur"/></svg> Voor verhuurders</span>
+          <h2>Zorgeloos verhuren</h2>
+          <p class="dim">Wij vinden de huurder die bij je pand past en nemen, als je wilt, het hele beheer over.</p>
+        </div>
+        <div class="vh-diensten" data-rev data-stagger>
+          <article class="vh-dienst">
+            <h3><span class="vh-dienst-ik"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-deur"/></svg></span>Verhuren</h3>
+            <ul class="vinklijst">
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>Foto's en presentatie</li>
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg></span>Screening van huurders</li>
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg></span>Begeleide bezichtigingen</li>
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-document"/></svg></span>Contract en waarborgsom</li>
+            </ul>
+          </article>
+          <article class="vh-dienst">
+            <h3><span class="vh-dienst-ik"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-moersleutel"/></svg></span>Beheer</h3>
+            <ul class="vinklijst">
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-euro"/></svg></span>Incasso en indexering</li>
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-rapport"/></svg></span>Maandelijkse rapportage</li>
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bel"/></svg></span>Storingen afhandelen</li>
+              <li><span class="bul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-zoek"/></svg></span>Inspectie bij elke wissel</li>
+            </ul>
+          </article>
+        </div>
+        <div class="knoppen" data-rev>
+          <a class="knop knop-vol knop-groot" href="verhuren.html#offerte">Vraag een vrijblijvende offerte</a>
+          <a class="knop knop-lijn knop-groot" href="verhuren.html">Lees hoe verhuren werkt</a>
         </div>
       </div>
     </div>

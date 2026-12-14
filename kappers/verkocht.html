@@ -89,10 +89,693 @@
     <p class="lead" data-hero-item>Ons logboek van verkochte boten: 423 zeiljachten en 235 motorjachten, sloepen en motorzeilers.</p>
   </div>
 </section>
-<section class="sectie" aria-labelledby="recent2-kop">
+<section class="sectie" aria-labelledby="lb-kop" style="padding-top:clamp(2.5rem,5vw,4rem)">
   <div class="wrap">
-    <div class="sectiekop" data-rev><span class="label">Recent</span><h2 id="recent2-kop">Net van de steiger vertrokken</h2></div>
-    <div class="aanbod-raster rij-carrousel" data-stagger><article class="boot" data-soort="zeil" data-prijs="0" data-lengte="18" data-jaar="1997">
+    <div class="sectiekop" data-rev><span class="label">Het hele logboek</span><h2 id="lb-kop">Zoek je merk of type</h2></div>
+    <div class="lb-paneel" data-logboek-paneel data-rev>
+      <div class="zoekveld"><svg class="ik" aria-hidden="true"><use href="assets/iconen.svg#i-zoek"/></svg><label class="sr" for="logboek-zoek">Zoek in het logboek</label><input id="logboek-zoek" type="search" placeholder="Typ een merk of type, bijvoorbeeld Bavaria 34" data-logboek-zoek autocomplete="off"></div>
+      <div class="filterchips" role="group" aria-label="Soort boot">
+        <button type="button" aria-pressed="true" data-lb-soort="alles">Alles <span class="tel">658</span></button>
+        <button type="button" aria-pressed="false" data-lb-soort="zeil"><svg class="ik" aria-hidden="true"><use href="assets/iconen.svg#i-zeil"/></svg>Zeiljachten <span class="tel">412</span></button>
+        <button type="button" aria-pressed="false" data-lb-soort="motor"><svg class="ik" aria-hidden="true"><use href="assets/iconen.svg#i-motor"/></svg>Motorjachten <span class="tel">226</span></button>
+        <button type="button" aria-pressed="false" data-lb-soort="overig">Overig <span class="tel">20</span></button>
+      </div>
+      <div class="lb-merken">
+        <span class="lb-merken-kop">Meest verkocht</span>
+        <div class="filterchips klein" role="group" aria-label="Merk">
+          <button type="button" aria-pressed="false" data-lb-merk="bavaria">Bavaria <span class="tel">77</span></button><button type="button" aria-pressed="false" data-lb-merk="hanse">Hanse <span class="tel">45</span></button><button type="button" aria-pressed="false" data-lb-merk="beneteau">Beneteau <span class="tel">34</span></button><button type="button" aria-pressed="false" data-lb-merk="jeanneau">Jeanneau <span class="tel">33</span></button><button type="button" aria-pressed="false" data-lb-merk="wauquiez">Wauquiez <span class="tel">33</span></button><button type="button" aria-pressed="false" data-lb-merk="dehler">Dehler <span class="tel">20</span></button><button type="button" aria-pressed="false" data-lb-merk="dufour">Dufour <span class="tel">19</span></button><button type="button" aria-pressed="false" data-lb-merk="hallberg rassy">Hallberg Rassy <span class="tel">16</span></button><button type="button" aria-pressed="false" data-lb-merk="van de stadt">Van De Stadt <span class="tel">13</span></button><button type="button" aria-pressed="false" data-lb-merk="barkas">Barkas <span class="tel">12</span></button>
+        </div>
+        <label class="sorteer">Of kies <select data-lb-merkkeuze aria-label="Kies een merk"><option value="">alle 204 merken</option><option value="admiral">Admiral (1)</option><option value="agder">Agder (1)</option><option value="altena">Altena (3)</option><option value="antaris">Antaris (3)</option><option value="aquanaut">Aquanaut (2)</option><option value="aquastar">Aquastar (3)</option><option value="atlantic">Atlantic (3)</option><option value="babro">Babro (2)</option><option value="barkas">Barkas (12)</option><option value="bavaria">Bavaria (77)</option><option value="bayliner">Bayliner (3)</option><option value="bege">Bege (1)</option><option value="bekebrede">Bekebrede (1)</option><option value="belliure">Belliure (1)</option><option value="beneteau">Beneteau (34)</option><option value="bestewind">Bestewind (1)</option><option value="blauwe">Blauwe (1)</option><option value="boarncruiser">Boarncruiser (3)</option><option value="bola">Bola (1)</option><option value="brandsma">Brandsma (1)</option><option value="broesder">Broesder (1)</option><option value="bruijs">Bruijs (9)</option><option value="bully">Bully (1)</option><option value="c-yacht">C-Yacht (1)</option><option value="c&amp;b">C&amp;B (1)</option><option value="camper">Camper (1)</option><option value="carena">Carena (3)</option><option value="carver">Carver (1)</option><option value="catalina">Catalina (2)</option><option value="centurion">Centurion (3)</option><option value="charlotte">Charlotte (1)</option><option value="chb">CHB (1)</option><option value="chris">Chris (1)</option><option value="coastal">Coastal (1)</option><option value="cobalt">Cobalt (1)</option><option value="colin">Colin (1)</option><option value="columbus">Columbus (2)</option><option value="colvic">Colvic (1)</option><option value="combi">Combi (2)</option><option value="combinatie">COMBINATIE (1)</option><option value="comfortina">Comfortina (2)</option><option value="compromis">Compromis (1)</option><option value="condor">Condor (1)</option><option value="contest">Contest (1)</option><option value="courier">Courier (1)</option><option value="cranchi">Cranchi (2)</option><option value="cruisers">Cruisers (1)</option><option value="danish">Danish (3)</option><option value="dartsailer">Dartsailer (1)</option><option value="de ridder">De Ridder (1)</option><option value="de ruiter">De Ruiter (2)</option><option value="degero">Degero (1)</option><option value="dehler">Dehler (20)</option><option value="delphia">Delphia (1)</option><option value="doggersbank">Doggersbank (2)</option><option value="drait">Drait (1)</option><option value="drammer">Drammer (2)</option><option value="dufour">Dufour (19)</option><option value="dynamic">Dynamic (2)</option><option value="elan">Elan (4)</option><option value="elling">Elling (2)</option><option value="etap">Etap (8)</option><option value="eurobanker">Eurobanker (1)</option><option value="eurocraft">Eurocraft (1)</option><option value="eurotrawler">Eurotrawler (1)</option><option value="excellent">Excellent (3)</option><option value="fairline">Fairline (6)</option><option value="feeling">Feeling (1)</option><option value="ferretti">Ferretti (3)</option><option value="fisher">Fisher (1)</option><option value="flevo">Flevo (1)</option><option value="flying">Flying (1)</option><option value="fontana">Fontana (1)</option><option value="formosa">Formosa (2)</option><option value="funcraft">Funcraft (1)</option><option value="gib sea">Gib Sea (2)</option><option value="gielen">Gielen (1)</option><option value="gillissen">Gillissen (6)</option><option value="gobbi">Gobbi (2)</option><option value="granada">Granada (1)</option><option value="grand soleil">Grand Soleil (4)</option><option value="greenline">Greenline (1)</option><option value="gruno">Gruno (2)</option><option value="hallberg rassy">Hallberg Rassy (16)</option><option value="hanse">Hanse (45)</option><option value="hellingskip">Hellingskip (1)</option><option value="hemmes">Hemmes (3)</option><option value="holterman">Holterman (1)</option><option value="hood">Hood (3)</option><option value="hunter">Hunter (6)</option><option value="intercruiser">Intercruiser (1)</option><option value="island packet">Island Packet (2)</option><option value="j-boats">J-Boats (1)</option><option value="jan">Jan (1)</option><option value="jeanneau">Jeanneau (33)</option><option value="kelt">Kelt (1)</option><option value="kempala">Kempala (1)</option><option value="kok">Kok (1)</option><option value="koopmans">Koopmans (6)</option><option value="lady">Lady (2)</option><option value="linden">Linden (1)</option><option value="linssen">Linssen (4)</option><option value="litton">Litton (1)</option><option value="lm">LM (2)</option><option value="macon">Macon (1)</option><option value="maril">Maril (1)</option><option value="mason">Mason (1)</option><option value="maxi">Maxi (3)</option><option value="maximus">Maximus (1)</option><option value="maxum">Maxum (1)</option><option value="menorquin">Menorquin (2)</option><option value="mistral">Mistral (1)</option><option value="molenkruiser">Molenkruiser (1)</option><option value="molenmaker">Molenmaker (2)</option><option value="moody">Moody (5)</option><option value="motorsailer">Motorsailer (1)</option><option value="najad">Najad (6)</option><option value="nelson">Nelson (2)</option><option value="neptunus">Neptunus (1)</option><option value="nidelv">Nidelv (2)</option><option value="nimbus">Nimbus (4)</option><option value="noorse">Noorse (2)</option><option value="nordia">Nordia (1)</option><option value="nordship">Nordship (1)</option><option value="northern">Northern (1)</option><option value="ocean alexander">Ocean Alexander (1)</option><option value="ocqueteau">Ocqueteau (1)</option><option value="oostvaarder">Oostvaarder (1)</option><option value="opium">Opium (1)</option><option value="pacific">Pacific (1)</option><option value="pedro">Pedro (1)</option><option value="pescador">Pescador (1)</option><option value="phantom">Phantom (1)</option><option value="pieter beeldsnijder">Pieter Beeldsnijder (1)</option><option value="pikmeer">Pikmeer (1)</option><option value="pikmeerkruiser">Pikmeerkruiser (1)</option><option value="pilot">Pilot (2)</option><option value="polaris">Polaris (1)</option><option value="princess">Princess (5)</option><option value="quicksilver">Quicksilver (1)</option><option value="rego">REGO (2)</option><option value="reline">Reline (2)</option><option value="rijnkruiser">Rijnkruiser (1)</option><option value="roskilde">Roskilde (1)</option><option value="scandinavia">Scandinavia (1)</option><option value="scanner">Scanner (4)</option><option value="sea ray">Sea Ray (4)</option><option value="sealine">Sealine (4)</option><option value="silver">Silver (1)</option><option value="sk kotter">Sk Kotter (4)</option><option value="skilso">Skilso (2)</option><option value="smelne">Smelne (1)</option><option value="southerly">Southerly (1)</option><option value="sparkman &amp;">Sparkman &amp; (2)</option><option value="speelmanskotter">Speelmanskotter (2)</option><option value="spirit">Spirit (5)</option><option value="stalland">Stalland (1)</option><option value="standfast">Standfast (2)</option><option value="starfisher">Starfisher (1)</option><option value="steel">Steel (1)</option><option value="stentor">Stentor (1)</option><option value="stevens">Stevens (1)</option><option value="stevenvlet">Stevenvlet (2)</option><option value="sturier">Sturier (1)</option><option value="sun">Sun (1)</option><option value="sunseeker">Sunseeker (2)</option><option value="super elegant">Super Elegant (1)</option><option value="super lauwersmeer">Super Lauwersmeer (1)</option><option value="super van craft">Super Van Craft (4)</option><option value="swan">Swan (1)</option><option value="sweden">Sweden (2)</option><option value="syperda">Syperda (1)</option><option value="taling">Taling (4)</option><option value="thomasz">Thomasz (2)</option><option value="tirion">Tirion (1)</option><option value="treffer">Treffer (1)</option><option value="trewes">Trewes (1)</option><option value="trintella">Trintella (1)</option><option value="tt">TT (1)</option><option value="type">Type (1)</option><option value="urker">Urker (1)</option><option value="vacance">Vacance (3)</option><option value="valk">Valk (7)</option><option value="valkkruiser">Valkkruiser (2)</option><option value="valkvlet">Valkvlet (1)</option><option value="van de stadt">Van De Stadt (13)</option><option value="van der heijden">Van Der Heijden (2)</option><option value="van vossen">Van Vossen (2)</option><option value="van well">Van Well (1)</option><option value="van wijk">Van Wijk (1)</option><option value="victoire">Victoire (5)</option><option value="vigilante">Vigilante (1)</option><option value="viking">Viking (1)</option><option value="viknes">Viknes (1)</option><option value="vindö">Vindö (1)</option><option value="volkerak">Volkerak (1)</option><option value="vri-jon">Vri-Jon (2)</option><option value="vripack">Vripack (1)</option><option value="waarschip">Waarschip (1)</option><option value="wauquiez">Wauquiez (33)</option><option value="westerly">Westerly (1)</option><option value="wodan">Wodan (1)</option><option value="x-yachts">X-Yachts (1)</option><option value="zijlmans">Zijlmans (2)</option></select></label>
+      </div>
+    </div>
+    <p class="lb-teller" data-logboek-teller aria-live="polite">658 boten</p>
+    <ul class="logboek-lijst" data-logboek>
+      <li data-merk="admiral" data-soort="motor"><b>Admiral 45 Flybridge</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="agder" data-soort="motor"><b>Agder 840</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="altena" data-soort="motor"><b>Altena 120 Family</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="altena" data-soort="motor"><b>Altena Look 2000</b><span>1992 · Motorjacht</span></li>
+      <li data-merk="altena" data-soort="motor"><b>Altena Look 2000</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="antaris" data-soort="overig"><b>Antaris Cabinato 720</b><span>1999 · Sloep</span></li>
+      <li data-merk="antaris" data-soort="motor"><b>Antaris Mare Libre 1050</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="antaris" data-soort="motor"><b>Antaris MK 825 Kotter</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="aquanaut" data-soort="motor"><b>Aquanaut 1150 Drifter</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="aquanaut" data-soort="motor"><b>Aquanaut 1150 Drifter</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="aquastar" data-soort="motor"><b>Aquastar 38 Ocean Ranger</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="aquastar" data-soort="motor"><b>Aquastar Oceanranger 33</b><span>1983 · Motorjacht</span></li>
+      <li data-merk="aquastar" data-soort="motor"><b>Aquastar OCEANRANGER 38</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="atlantic" data-soort="motor"><b>Atlantic 38</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="atlantic" data-soort="zeil"><b>Atlantic 49</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="atlantic" data-soort="zeil"><b>Atlantic 49</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="babro" data-soort="motor"><b>Babro 10.20</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="babro" data-soort="motor"><b>Babro Kruiser 13.40</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 10.40 OK</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 11.00 OK</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 11.60</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 11.60 OK Executive</b><span>2001 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 900 OK</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 1040</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 1040</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 1100</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 1100 OK</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 1200</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 1250 OK</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="barkas" data-soort="motor"><b>Barkas 1300</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 30 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 30 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 30 Cruiser</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 30 Cruiser - Boegschroef</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 30 Cruiser (korte Kiel)</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 31 Cruiser</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 31 Cruiser</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 32</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 32</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 32 Cruiser</b><span>2010 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 32 Cruiser</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 32 Holiday</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 34-2</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 34-2</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 35 Holiday</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="motor"><b>Bavaria 35 Sport</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 36</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 36 Holiday</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 36-2</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 36-2</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 36-2</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 36-2</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 36-3</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37-2</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37-3</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37-3 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37-3 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37-3 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 37-3 Cruiser</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38 Cruiser</b><span>2010 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38 Cruiser - Holiday</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38 Cruiser Special Edition</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38-2</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38-2</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38-2 Cruiser</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38-3</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38-3</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38-3</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 38-3 Exclusive</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 39 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 39 Cruiser</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 39 Cruiser</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 39 Cruiser</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 40</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 40</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 40 Vision</b><span>2010 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 41</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 42</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 42</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 42 Cruiser</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 42-3 Cruiser</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 42/3 Cruiser- Model 2005</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 44</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 44-3</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 44-3</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 44-4</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 44-4</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 46 Cruiser</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 46-4 Cruiser</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 50 Vision</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria 390 Caribic</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria Cruiser 39</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="bavaria" data-soort="zeil"><b>Bavaria Cruiser 46</b><span>2021 · Zeiljacht</span></li>
+      <li data-merk="bayliner" data-soort="motor"><b>Bayliner 288</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="bayliner" data-soort="overig"><b>Bayliner 300</b><span>2008 · Speed- en sportboten</span></li>
+      <li data-merk="bayliner" data-soort="motor"><b>Bayliner 3055 Ciera</b><span>1999 · Motorjacht</span></li>
+      <li data-merk="bege" data-soort="motor"><b>Bege 1200 OK</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="bekebrede" data-soort="motor"><b>Bekebrede 16.00</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="belliure" data-soort="zeil"><b>Belliure 50 Endurance</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau 25 Platu</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="motor"><b>Beneteau Antares 9.80</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="beneteau" data-soort="motor"><b>Beneteau Antares 36</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="beneteau" data-soort="motor"><b>Beneteau Antares 760</b><span>2001 · Motorjacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau First 27.7S</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau First 29</b><span>1985 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau First 36.7</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau First 40.7</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau First 260 Spirit</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau First 435</b><span>1986 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau FIRST 456</b><span>1985 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="motor"><b>Beneteau Monte Carlo 42</b><span>2011 · Motorjacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 46</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 46</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau OCEANIS 311 CLIPPER</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 321</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 323 Clipper</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 323 Clipper</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 350</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 351</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 361 Cl.</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 361 Clipper</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau OCEANIS 390</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 393</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 393</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 411</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 423 2 Cabin</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 430</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis 473</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis Clipper 40cc</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis Clipper 40cc</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis Clipper 361</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis Clipper 393</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="beneteau" data-soort="zeil"><b>Beneteau Oceanis Clipper 393</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="bestewind" data-soort="zeil"><b>Bestewind 50</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="blauwe" data-soort="motor"><b>Blauwe Hand Trawler 13.50 Royal Class</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="boarncruiser" data-soort="motor"><b>Boarncruiser 55 Classic</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="boarncruiser" data-soort="motor"><b>Boarncruiser 365 New Line</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="boarncruiser" data-soort="motor"><b>Boarncruiser 1000 AK De Luxe</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="bola" data-soort="motor"><b>Bola GS Cruiser 30</b><span>2022 · Motorjacht</span></li>
+      <li data-merk="brandsma" data-soort="motor"><b>Brandsma Vlet 1100 AK De Luxe</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="broesder" data-soort="motor"><b>Broesder Kotter 12.75</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Bruijsvlet 970</b><span>2001 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Bruijsvlet 1400</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Bruijsvlet 1400</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Bruijsvlet 1400 BF</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="overig"><b>Bruijs Motorsailer</b><span>1970 · Motorzeiler</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Spiegelkotter 10.00 Cabrio</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Spiegelkotter 11.50</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Spiegelkotter 11.50 OK</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="bruijs" data-soort="motor"><b>Bruijs Spiegelkotter 1000 OK</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="bully" data-soort="motor"><b>Bully 960 OK</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="c-yacht" data-soort="zeil"><b>C-Yacht 1150</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="c&amp;b" data-soort="motor"><b>C&amp;B Typhoon 45 Coupé</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="camper" data-soort="zeil"><b>Camper &amp; Nicholsons Nicholson 35</b><span>1976 · Zeiljacht</span></li>
+      <li data-merk="carena" data-soort="zeil"><b>Carena 32</b><span>1969 · Zeiljacht</span></li>
+      <li data-merk="carena" data-soort="zeil"><b>Carena 36</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="carena" data-soort="zeil"><b>Carena 47</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="carver" data-soort="motor"><b>Carver 320 Flybridge</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="catalina" data-soort="zeil"><b>Catalina 42</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="catalina" data-soort="zeil"><b>Catalina 320</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="centurion" data-soort="zeil"><b>Centurion 36</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="centurion" data-soort="zeil"><b>Centurion 42</b><span>1986 · Zeiljacht</span></li>
+      <li data-merk="centurion" data-soort="zeil"><b>Centurion 45S</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="charlotte" data-soort="zeil"><b>Charlotte 41</b><span>2010 · Zeiljacht</span></li>
+      <li data-merk="chb" data-soort="motor"><b>CHB Trawler 34</b><span>1981 · Motorjacht</span></li>
+      <li data-merk="chris" data-soort="motor"><b>Chris Craft 322 Crown</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="coastal" data-soort="motor"><b>Coastal Pilot</b><span>1999 · Motorjacht</span></li>
+      <li data-merk="cobalt" data-soort="motor"><b>Cobalt 303</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="colin" data-soort="zeil"><b>Colin Archer Roskilde 35 Kielmidzwaard</b><span>1996 · Zeiljacht</span></li>
+      <li data-merk="columbus" data-soort="motor"><b>Columbus Kotter 12.80</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="columbus" data-soort="motor"><b>Columbus Kotter 1300</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="colvic" data-soort="zeil"><b>Colvic 31.6</b><span>1981 · Zeiljacht</span></li>
+      <li data-merk="combi" data-soort="motor"><b>Combi Spiegelkotter 13.50 OK</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="combi" data-soort="motor"><b>Combi Spiegelkotter 1400</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="combinatie" data-soort="motor"><b>COMBINATIE KOTTER 1300</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="comfortina" data-soort="zeil"><b>Comfortina 32</b><span>1983 · Zeiljacht</span></li>
+      <li data-merk="comfortina" data-soort="zeil"><b>Comfortina 38</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="compromis" data-soort="zeil"><b>Compromis - C-yacht 39 Class</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="condor" data-soort="motor"><b>Condor 105 Fly</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="contest" data-soort="zeil"><b>Contest 36 Ketch</b><span>1976 · Zeiljacht</span></li>
+      <li data-merk="courier" data-soort="motor"><b>Courier 970</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="cranchi" data-soort="motor"><b>Cranchi Endurance 39</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="cranchi" data-soort="overig"><b>Cranchi Saffiro 34</b><span>2002 · Speed- en sportboten</span></li>
+      <li data-merk="cruisers" data-soort="motor"><b>Cruisers Yachts 2870 Express</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="danish" data-soort="overig"><b>Danish Rose 31</b><span>1990 · Motorzeiler</span></li>
+      <li data-merk="danish" data-soort="motor"><b>Danish Rose 36</b><span>1988 · Motorjacht</span></li>
+      <li data-merk="danish" data-soort="zeil"><b>Danish Rose 39</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="dartsailer" data-soort="overig"><b>Dartsailer 38</b><span>1993 · Motorzeiler</span></li>
+      <li data-merk="de ridder" data-soort="zeil"><b>De Ridder 37 Zilvermeeuw</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="de ruiter" data-soort="motor"><b>De Ruiter Kotter 14.00</b><span>1979 · Motorjacht</span></li>
+      <li data-merk="de ruiter" data-soort="motor"><b>De Ruiter Kotter North Sea Star 1350</b><span>1981 · Motorjacht</span></li>
+      <li data-merk="degero" data-soort="zeil"><b>Degero 35 S</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 28</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 29</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 31</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 33 Cruising</b><span>1996 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 34 Optima 106</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 34 RS</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 34 Top</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 35 Cruising</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 35 CWS</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 35 CWS</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 35 CWS</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 35 CWS</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 36 Judel &amp; Vrolijk</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 36 JV</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 37 Cruising</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 39</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 39 Judel &amp; Vrolijk</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 39 SQ</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 41 Cruising</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="dehler" data-soort="zeil"><b>Dehler 43 CWS</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="delphia" data-soort="motor"><b>Delphia 1050 Escape</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="doggersbank" data-soort="motor"><b>Doggersbank 11.50</b><span>1986 · Motorjacht</span></li>
+      <li data-merk="doggersbank" data-soort="motor"><b>Doggersbank 1300 - Vripack</b><span>1982 · Motorjacht</span></li>
+      <li data-merk="drait" data-soort="motor"><b>Drait Renal 40</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="drammer" data-soort="motor"><b>Drammer 820 Classic</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="drammer" data-soort="motor"><b>Drammer 935 Classic</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 30 CLASSIC</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 32</b><span>2022 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 32 Classic</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 32 Classic</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 34 Performance</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 34 Performance</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 36 Classic</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 36 Classic</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 36 Classic</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 36 Classic 3 Cabin</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 38 Classic</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 38 Classic 3-Cabin Lay-out</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 39 CC</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 41 Classic</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 310 Grand Large</b><span>2014 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 365 Grand Large</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour 425 Grand Large</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour Gib'Sea 33</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="dufour" data-soort="zeil"><b>Dufour Gibsea 41-3</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="dynamic" data-soort="zeil"><b>Dynamic 37</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="dynamic" data-soort="zeil"><b>Dynamic 37</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="elan" data-soort="zeil"><b>Elan 43</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="elan" data-soort="zeil"><b>Elan 350</b><span>2013 · Zeiljacht</span></li>
+      <li data-merk="elan" data-soort="zeil"><b>Elan 384 Impression</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="elan" data-soort="zeil"><b>Elan Impression 384</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="elling" data-soort="motor"><b>Elling E3 Executive</b><span>1999 · Motorjacht</span></li>
+      <li data-merk="elling" data-soort="motor"><b>Elling E3 Executive</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 28i</b><span>1996 · Zeiljacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 30i</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 32i</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 32i</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 32i</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 32S</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 37 S</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="etap" data-soort="zeil"><b>Etap 46 DS</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="eurobanker" data-soort="motor"><b>Eurobanker 38</b><span>1980 · Motorjacht</span></li>
+      <li data-merk="eurocraft" data-soort="motor"><b>Eurocraft 40</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="eurotrawler" data-soort="motor"><b>Eurotrawler Combi 1500</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="excellent" data-soort="motor"><b>Excellent 960 Offshore</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="excellent" data-soort="motor"><b>Excellent 1000</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="excellent" data-soort="motor"><b>Excellent 1000 Ok</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="fairline" data-soort="motor"><b>Fairline Phantom 43</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="fairline" data-soort="motor"><b>Fairline Phantom 43</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="fairline" data-soort="motor"><b>Fairline Phantom 43</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="fairline" data-soort="motor"><b>Fairline Phantom 43</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="fairline" data-soort="motor"><b>Fairline Squadron 43</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="fairline" data-soort="motor"><b>Fairline Targa 48</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="feeling" data-soort="zeil"><b>Feeling 1090</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="ferretti" data-soort="motor"><b>Ferretti 58 Altura</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="ferretti" data-soort="motor"><b>Ferretti 58 Altura</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="ferretti" data-soort="motor"><b>Ferretti 58 Altura</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="fisher" data-soort="overig"><b>Fisher 37</b><span>1977 · Motorzeiler</span></li>
+      <li data-merk="flevo" data-soort="motor"><b>Flevo Kotter 16.70</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="flying" data-soort="motor"><b>Flying Albatross 871</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="fontana" data-soort="motor"><b>Fontana Bras 12 Calpe</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="formosa" data-soort="zeil"><b>Formosa 46</b><span>1984 · Zeiljacht</span></li>
+      <li data-merk="formosa" data-soort="zeil"><b>Formosa 51 51 Ketch</b><span>1978 · Zeiljacht</span></li>
+      <li data-merk="funcraft" data-soort="motor"><b>Funcraft 1300</b><span>2001 · Motorjacht</span></li>
+      <li data-merk="gib sea" data-soort="zeil"><b>Gib Sea 35 Master</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="gib sea" data-soort="zeil"><b>Gib'Sea 33</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="gielen" data-soort="motor"><b>Gielen Kotter 1320</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="gillissen" data-soort="motor"><b>Gillissen (Valk) Gillissen Kotter 13.20</b><span>1974 · Motorjacht</span></li>
+      <li data-merk="gillissen" data-soort="zeil"><b>Gillissen 1260 Ketch Rig</b><span>1973 · Zeiljacht</span></li>
+      <li data-merk="gillissen" data-soort="motor"><b>Gillissen Kotter 1370</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="gillissen" data-soort="motor"><b>Gillissen Kotter 1370</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="gillissen" data-soort="motor"><b>Gillissen Stevenvlet</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="gillissen" data-soort="motor"><b>Gillissen Stevenvlet 12.45</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="gobbi" data-soort="motor"><b>Gobbi 345 SC</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="gobbi" data-soort="overig"><b>Gobbi 425 SC</b><span>2006 · Speed- en sportboten</span></li>
+      <li data-merk="granada" data-soort="zeil"><b>Granada 375</b><span>1986 · Zeiljacht</span></li>
+      <li data-merk="grand soleil" data-soort="zeil"><b>Grand Soleil 37</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="grand soleil" data-soort="zeil"><b>Grand Soleil 45</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="grand soleil" data-soort="zeil"><b>Grand Soleil 50</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="grand soleil" data-soort="zeil"><b>Grand Soleil 52</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="greenline" data-soort="motor"><b>Greenline 33</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="gruno" data-soort="motor"><b>Gruno 33 Classic MK</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="gruno" data-soort="motor"><b>Gruno 33 Classic MK</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 34</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 34 Scandinavia</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 34 Scandinavia</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 34 Scandinavia</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 36</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 36</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 36 MK II</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 38</b><span>1983 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 39 Hallberg Rassy 39</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 53</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="overig"><b>Hallberg Rassy 94</b><span>1983 · Motorzeiler</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 352</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 352</b><span>1979 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 352 (refit)</b><span>1985 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 382</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="hallberg rassy" data-soort="zeil"><b>Hallberg Rassy 382</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 291</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 311</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 311</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 312</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 320</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 320</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 320</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 342</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 342</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 345</b><span>2015 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 345 (bowthruster + Electric Winch)</b><span>2015 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 350</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 350</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 350</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 350</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 355</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 355</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 370</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 370</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 370</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 370</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 370</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 370</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 385</b><span>2015 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 385</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 400</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 400</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 400</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 400</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 400e</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 401</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 411</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 411 Doghouse</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 430e</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 445</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 470e</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 470e</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 470e</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 470e</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 540 E</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="hanse" data-soort="zeil"><b>Hanse 540 E</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="hellingskip" data-soort="motor"><b>Hellingskip 1300 OK</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="hemmes" data-soort="motor"><b>Hemmes 10.50 OK</b><span>2011 · Motorjacht</span></li>
+      <li data-merk="hemmes" data-soort="motor"><b>Hemmes 1050 OK</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="hemmes" data-soort="motor"><b>Hemmes 1400 OK</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="holterman" data-soort="motor"><b>Holterman 50 Open - Pieter Beeldsnijder</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="hood" data-soort="zeil"><b>Hood 38 MK I Centreboard</b><span>1980 · Zeiljacht</span></li>
+      <li data-merk="hood" data-soort="zeil"><b>Hood 38 MK II Centreboard</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="hood" data-soort="zeil"><b>Hood 52</b><span>1984 · Zeiljacht</span></li>
+      <li data-merk="hunter" data-soort="zeil"><b>Hunter 30</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="hunter" data-soort="zeil"><b>Hunter 36</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="hunter" data-soort="zeil"><b>Hunter 36</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="hunter" data-soort="zeil"><b>Hunter 40.5 Legend</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="hunter" data-soort="zeil"><b>Hunter 40.5 Legend</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="hunter" data-soort="zeil"><b>Hunter 336</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="intercruiser" data-soort="motor"><b>Intercruiser 34</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="island packet" data-soort="zeil"><b>Island Packet 35 38</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="island packet" data-soort="zeil"><b>Island Packet 35 38</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="j-boats" data-soort="zeil"><b>J-Boats J-105</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="jan" data-soort="overig"><b>Jan Van Gent 10.35 Cabin</b><span>2005 · Sloep</span></li>
+      <li data-merk="jeanneau" data-soort="motor"><b>Jeanneau Prestige 32</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="jeanneau" data-soort="motor"><b>Jeanneau Prestige 42S</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="jeanneau" data-soort="motor"><b>Jeanneau Prestige 42S</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun 2500</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>JEANNEAU Sun Fast 37</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 29.2</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 29.2</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 32</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 32i</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 36.2</b><span>1996 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 37.1</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 39 DS</b><span>2009 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 39 DS</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 39i Performance</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 40</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 40</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 40</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 40</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 40</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 40.3</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 42 DS</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 42 DS</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 42 DS</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 43</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 43 DS</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 43 DS</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 44i</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 45.2</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 49</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 379 Performance</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 409</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey 439</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="jeanneau" data-soort="zeil"><b>Jeanneau Sun Odyssey Sun Odyssey 42 I</b><span>2010 · Zeiljacht</span></li>
+      <li data-merk="kelt" data-soort="zeil"><b>Kelt 39 Di</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="kempala" data-soort="motor"><b>Kempala Kotter 13.50 - De Vries Lentsch</b><span>1989 · Motorjacht</span></li>
+      <li data-merk="kok" data-soort="motor"><b>Kok Kruiser 13.85</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="koopmans" data-soort="zeil"><b>Koopmans 10.70</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="koopmans" data-soort="zeil"><b>Koopmans 36 Midzwaard</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="koopmans" data-soort="zeil"><b>Koopmans 43</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="koopmans" data-soort="zeil"><b>Koopmans 46</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="koopmans" data-soort="zeil"><b>Koopmans 66 Pilothouse</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="koopmans" data-soort="zeil"><b>Koopmans 1400 Type Aero Rig</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="lady" data-soort="zeil"><b>Lady Of The Lowlands 47</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="lady" data-soort="zeil"><b>Lady Of The Lowlands 47</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="linden" data-soort="motor"><b>Linden 1800</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="linssen" data-soort="motor"><b>Linssen Grand Sturdy 40.9 AC</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="linssen" data-soort="motor"><b>Linssen Grand Sturdy 40.9 AC</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="linssen" data-soort="motor"><b>Linssen Grand Sturdy 410 AC SL</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="linssen" data-soort="motor"><b>Linssen Grand Sturdy 470 AC</b><span>2001 · Motorjacht</span></li>
+      <li data-merk="litton" data-soort="motor"><b>Litton Trawler 36</b><span>1980 · Motorjacht</span></li>
+      <li data-merk="lm" data-soort="zeil"><b>LM 33 Vitesse</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="lm" data-soort="zeil"><b>LM 33 Vitesse</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="macon" data-soort="motor"><b>Macon Schuttevaer 1150</b><span>2009 · Klassiek motorjacht</span></li>
+      <li data-merk="maril" data-soort="motor"><b>Maril 950 Classic</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="mason" data-soort="zeil"><b>Mason 33</b><span>1985 · Zeiljacht</span></li>
+      <li data-merk="maxi" data-soort="zeil"><b>Maxi 999</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="maxi" data-soort="zeil"><b>Maxi 1050</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="maxi" data-soort="zeil"><b>Maxi 1050</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="maximus" data-soort="motor"><b>Maximus 1350</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="maxum" data-soort="motor"><b>Maxum 4100 SCR</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="menorquin" data-soort="motor"><b>Menorquin My 100 Open</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="menorquin" data-soort="motor"><b>Menorquin Yacht 110</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="mistral" data-soort="motor"><b>Mistral 1300</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="molenkruiser" data-soort="motor"><b>Molenkruiser 1125 OK</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="molenmaker" data-soort="motor"><b>Molenmaker &amp; Mantel Kotter 11.60</b><span>1992 · Motorjacht</span></li>
+      <li data-merk="molenmaker" data-soort="motor"><b>Molenmaker &amp; Mantel Kotter 11.80</b><span>1988 · Motorjacht</span></li>
+      <li data-merk="moody" data-soort="zeil"><b>Moody 33 Eclipse</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="moody" data-soort="zeil"><b>Moody 38 CC</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="moody" data-soort="zeil"><b>Moody 422</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="moody" data-soort="zeil"><b>Moody 500 Culverneer</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="moody" data-soort="overig"><b>Moody Eclipse 33</b><span>1988 · Motorzeiler</span></li>
+      <li data-merk="motorsailer" data-soort="overig"><b>Motorsailer Volker 50 MS</b><span>1991 · Motorzeiler</span></li>
+      <li data-merk="najad" data-soort="zeil"><b>Najad 331</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="najad" data-soort="zeil"><b>Najad 360</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="najad" data-soort="zeil"><b>Najad 360</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="najad" data-soort="zeil"><b>Najad 391</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="najad" data-soort="zeil"><b>Najad 400</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="najad" data-soort="zeil"><b>Najad 511</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="nelson" data-soort="motor"><b>Nelson 44</b><span>1979 · Motorjacht</span></li>
+      <li data-merk="nelson" data-soort="motor"><b>Nelson Aquastar 46</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="neptunus" data-soort="motor"><b>Neptunus 133 Flybridge</b><span>1985 · Motorjacht</span></li>
+      <li data-merk="nidelv" data-soort="motor"><b>Nidelv 28 CLASSIC HT</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="nidelv" data-soort="motor"><b>Nidelv 28 CLASSIC HT</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="nimbus" data-soort="motor"><b>Nimbus 380 Coupe</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="nimbus" data-soort="motor"><b>Nimbus 380 Coupe</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="nimbus" data-soort="motor"><b>Nimbus 380 Coupe</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="nimbus" data-soort="motor"><b>Nimbus 3400 Europe</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="noorse" data-soort="zeil"><b>Noorse Jol 12,70</b><span>1996 · Zeiljacht</span></li>
+      <li data-merk="noorse" data-soort="zeil"><b>Noorse Jol 12,70</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="nordia" data-soort="zeil"><b>Nordia Van Dam 55 Cruiser Deck Saloon</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="nordship" data-soort="zeil"><b>Nordship 360 DS</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="northern" data-soort="zeil"><b>Northern Comfort 43</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="ocean alexander" data-soort="motor"><b>Ocean Alexander 44</b><span>1989 · Motorjacht</span></li>
+      <li data-merk="ocqueteau" data-soort="motor"><b>Ocqueteau 735</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="oostvaarder" data-soort="motor"><b>Oostvaarder 10.40</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="opium" data-soort="zeil"><b>Opium 39 (by Wauquiez)</b><span>2013 · Zeiljacht</span></li>
+      <li data-merk="pacific" data-soort="motor"><b>Pacific EXCLUSIVE 148 CABRIO</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="pedro" data-soort="motor"><b>Pedro Levanto 38</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="pescador" data-soort="motor"><b>Pescador 35</b><span>2019 · Motorjacht</span></li>
+      <li data-merk="phantom" data-soort="zeil"><b>Phantom</b><span>1978 · Zeiljacht</span></li>
+      <li data-merk="pieter beeldsnijder" data-soort="zeil"><b>Pieter Beeldsnijder 44</b><span>1995 · Zeiljacht</span></li>
+      <li data-merk="pikmeer" data-soort="motor"><b>Pikmeer 11.50 OK Royal</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="pikmeerkruiser" data-soort="motor"><b>Pikmeerkruiser 1250 AK</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="pilot" data-soort="motor"><b>Pilot 44</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="pilot" data-soort="motor"><b>Pilot 44</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="polaris" data-soort="motor"><b>Polaris Enduro 1300 GL</b><span>1992 · Motorjacht</span></li>
+      <li data-merk="princess" data-soort="motor"><b>Princess 34</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="princess" data-soort="motor"><b>Princess 50 FLYBRIDGE</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="princess" data-soort="motor"><b>Princess 380</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="princess" data-soort="motor"><b>Princess 410 Fly</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="princess" data-soort="motor"><b>Princess Riviera 46</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="quicksilver" data-soort="overig"><b>Quicksilver 875 Sundeck Active</b><span>2022 · Speed- en sportboten</span></li>
+      <li data-merk="rego" data-soort="motor"><b>REGO Fury 1010</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="rego" data-soort="motor"><b>REGO Standard 35 OK</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="reline" data-soort="motor"><b>Reline 41 SLX</b><span>2001 · Motorjacht</span></li>
+      <li data-merk="reline" data-soort="motor"><b>Reline Classic 1200</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="rijnkruiser" data-soort="motor"><b>Rijnkruiser 950</b><span>1980 · Motorjacht</span></li>
+      <li data-merk="roskilde" data-soort="overig"><b>Roskilde 35 MS</b><span>1997 · Motorzeiler</span></li>
+      <li data-merk="scandinavia" data-soort="zeil"><b>Scandinavia 27</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="scanner" data-soort="zeil"><b>Scanner 38</b><span>1993 · Zeiljacht</span></li>
+      <li data-merk="scanner" data-soort="zeil"><b>Scanner 391</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="scanner" data-soort="zeil"><b>Scanner 391</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="scanner" data-soort="zeil"><b>Scanner 391</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="sea ray" data-soort="motor"><b>Sea Ray 275</b><span>2006 · Motorjacht</span></li>
+      <li data-merk="sea ray" data-soort="motor"><b>Sea Ray 340 DA Sundancer</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="sea ray" data-soort="motor"><b>Sea Ray 390 Express Cruiser</b><span>1989 · Motorjacht</span></li>
+      <li data-merk="sea ray" data-soort="overig"><b>Sea Ray 455 Sundancer</b><span>2003 · Speed- en sportboten</span></li>
+      <li data-merk="sealine" data-soort="motor"><b>Sealine 330</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="sealine" data-soort="motor"><b>Sealine 330</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="sealine" data-soort="motor"><b>Sealine 360 STATESMAN</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="sealine" data-soort="motor"><b>Sealine S38</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="silver" data-soort="motor"><b>Silver Sea 40</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="sk kotter" data-soort="motor"><b>Sk Kotter 1050 Pilot</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="sk kotter" data-soort="motor"><b>Sk Kotter 1200 OK</b><span>2008 · Motorjacht</span></li>
+      <li data-merk="sk kotter" data-soort="motor"><b>Sk Kotter 1250</b><span>2010 · Motorjacht</span></li>
+      <li data-merk="sk kotter" data-soort="motor"><b>Sk Kotter 1350 OK</b><span>2002 · Motorjacht</span></li>
+      <li data-merk="skilso" data-soort="motor"><b>Skilso 975 Flybridge</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="skilso" data-soort="motor"><b>Skilso 975 Flybridge</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="smelne" data-soort="motor"><b>Smelne 11.40 AK</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="southerly" data-soort="zeil"><b>Southerly 115</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="sparkman &amp;" data-soort="zeil"><b>Sparkman &amp; Stephens Freya Class 44</b><span>1970 · Zeiljacht</span></li>
+      <li data-merk="sparkman &amp;" data-soort="zeil"><b>Sparkman &amp; Stephens Pipe Dream Cruising Sloop</b><span>1970 · Zeiljacht</span></li>
+      <li data-merk="speelmanskotter" data-soort="motor"><b>Speelmanskotter 11.00</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="speelmanskotter" data-soort="overig"><b>Speelmanskotter 1100</b><span>1991 · Motorzeiler</span></li>
+      <li data-merk="spirit" data-soort="zeil"><b>Spirit 36</b><span>1986 · Zeiljacht</span></li>
+      <li data-merk="spirit" data-soort="zeil"><b>Spirit 36</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="spirit" data-soort="zeil"><b>Spirit 41</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="spirit" data-soort="zeil"><b>Spirit 41</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="spirit" data-soort="zeil"><b>Spirit 425S</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="stalland" data-soort="motor"><b>Stalland 1400</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="standfast" data-soort="zeil"><b>Standfast 41</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="standfast" data-soort="zeil"><b>Standfast 50</b><span>1980 · Zeiljacht</span></li>
+      <li data-merk="starfisher" data-soort="motor"><b>Starfisher 34</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="steel" data-soort="zeil"><b>Steel Cutter 46</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="stentor" data-soort="motor"><b>Stentor 1300</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="stevens" data-soort="motor"><b>Stevens Nautical 33 Easy Cabrio</b><span>2014 · Motorjacht</span></li>
+      <li data-merk="stevenvlet" data-soort="motor"><b>Stevenvlet 11.40</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="stevenvlet" data-soort="motor"><b>Stevenvlet 870 OK</b><span>1988 · Motorjacht</span></li>
+      <li data-merk="sturier" data-soort="motor"><b>Sturier 400</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="sun" data-soort="overig"><b>Sun Cruiser 32 Eclipse</b><span>1992 · Speed- en sportboten</span></li>
+      <li data-merk="sunseeker" data-soort="motor"><b>Sunseeker Camarque 44</b><span>2001 · Motorjacht</span></li>
+      <li data-merk="sunseeker" data-soort="motor"><b>Sunseeker Manhatten 46 Flybridge Manhatten 46 Flybridge</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="super elegant" data-soort="motor"><b>Super Elegant 1200</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="super lauwersmeer" data-soort="motor"><b>Super Lauwersmeer Lauwersmeer Kotter 12.50</b><span>1992 · Motorjacht</span></li>
+      <li data-merk="super van craft" data-soort="motor"><b>Super Van Craft 11.60</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="super van craft" data-soort="motor"><b>Super Van Craft 13.80</b><span>1977 · Motorjacht</span></li>
+      <li data-merk="super van craft" data-soort="motor"><b>Super Van Craft 13.80</b><span>1979 · Motorjacht</span></li>
+      <li data-merk="super van craft" data-soort="motor"><b>Super Van Craft 15.60 Stuurhuis</b><span>1987 · Motorjacht</span></li>
+      <li data-merk="swan" data-soort="zeil"><b>Swan 46</b><span>1984 · Zeiljacht</span></li>
+      <li data-merk="sweden" data-soort="zeil"><b>Sweden Yachts 34 Comfort</b><span>1983 · Zeiljacht</span></li>
+      <li data-merk="sweden" data-soort="zeil"><b>Sweden Yachts 340</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="syperda" data-soort="zeil"><b>Syperda 65</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="taling" data-soort="zeil"><b>Taling 33</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="taling" data-soort="zeil"><b>Taling 33</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="taling" data-soort="overig"><b>Taling 33 ST</b><span>1997 · Motorzeiler</span></li>
+      <li data-merk="taling" data-soort="zeil"><b>Taling 33 ST</b><span>1994 · Zeiljacht</span></li>
+      <li data-merk="thomasz" data-soort="motor"><b>Thomasz Tristan Business Class 32 OK</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="thomasz" data-soort="motor"><b>Thomasz Tristan Business Class 32 OK</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="tirion" data-soort="zeil"><b>Tirion HP28</b><span>2016 · Zeiljacht</span></li>
+      <li data-merk="treffer" data-soort="motor"><b>Treffer 40 Sportline</b><span>1997 · Motorjacht</span></li>
+      <li data-merk="trewes" data-soort="overig"><b>Trewes 31 MS</b><span>1989 · Motorzeiler</span></li>
+      <li data-merk="trintella" data-soort="zeil"><b>Trintella 44</b><span>1981 · Zeiljacht</span></li>
+      <li data-merk="tt" data-soort="motor"><b>TT Ranger 11.50 OK</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="type" data-soort="zeil"><b>Type Colin Archer Kvase 1350</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="urker" data-soort="motor"><b>Urker Kotter II</b><span>1979 · Motorjacht</span></li>
+      <li data-merk="vacance" data-soort="motor"><b>Vacance 1200</b><span>1998 · Motorjacht</span></li>
+      <li data-merk="vacance" data-soort="motor"><b>Vacance Solide 28</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="vacance" data-soort="motor"><b>Vacance Solide 44 Director</b><span>2007 · Motorjacht</span></li>
+      <li data-merk="valk" data-soort="motor"><b>Valk 50 Pilothouse</b><span>1993 · Motorjacht</span></li>
+      <li data-merk="valk" data-soort="motor"><b>Valk Explorer 45</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="valk" data-soort="motor"><b>Valk Explorer 45</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="valk" data-soort="motor"><b>Valk Falcon 45</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="valk" data-soort="motor"><b>Valk Falcon Super 45</b><span>1991 · Motorjacht</span></li>
+      <li data-merk="valk" data-soort="motor"><b>Valk Super Falcon 45 - Stuurhuis</b><span>1990 · Motorjacht</span></li>
+      <li data-merk="valk" data-soort="motor"><b>Valk Vitesse 63</b><span>1994 · Motorjacht</span></li>
+      <li data-merk="valkkruiser" data-soort="motor"><b>Valkkruiser 12.80</b><span>1983 · Motorjacht</span></li>
+      <li data-merk="valkkruiser" data-soort="motor"><b>Valkkruiser 1450</b><span>1986 · Motorjacht</span></li>
+      <li data-merk="valkvlet" data-soort="motor"><b>Valkvlet 11.60 AK</b><span>1974 · Motorjacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 35</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 36</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 36 Zeehond / Seal</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 37 Forna</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 39</b><span>1986 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 39</b><span>1986 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 40 Caribbean</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 40 Caribbean</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 40 Caribbean</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 40 Caribean</b><span>1997 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 42</b><span>1975 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt 45</b><span>1977 · Zeiljacht</span></li>
+      <li data-merk="van de stadt" data-soort="zeil"><b>Van De Stadt Caribbean 40/41</b><span>1990 · Zeiljacht</span></li>
+      <li data-merk="van der heijden" data-soort="motor"><b>Van Der Heijden 1500 Elegance</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="van der heijden" data-soort="motor"><b>Van Der Heijden 1500 Riverline</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="van vossen" data-soort="motor"><b>Van Vossen 1200 Patrouille</b><span>2011 · Motorjacht</span></li>
+      <li data-merk="van vossen" data-soort="motor"><b>Van Vossen Patrouille 12.50</b><span>2005 · Motorjacht</span></li>
+      <li data-merk="van well" data-soort="zeil"><b>Van Well MC 10.50</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="van wijk" data-soort="overig"><b>Van Wijk 1030</b><span>2007 · Sloep</span></li>
+      <li data-merk="victoire" data-soort="zeil"><b>Victoire 933</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="victoire" data-soort="zeil"><b>Victoire 933</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="victoire" data-soort="zeil"><b>Victoire 1044</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="victoire" data-soort="zeil"><b>Victoire 1122</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="victoire" data-soort="zeil"><b>Victoire 1200</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="vigilante" data-soort="motor"><b>Vigilante Pilot 11.50</b><span>2019 · Motorjacht</span></li>
+      <li data-merk="viking" data-soort="motor"><b>Viking Kotter 11.50</b><span>1995 · Motorjacht</span></li>
+      <li data-merk="viknes" data-soort="motor"><b>Viknes 880</b><span>2004 · Motorjacht</span></li>
+      <li data-merk="vindö" data-soort="zeil"><b>Vindö 50 KETCH</b><span>1979 · Zeiljacht</span></li>
+      <li data-merk="volkerak" data-soort="zeil"><b>Volkerak 36</b><span>1992 · Zeiljacht</span></li>
+      <li data-merk="vri-jon" data-soort="motor"><b>Vri-Jon Contessa 40</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="vri-jon" data-soort="motor"><b>Vri-Jon Contessa 40</b><span>1996 · Motorjacht</span></li>
+      <li data-merk="vripack" data-soort="motor"><b>Vripack 1300</b><span>2003 · Motorjacht</span></li>
+      <li data-merk="waarschip" data-soort="zeil"><b>Waarschip 1220</b><span>1991 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2001 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2003 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 40 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 41 Pilot Saloon</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 43 Pilot Saloon</b><span>2000 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 43 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 43 Pilot Saloon</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez 43 Pilot Saloon</b><span>1999 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 36</b><span>1988 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 40</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 40S</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 40S.2</b><span>2013 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 41S</b><span>1996 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 41S</b><span>1998 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 45s</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 45s</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 45s</b><span>2004 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 47</b><span>1989 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Centurion 57</b><span>2013 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Gladiateur 33</b><span>1977 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Opium 39</b><span>2011 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Pilot Saloon 47</b><span>2012 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Pilot Saloon 47</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Pilot Saloon 47</b><span>2008 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Pilot Saloon 47</b><span>2006 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Pilot Saloon 47</b><span>2007 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Pilot Saloon 47 Evolution</b><span>2013 · Zeiljacht</span></li>
+      <li data-merk="wauquiez" data-soort="zeil"><b>Wauquiez Pilot Saloon 55 Evolution</b><span>2013 · Zeiljacht</span></li>
+      <li data-merk="westerly" data-soort="zeil"><b>Westerly STORM 33</b><span>1987 · Zeiljacht</span></li>
+      <li data-merk="wodan" data-soort="motor"><b>Wodan 37 OK</b><span>2009 · Motorjacht</span></li>
+      <li data-merk="x-yachts" data-soort="zeil"><b>X-Yachts X-40</b><span>2005 · Zeiljacht</span></li>
+      <li data-merk="zijlmans" data-soort="motor"><b>Zijlmans Eagle 1200 Cabrio</b><span>2000 · Motorjacht</span></li>
+      <li data-merk="zijlmans" data-soort="motor"><b>Zijlmans Eagle 1400 Cabrio</b><span>1997 · Motorjacht</span></li>
+    </ul>
+    <div class="lb-meer"><button type="button" class="knop ghost" data-lb-meer hidden>Toon meer boten</button><button type="button" class="tekstlink" data-lb-wis hidden>Wis alle filters</button></div>
+  </div>
+</section>
+<section class="sectie tint" aria-labelledby="recent2-kop">
+  <div class="wrap">
+    <div class="sectiekop" data-rev><span class="label">Recent</span><h2 id="recent2-kop">Onlangs verkocht</h2></div>
+    <div class="strook" tabindex="0" aria-label="Onlangs verkochte boten, scroll opzij voor meer" data-rev><article class="boot" data-soort="zeil" data-prijs="0" data-lengte="18" data-jaar="1997">
   <div class="boot-foto"><img src="assets/img/boten/kanter-58-pilothouse-01-640.webp" alt="Kanter 58 Pilothouse uit 1997" width="640" height="421" loading="lazy" decoding="async">
     <span class="boot-soort"><svg class="ik" aria-hidden="true"><use href="assets/iconen.svg#i-zeil"/></svg>Zeiljacht</span>
     <span class="boot-stempel verkocht">Verkocht</span>
@@ -203,675 +886,6 @@
     <p class="boot-prijs"><b>Verkocht</b><small>via Kappers</small></p>
   </div>
 </article></div>
-  </div>
-</section>
-<section class="sectie tint" aria-labelledby="lb-kop">
-  <div class="wrap">
-    <div class="sectiekop rij" data-rev>
-      <div style="display:grid;gap:.9rem"><span class="label">Het hele logboek</span><h2 id="lb-kop">Zoek je merk of type</h2></div>
-      <div class="zoekveld"><svg class="ik" aria-hidden="true"><use href="assets/iconen.svg#i-zoek"/></svg><label class="sr" for="logboek-zoek">Zoek in het logboek</label><input id="logboek-zoek" type="search" placeholder="Bijvoorbeeld Bavaria of Linssen" data-logboek-zoek autocomplete="off"></div>
-    </div>
-    <p data-logboek-teller style="font-weight:700;color:var(--dim)">658 boten</p>
-    <ul class="logboek-lijst" data-logboek>
-      <li><b>Wauquiez Pilot Saloon 55 Evolution</b><span>2013 · Zeiljacht</span></li>
-      <li><b>Koopmans 66 Pilothouse</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Nordia Van Dam 55 Cruiser Deck Saloon</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Najad 511</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Bekebrede 16.00</b><span>2002 · Motorjacht</span></li>
-      <li><b>Wauquiez Pilot Saloon 47</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Eurotrawler Combi 1500</b><span>2007 · Motorjacht</span></li>
-      <li><b>Bestewind 50</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Holterman 50 Open - Pieter Beeldsnijder</b><span>2009 · Motorjacht</span></li>
-      <li><b>Wauquiez Pilot Saloon 47 Evolution</b><span>2013 · Zeiljacht</span></li>
-      <li><b>Linssen Grand Sturdy 470 AC</b><span>2001 · Motorjacht</span></li>
-      <li><b>Pacific EXCLUSIVE 148 CABRIO</b><span>2004 · Motorjacht</span></li>
-      <li><b>Grand Soleil 50</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Boarncruiser 55 Classic</b><span>2006 · Motorjacht</span></li>
-      <li><b>Etap 46 DS</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 53</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Najad 400</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Hanse 540 E</b><span>2008 · Zeiljacht</span></li>
-      <li><b>C&amp;B Typhoon 45 Coupé</b><span>2008 · Motorjacht</span></li>
-      <li><b>Linssen Grand Sturdy 40.9 AC</b><span>2008 · Motorjacht</span></li>
-      <li><b>Hanse 540 E</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Wauquiez Pilot Saloon 47</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Centurion 45S</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Coastal Pilot</b><span>1999 · Motorjacht</span></li>
-      <li><b>Wauquiez Pilot Saloon 47</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Bavaria Cruiser 46</b><span>2021 · Zeiljacht</span></li>
-      <li><b>Vacance Solide 44 Director</b><span>2007 · Motorjacht</span></li>
-      <li><b>Nordship 360 DS</b><span>2011 · Zeiljacht</span></li>
-      <li><b>Beneteau Monte Carlo 42</b><span>2011 · Motorjacht</span></li>
-      <li><b>Syperda 65</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Vigilante Pilot 11.50</b><span>2019 · Motorjacht</span></li>
-      <li><b>Princess 50 FLYBRIDGE</b><span>2003 · Motorjacht</span></li>
-      <li><b>Wauquiez 43 Pilot Saloon</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Wodan 37 OK</b><span>2009 · Motorjacht</span></li>
-      <li><b>Wauquiez Pilot Saloon 47</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Sunseeker Manhatten 46 Flybridge Manhatten 46 Flybridge</b><span>1995 · Motorjacht</span></li>
-      <li><b>Jeanneau Prestige 42S</b><span>2009 · Motorjacht</span></li>
-      <li><b>Nelson Aquastar 46</b><span>1994 · Motorjacht</span></li>
-      <li><b>Wauquiez Centurion 40S.2</b><span>2013 · Zeiljacht</span></li>
-      <li><b>Motorsailer Volker 50 MS</b><span>1991 · Motorzeiler</span></li>
-      <li><b>Hallberg Rassy 39 Hallberg Rassy 39</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Wauquiez Centurion 45s</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Hanse 470e</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Ferretti 58 Altura</b><span>1991 · Motorjacht</span></li>
-      <li><b>Wauquiez Pilot Saloon 47</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Stalland 1400</b><span>2005 · Motorjacht</span></li>
-      <li><b>Najad 391</b><span>1998 · Zeiljacht</span></li>
-      <li><b>Fairline Phantom 43</b><span>2004 · Motorjacht</span></li>
-      <li><b>Opium 39 (by Wauquiez)</b><span>2013 · Zeiljacht</span></li>
-      <li><b>Carena 47</b><span>1993 · Zeiljacht</span></li>
-      <li><b>X-Yachts X-40</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 49</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Fairline Phantom 43</b><span>2003 · Motorjacht</span></li>
-      <li><b>Jeanneau Prestige 42S</b><span>2009 · Motorjacht</span></li>
-      <li><b>Van Wijk 1030</b><span>2007 · Sloep</span></li>
-      <li><b>Fairline Phantom 43</b><span>2002 · Motorjacht</span></li>
-      <li><b>Zijlmans Eagle 1400 Cabrio</b><span>1997 · Motorjacht</span></li>
-      <li><b>Wauquiez 43 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Hanse 445</b><span>2011 · Zeiljacht</span></li>
-      <li><b>Sea Ray 455 Sundancer</b><span>2003 · Speed- en sportboten</span></li>
-      <li><b>C-Yacht 1150</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Ferretti 58 Altura</b><span>1991 · Motorjacht</span></li>
-      <li><b>Fairline Targa 48</b><span>1997 · Motorjacht</span></li>
-      <li><b>Valk Vitesse 63</b><span>1994 · Motorjacht</span></li>
-      <li><b>Zijlmans Eagle 1200 Cabrio</b><span>2000 · Motorjacht</span></li>
-      <li><b>Linssen Grand Sturdy 410 AC SL</b><span>2002 · Motorjacht</span></li>
-      <li><b>Swan 46</b><span>1984 · Zeiljacht</span></li>
-      <li><b>Koopmans 46</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Wauquiez Opium 39</b><span>2011 · Zeiljacht</span></li>
-      <li><b>Wauquiez 43 Pilot Saloon</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Nelson 44</b><span>1979 · Motorjacht</span></li>
-      <li><b>Hanse 470e</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Van Der Heijden 1500 Elegance</b><span>1996 · Motorjacht</span></li>
-      <li><b>Hanse 470e</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Sk Kotter 1250</b><span>2010 · Motorjacht</span></li>
-      <li><b>Pescador 35</b><span>2019 · Motorjacht</span></li>
-      <li><b>Bavaria 50 Vision</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Wauquiez Centurion 45s</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Super Van Craft 15.60 Stuurhuis</b><span>1987 · Motorjacht</span></li>
-      <li><b>Hemmes 1400 OK</b><span>2008 · Motorjacht</span></li>
-      <li><b>Wauquiez Centurion 45s</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Elling E3 Executive</b><span>1999 · Motorjacht</span></li>
-      <li><b>Hanse 385</b><span>2015 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 42 DS</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Reline Classic 1200</b><span>2007 · Motorjacht</span></li>
-      <li><b>Sk Kotter 1350 OK</b><span>2002 · Motorjacht</span></li>
-      <li><b>Stentor 1300</b><span>1997 · Motorjacht</span></li>
-      <li><b>Nimbus 380 Coupe</b><span>2005 · Motorjacht</span></li>
-      <li><b>Grand Soleil 52</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Danish Rose 39</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Van Vossen 1200 Patrouille</b><span>2011 · Motorjacht</span></li>
-      <li><b>Valk Super Falcon 45 - Stuurhuis</b><span>1990 · Motorjacht</span></li>
-      <li><b>Sturier 400</b><span>1996 · Motorjacht</span></li>
-      <li><b>Van Vossen Patrouille 12.50</b><span>2005 · Motorjacht</span></li>
-      <li><b>Hanse 470e</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Bruijs Spiegelkotter 11.50 OK</b><span>2006 · Motorjacht</span></li>
-      <li><b>Pilot 44</b><span>1996 · Motorjacht</span></li>
-      <li><b>Sk Kotter 1200 OK</b><span>2008 · Motorjacht</span></li>
-      <li><b>Aquanaut 1150 Drifter</b><span>2006 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 46</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Aquastar OCEANRANGER 38</b><span>2002 · Motorjacht</span></li>
-      <li><b>Wauquiez 41 Pilot Saloon</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Pilot 44</b><span>1997 · Motorjacht</span></li>
-      <li><b>Valk 50 Pilothouse</b><span>1993 · Motorjacht</span></li>
-      <li><b>Nimbus 380 Coupe</b><span>2004 · Motorjacht</span></li>
-      <li><b>Barkas 1250 OK</b><span>2005 · Motorjacht</span></li>
-      <li><b>Bruijs Bruijsvlet 1400</b><span>1994 · Motorjacht</span></li>
-      <li><b>Dufour 32</b><span>2022 · Zeiljacht</span></li>
-      <li><b>Ferretti 58 Altura</b><span>1991 · Motorjacht</span></li>
-      <li><b>Pedro Levanto 38</b><span>2010 · Motorjacht</span></li>
-      <li><b>Vripack 1300</b><span>2003 · Motorjacht</span></li>
-      <li><b>Hanse 400</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Bruijs Spiegelkotter 10.00 Cabrio</b><span>2010 · Motorjacht</span></li>
-      <li><b>Vri-Jon Contessa 40</b><span>1996 · Motorjacht</span></li>
-      <li><b>Bege 1200 OK</b><span>2010 · Motorjacht</span></li>
-      <li><b>Gielen Kotter 1320</b><span>2010 · Motorjacht</span></li>
-      <li><b>Hood 52</b><span>1984 · Zeiljacht</span></li>
-      <li><b>Hellingskip 1300 OK</b><span>2000 · Motorjacht</span></li>
-      <li><b>Bola GS Cruiser 30</b><span>2022 · Motorjacht</span></li>
-      <li><b>Bruijs Spiegelkotter 11.50</b><span>2003 · Motorjacht</span></li>
-      <li><b>Wauquiez 43 Pilot Saloon</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Flevo Kotter 16.70</b><span>1997 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 409</b><span>2011 · Zeiljacht</span></li>
-      <li><b>COMBINATIE KOTTER 1300</b><span>2000 · Motorjacht</span></li>
-      <li><b>Columbus Kotter 1300</b><span>2010 · Motorjacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Kempala Kotter 13.50 - De Vries Lentsch</b><span>1989 · Motorjacht</span></li>
-      <li><b>Gillissen Stevenvlet 12.45</b><span>1990 · Motorjacht</span></li>
-      <li><b>Aquanaut 1150 Drifter</b><span>2006 · Motorjacht</span></li>
-      <li><b>Thomasz Tristan Business Class 32 OK</b><span>2004 · Motorjacht</span></li>
-      <li><b>Dehler 39 SQ</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Wauquiez Centurion 41S</b><span>1996 · Zeiljacht</span></li>
-      <li><b>Brandsma Vlet 1100 AK De Luxe</b><span>2005 · Motorjacht</span></li>
-      <li><b>Pikmeer 11.50 OK Royal</b><span>2005 · Motorjacht</span></li>
-      <li><b>Intercruiser 34</b><span>2005 · Motorjacht</span></li>
-      <li><b>Bruijs Spiegelkotter 1000 OK</b><span>2003 · Motorjacht</span></li>
-      <li><b>Bruijs Bruijsvlet 1400</b><span>1994 · Motorjacht</span></li>
-      <li><b>Hanse 400</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Wauquiez Centurion 40S</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 439</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Van Der Heijden 1500 Riverline</b><span>1995 · Motorjacht</span></li>
-      <li><b>Nimbus 380 Coupe</b><span>2003 · Motorjacht</span></li>
-      <li><b>Sk Kotter 1050 Pilot</b><span>2010 · Motorjacht</span></li>
-      <li><b>Combi Spiegelkotter 13.50 OK</b><span>2007 · Motorjacht</span></li>
-      <li><b>Hanse 430e</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Blauwe Hand Trawler 13.50 Royal Class</b><span>1996 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 44i</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Funcraft 1300</b><span>2001 · Motorjacht</span></li>
-      <li><b>Grand Soleil 37</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 39 DS</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Sunseeker Camarque 44</b><span>2001 · Motorjacht</span></li>
-      <li><b>Valk Explorer 45</b><span>1995 · Motorjacht</span></li>
-      <li><b>Hanse 385</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Bruijs Bruijsvlet 1400 BF</b><span>1994 · Motorjacht</span></li>
-      <li><b>Colin Archer Roskilde 35 Kielmidzwaard</b><span>1996 · Zeiljacht</span></li>
-      <li><b>Beneteau Antares 36</b><span>2009 · Motorjacht</span></li>
-      <li><b>Charlotte 41</b><span>2010 · Zeiljacht</span></li>
-      <li><b>Dufour 425 Grand Large</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Gruno 33 Classic MK</b><span>2004 · Motorjacht</span></li>
-      <li><b>Type Colin Archer Kvase 1350</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Bavaria 40 Vision</b><span>2010 · Zeiljacht</span></li>
-      <li><b>Gillissen Kotter 1370</b><span>1996 · Motorjacht</span></li>
-      <li><b>Altena Look 2000</b><span>1992 · Motorjacht</span></li>
-      <li><b>Spirit 41</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Dehler 34 RS</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 36 MK II</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Wauquiez Centurion 41S</b><span>1998 · Zeiljacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Gobbi 425 SC</b><span>2006 · Speed- en sportboten</span></li>
-      <li><b>Jeanneau Sun Odyssey 42 DS</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Stevenvlet 11.40</b><span>2005 · Motorjacht</span></li>
-      <li><b>REGO Standard 35 OK</b><span>2008 · Motorjacht</span></li>
-      <li><b>Fairline Squadron 43</b><span>1997 · Motorjacht</span></li>
-      <li><b>Gillissen Kotter 1370</b><span>1996 · Motorjacht</span></li>
-      <li><b>Hanse 345 (bowthruster + Electric Winch)</b><span>2015 · Zeiljacht</span></li>
-      <li><b>De Ruiter Kotter 14.00</b><span>1979 · Motorjacht</span></li>
-      <li><b>Vri-Jon Contessa 40</b><span>1996 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 379 Performance</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Barkas 1300</b><span>1998 · Motorjacht</span></li>
-      <li><b>Reline 41 SLX</b><span>2001 · Motorjacht</span></li>
-      <li><b>Atlantic 38</b><span>1996 · Motorjacht</span></li>
-      <li><b>Najad 360</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Starfisher 34</b><span>2005 · Motorjacht</span></li>
-      <li><b>Polaris Enduro 1300 GL</b><span>1992 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey Sun Odyssey 42 I</b><span>2010 · Zeiljacht</span></li>
-      <li><b>Grand Soleil 45</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Sealine S38</b><span>2003 · Motorjacht</span></li>
-      <li><b>Dehler 39</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Gillissen Stevenvlet</b><span>1996 · Motorjacht</span></li>
-      <li><b>Northern Comfort 43</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Bavaria 44-3</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Bavaria 44-4</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Bavaria 42 Cruiser</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Victoire 1122</b><span>1998 · Zeiljacht</span></li>
-      <li><b>Columbus Kotter 12.80</b><span>1997 · Motorjacht</span></li>
-      <li><b>Bavaria 46-4 Cruiser</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Gruno 33 Classic MK</b><span>2004 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 45.2</b><span>2002 · Zeiljacht</span></li>
-      <li><b>REGO Fury 1010</b><span>2009 · Motorjacht</span></li>
-      <li><b>Jeanneau Prestige 32</b><span>2008 · Motorjacht</span></li>
-      <li><b>Stevens Nautical 33 Easy Cabrio</b><span>2014 · Motorjacht</span></li>
-      <li><b>Dehler 39 Judel &amp; Vrolijk</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 43 DS</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Elan 350</b><span>2013 · Zeiljacht</span></li>
-      <li><b>Bavaria 46 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Treffer 40 Sportline</b><span>1997 · Motorjacht</span></li>
-      <li><b>Dehler 41 Cruising</b><span>1998 · Zeiljacht</span></li>
-      <li><b>Super Van Craft 11.60</b><span>1990 · Motorjacht</span></li>
-      <li><b>Bavaria 42/3 Cruiser- Model 2005</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Maril 950 Classic</b><span>2006 · Motorjacht</span></li>
-      <li><b>Kok Kruiser 13.85</b><span>1994 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 40.3</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 39i Performance</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Bavaria 35 Sport</b><span>2005 · Motorjacht</span></li>
-      <li><b>TT Ranger 11.50 OK</b><span>2004 · Motorjacht</span></li>
-      <li><b>Urker Kotter II</b><span>1979 · Motorjacht</span></li>
-      <li><b>Molenmaker &amp; Mantel Kotter 11.80</b><span>1988 · Motorjacht</span></li>
-      <li><b>Sealine 360 STATESMAN</b><span>1996 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 40</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Beneteau First 40.7</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Hanse 370</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Hanse 370</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Super Lauwersmeer Lauwersmeer Kotter 12.50</b><span>1992 · Motorjacht</span></li>
-      <li><b>Menorquin Yacht 110</b><span>2003 · Motorjacht</span></li>
-      <li><b>Wauquiez 40 Pilot Saloon</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Princess 410 Fly</b><span>1993 · Motorjacht</span></li>
-      <li><b>Barkas 1100 OK</b><span>1995 · Motorjacht</span></li>
-      <li><b>Sparkman &amp; Stephens Freya Class 44</b><span>1970 · Zeiljacht</span></li>
-      <li><b>Boarncruiser 365 New Line</b><span>1995 · Motorjacht</span></li>
-      <li><b>Altena Look 2000</b><span>1993 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 423 2 Cabin</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Bavaria 42</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis 46</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Hanse 370</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Spirit 41</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Hanse 355</b><span>2011 · Zeiljacht</span></li>
-      <li><b>Van De Stadt Caribbean 40/41</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Eurocraft 40</b><span>2003 · Motorjacht</span></li>
-      <li><b>Etap 37 S</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Hanse 400</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 39 DS</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Victoire 1200</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 43 DS</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Bavaria 42</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Boarncruiser 1000 AK De Luxe</b><span>2000 · Motorjacht</span></li>
-      <li><b>Bavaria 39 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bayliner 288</b><span>2007 · Motorjacht</span></li>
-      <li><b>Maximus 1350</b><span>2002 · Motorjacht</span></li>
-      <li><b>Vacance 1200</b><span>1998 · Motorjacht</span></li>
-      <li><b>Princess Riviera 46</b><span>1990 · Motorjacht</span></li>
-      <li><b>Bavaria 42-3 Cruiser</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Koopmans 1400 Type Aero Rig</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Cranchi Saffiro 34</b><span>2002 · Speed- en sportboten</span></li>
-      <li><b>Lady Of The Lowlands 47</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Hanse 411 Doghouse</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Compromis - C-yacht 39 Class</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Roskilde 35 MS</b><span>1997 · Motorzeiler</span></li>
-      <li><b>Scanner 391</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Hanse 345</b><span>2015 · Zeiljacht</span></li>
-      <li><b>Barkas 11.60 OK Executive</b><span>2001 · Motorjacht</span></li>
-      <li><b>Menorquin My 100 Open</b><span>2003 · Motorjacht</span></li>
-      <li><b>Molenkruiser 1125 OK</b><span>1991 · Motorjacht</span></li>
-      <li><b>Beneteau Antares 9.80</b><span>2004 · Motorjacht</span></li>
-      <li><b>Maxi 1050</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 36</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 36</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Princess 34</b><span>1996 · Motorjacht</span></li>
-      <li><b>Dufour Gibsea 41-3</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Bavaria 39 Cruiser</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis Clipper 40cc</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis Clipper 40cc</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Hanse 400e</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Ocean Alexander 44</b><span>1989 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 473</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis 393</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Quicksilver 875 Sundeck Active</b><span>2022 · Speed- en sportboten</span></li>
-      <li><b>Hanse 411</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Greenline 33</b><span>2010 · Motorjacht</span></li>
-      <li><b>Excellent 1000 Ok</b><span>2003 · Motorjacht</span></li>
-      <li><b>Hallberg Rassy 382</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Dufour 310 Grand Large</b><span>2014 · Zeiljacht</span></li>
-      <li><b>Bavaria 37 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Super Van Craft 13.80</b><span>1977 · Motorjacht</span></li>
-      <li><b>Koopmans 36 Midzwaard</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Lady Of The Lowlands 47</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Broesder Kotter 12.75</b><span>2000 · Motorjacht</span></li>
-      <li><b>Antaris Mare Libre 1050</b><span>2007 · Motorjacht</span></li>
-      <li><b>Scanner 391</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Cobalt 303</b><span>2009 · Motorjacht</span></li>
-      <li><b>Southerly 115</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Speelmanskotter 11.00</b><span>1990 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 411</b><span>1998 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 34 Scandinavia</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Fisher 37</b><span>1977 · Motorzeiler</span></li>
-      <li><b>Hallberg Rassy 352 (refit)</b><span>1985 · Zeiljacht</span></li>
-      <li><b>Dehler 43 CWS</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Super Van Craft 13.80</b><span>1979 · Motorjacht</span></li>
-      <li><b>Doggersbank 11.50</b><span>1986 · Motorjacht</span></li>
-      <li><b>Mistral 1300</b><span>1991 · Motorjacht</span></li>
-      <li><b>Excellent 960 Offshore</b><span>2004 · Motorjacht</span></li>
-      <li><b>Jan Van Gent 10.35 Cabin</b><span>2005 · Sloep</span></li>
-      <li><b>Valk Falcon Super 45</b><span>1991 · Motorjacht</span></li>
-      <li><b>Vacance Solide 28</b><span>2007 · Motorjacht</span></li>
-      <li><b>Van De Stadt 40 Caribbean</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 43</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Dehler 36 Judel &amp; Vrolijk</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Excellent 1000</b><span>2005 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 40</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Bavaria 38-3</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Bavaria 37-3 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Hanse 355</b><span>2011 · Zeiljacht</span></li>
-      <li><b>Bavaria 44-3</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Najad 360</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Bavaria 38-2</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Oostvaarder 10.40</b><span>2000 · Motorjacht</span></li>
-      <li><b>JEANNEAU Sun Fast 37</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Beneteau First 36.7</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Barkas 1200</b><span>1995 · Motorjacht</span></li>
-      <li><b>Cranchi Endurance 39</b><span>2003 · Motorjacht</span></li>
-      <li><b>Elan Impression 384</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Princess 380</b><span>1993 · Motorjacht</span></li>
-      <li><b>Scanner 391</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Belliure 50 Endurance</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Pieter Beeldsnijder 44</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Dufour 365 Grand Large</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Agder 840</b><span>2007 · Motorjacht</span></li>
-      <li><b>Maxum 4100 SCR</b><span>1997 · Motorjacht</span></li>
-      <li><b>Barkas 11.00 OK</b><span>1998 · Motorjacht</span></li>
-      <li><b>Island Packet 35 38</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Pikmeerkruiser 1250 AK</b><span>1991 · Motorjacht</span></li>
-      <li><b>Bavaria Cruiser 39</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Hemmes 10.50 OK</b><span>2011 · Motorjacht</span></li>
-      <li><b>Bavaria 38 Cruiser - Holiday</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Bavaria 37-3 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bavaria 38 Cruiser</b><span>2010 · Zeiljacht</span></li>
-      <li><b>Sea Ray 340 DA Sundancer</b><span>2000 · Motorjacht</span></li>
-      <li><b>Hallberg Rassy 38</b><span>1983 · Zeiljacht</span></li>
-      <li><b>Smelne 11.40 AK</b><span>1995 · Motorjacht</span></li>
-      <li><b>Drait Renal 40</b><span>1995 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 40</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Neptunus 133 Flybridge</b><span>1985 · Motorjacht</span></li>
-      <li><b>Noorse Jol 12,70</b><span>1996 · Zeiljacht</span></li>
-      <li><b>Altena 120 Family</b><span>1995 · Motorjacht</span></li>
-      <li><b>Koopmans 43</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Bavaria 39 Cruiser</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Catalina 42</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 382</b><span>1989 · Zeiljacht</span></li>
-      <li><b>De Ridder 37 Zilvermeeuw</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis 430</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Bavaria 37-3 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bavaria 36-2</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Drammer 935 Classic</b><span>2003 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis Clipper 393</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Hanse 370</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Gobbi 345 SC</b><span>2002 · Motorjacht</span></li>
-      <li><b>Hanse 370</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Hanse 342</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Hunter 40.5 Legend</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Valk Falcon 45</b><span>1990 · Motorjacht</span></li>
-      <li><b>Dufour 41 Classic</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Hanse 350</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Bruijs Bruijsvlet 970</b><span>2001 · Motorjacht</span></li>
-      <li><b>Bully 960 OK</b><span>2002 · Motorjacht</span></li>
-      <li><b>Barkas 11.60</b><span>1998 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 393</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Island Packet 35 38</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Delphia 1050 Escape</b><span>2009 · Motorjacht</span></li>
-      <li><b>Barkas 1100</b><span>1997 · Motorjacht</span></li>
-      <li><b>Elan 384 Impression</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Bayliner 300</b><span>2008 · Speed- en sportboten</span></li>
-      <li><b>Van De Stadt 40 Caribbean</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Doggersbank 1300 - Vripack</b><span>1982 · Motorjacht</span></li>
-      <li><b>Bavaria 38-3 Exclusive</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Hanse 350</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Spirit 36</b><span>1986 · Zeiljacht</span></li>
-      <li><b>Steel Cutter 46</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Viknes 880</b><span>2004 · Motorjacht</span></li>
-      <li><b>Aquastar 38 Ocean Ranger</b><span>1991 · Motorjacht</span></li>
-      <li><b>Barkas 1040</b><span>1998 · Motorjacht</span></li>
-      <li><b>Hanse 350</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Bavaria 44-4</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 40</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Scanner 38</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Standfast 50</b><span>1980 · Zeiljacht</span></li>
-      <li><b>Linden 1800</b><span>1994 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 40</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Bavaria 44</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Sealine 330</b><span>1995 · Motorjacht</span></li>
-      <li><b>Macon Schuttevaer 1150</b><span>2009 · Klassiek motorjacht</span></li>
-      <li><b>Wauquiez Centurion 40</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Valk Explorer 45</b><span>1995 · Motorjacht</span></li>
-      <li><b>Fontana Bras 12 Calpe</b><span>2006 · Motorjacht</span></li>
-      <li><b>Hunter 36</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Bavaria 41</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Comfortina 38</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Elan 43</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Danish Rose 31</b><span>1990 · Motorzeiler</span></li>
-      <li><b>Skilso 975 Flybridge</b><span>1993 · Motorjacht</span></li>
-      <li><b>Hanse 320</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Bavaria 39 Cruiser</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Barkas 10.40 OK</b><span>1998 · Motorjacht</span></li>
-      <li><b>Najad 331</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Bavaria 36-3</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis Clipper 393</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Bavaria 37-2</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Hanse 401</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Moody 422</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Hanse 350</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Bavaria 38 Cruiser Special Edition</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis 361 Cl.</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Bavaria 37-3 Cruiser</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Bavaria 38-2 Cruiser</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Moody 38 CC</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Silver Sea 40</b><span>1990 · Motorjacht</span></li>
-      <li><b>Van De Stadt 40 Caribean</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Moody 500 Culverneer</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Dartsailer 38</b><span>1993 · Motorzeiler</span></li>
-      <li><b>Wauquiez Centurion 47</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Babro 10.20</b><span>2000 · Motorjacht</span></li>
-      <li><b>Bavaria 37 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Danish Rose 36</b><span>1988 · Motorjacht</span></li>
-      <li><b>Bavaria 38-3</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Bavaria 40</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Taling 33 ST</b><span>1997 · Motorzeiler</span></li>
-      <li><b>Dufour 38 Classic 3-Cabin Lay-out</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Dufour 34 Performance</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Valkkruiser 1450</b><span>1986 · Motorjacht</span></li>
-      <li><b>Molenmaker &amp; Mantel Kotter 11.60</b><span>1992 · Motorjacht</span></li>
-      <li><b>Carena 36</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Formosa 51 51 Ketch</b><span>1978 · Zeiljacht</span></li>
-      <li><b>Hunter 36</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 34 Scandinavia</b><span>1992 · Zeiljacht</span></li>
-      <li><b>CHB Trawler 34</b><span>1981 · Motorjacht</span></li>
-      <li><b>Trewes 31 MS</b><span>1989 · Motorzeiler</span></li>
-      <li><b>Nimbus 3400 Europe</b><span>1990 · Motorjacht</span></li>
-      <li><b>Sealine 330</b><span>1997 · Motorjacht</span></li>
-      <li><b>De Ruiter Kotter North Sea Star 1350</b><span>1981 · Motorjacht</span></li>
-      <li><b>Trintella 44</b><span>1981 · Zeiljacht</span></li>
-      <li><b>Degero 35 S</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Sea Ray 275</b><span>2006 · Motorjacht</span></li>
-      <li><b>Bavaria 37 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis Clipper 361</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Hood 38 MK II Centreboard</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Wauquiez Centurion 36</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Mason 33</b><span>1985 · Zeiljacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Moody 33 Eclipse</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis 361 Clipper</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Bavaria 38</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 36.2</b><span>1996 · Zeiljacht</span></li>
-      <li><b>Dufour 34 Performance</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 352</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Centurion 42</b><span>1986 · Zeiljacht</span></li>
-      <li><b>Speelmanskotter 1100</b><span>1991 · Motorzeiler</span></li>
-      <li><b>Victoire 1044</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Hemmes 1050 OK</b><span>2006 · Motorjacht</span></li>
-      <li><b>Nidelv 28 CLASSIC HT</b><span>1996 · Motorjacht</span></li>
-      <li><b>Dufour 39 CC</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Nidelv 28 CLASSIC HT</b><span>2004 · Motorjacht</span></li>
-      <li><b>Bavaria 38-2</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Bavaria 36-2</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Dufour 36 Classic 3 Cabin</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Dufour 36 Classic</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 34</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Super Elegant 1200</b><span>1993 · Motorjacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Dufour 36 Classic</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Bavaria 35 Holiday</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Condor 105 Fly</b><span>1990 · Motorjacht</span></li>
-      <li><b>Bavaria 30 Cruiser - Boegschroef</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 37.1</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Dehler 29</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Hanse 320</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Bavaria 390 Caribic</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Aquastar Oceanranger 33</b><span>1983 · Motorjacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 32</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Van De Stadt 36</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Dehler 35 Cruising</b><span>1998 · Zeiljacht</span></li>
-      <li><b>Atlantic 49</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Bavaria 37-3</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Skilso 975 Flybridge</b><span>1993 · Motorjacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Litton Trawler 36</b><span>1980 · Motorjacht</span></li>
-      <li><b>Volkerak 36</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 34 Scandinavia</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Bavaria 32</b><span>2004 · Zeiljacht</span></li>
-      <li><b>J-Boats J-105</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Eurobanker 38</b><span>1980 · Motorjacht</span></li>
-      <li><b>Bavaria 32 Cruiser</b><span>2010 · Zeiljacht</span></li>
-      <li><b>Hunter 40.5 Legend</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Bruijs Motorsailer</b><span>1970 · Motorzeiler</span></li>
-      <li><b>Van De Stadt 39</b><span>1986 · Zeiljacht</span></li>
-      <li><b>Atlantic 49</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Dufour 36 Classic</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Dehler 37 Cruising</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 94</b><span>1983 · Motorzeiler</span></li>
-      <li><b>Formosa 46</b><span>1984 · Zeiljacht</span></li>
-      <li><b>Courier 970</b><span>2006 · Motorjacht</span></li>
-      <li><b>Hanse 320</b><span>2009 · Zeiljacht</span></li>
-      <li><b>Bavaria 36</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Bavaria 40</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis 323 Clipper</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Bavaria 36-2</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Tirion HP28</b><span>2016 · Zeiljacht</span></li>
-      <li><b>Bavaria 36 Holiday</b><span>1998 · Zeiljacht</span></li>
-      <li><b>Bavaria 36-2</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Hanse 342</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Valkkruiser 12.80</b><span>1983 · Motorjacht</span></li>
-      <li><b>Viking Kotter 11.50</b><span>1995 · Motorjacht</span></li>
-      <li><b>Standfast 41</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Dehler 35 CWS</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Scandinavia 27</b><span>2011 · Zeiljacht</span></li>
-      <li><b>Gillissen (Valk) Gillissen Kotter 13.20</b><span>1974 · Motorjacht</span></li>
-      <li><b>Bavaria 33 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Beneteau Oceanis 323 Clipper</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Flying Albatross 871</b><span>2005 · Motorjacht</span></li>
-      <li><b>Valkvlet 11.60 AK</b><span>1974 · Motorjacht</span></li>
-      <li><b>Van De Stadt 39</b><span>1986 · Zeiljacht</span></li>
-      <li><b>Bavaria 32 Cruiser</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Bavaria 31 Cruiser</b><span>2008 · Zeiljacht</span></li>
-      <li><b>Dufour 32 Classic</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Bavaria 31 Cruiser</b><span>2007 · Zeiljacht</span></li>
-      <li><b>Centurion 36</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Etap 32S</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Antaris MK 825 Kotter</b><span>2002 · Motorjacht</span></li>
-      <li><b>Moody Eclipse 33</b><span>1988 · Motorzeiler</span></li>
-      <li><b>Dufour 38 Classic</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Admiral 45 Flybridge</b><span>1998 · Motorjacht</span></li>
-      <li><b>Hanse 312</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Bavaria 30 Cruiser (korte Kiel)</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Taling 33 ST</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Bavaria 34-2</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Bavaria 37</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Sweden Yachts 34 Comfort</b><span>1983 · Zeiljacht</span></li>
-      <li><b>Rijnkruiser 950</b><span>1980 · Motorjacht</span></li>
-      <li><b>Dehler 35 CWS</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Koopmans 10.70</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Victoire 933</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Colvic 31.6</b><span>1981 · Zeiljacht</span></li>
-      <li><b>Beneteau OCEANIS 390</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Bayliner 3055 Ciera</b><span>1999 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 351</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Bavaria 34-2</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Etap 32i</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Gib'Sea 33</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Feeling 1090</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Sparkman &amp; Stephens Pipe Dream Cruising Sloop</b><span>1970 · Zeiljacht</span></li>
-      <li><b>Camper &amp; Nicholsons Nicholson 35</b><span>1976 · Zeiljacht</span></li>
-      <li><b>Spirit 36</b><span>1988 · Zeiljacht</span></li>
-      <li><b>LM 33 Vitesse</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Barkas 900 OK</b><span>1994 · Motorjacht</span></li>
-      <li><b>Cruisers Yachts 2870 Express</b><span>2003 · Motorjacht</span></li>
-      <li><b>Van De Stadt 45</b><span>1977 · Zeiljacht</span></li>
-      <li><b>Van De Stadt 42</b><span>1975 · Zeiljacht</span></li>
-      <li><b>Dehler 33 Cruising</b><span>1996 · Zeiljacht</span></li>
-      <li><b>Van De Stadt 35</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Hanse 311</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Vindö 50 KETCH</b><span>1979 · Zeiljacht</span></li>
-      <li><b>Van De Stadt 37 Forna</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Beneteau FIRST 456</b><span>1985 · Zeiljacht</span></li>
-      <li><b>Beneteau OCEANIS 311 CLIPPER</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 32i</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Hunter 336</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Sea Ray 390 Express Cruiser</b><span>1989 · Motorjacht</span></li>
-      <li><b>Bavaria 30 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bavaria 30 Cruiser</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Bavaria 30 Cruiser</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Bavaria 32</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Bavaria 38</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Ocqueteau 735</b><span>2008 · Motorjacht</span></li>
-      <li><b>Catalina 320</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Dehler 35 CWS</b><span>1995 · Zeiljacht</span></li>
-      <li><b>Sweden Yachts 340</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Hanse 311</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Beneteau Antares 760</b><span>2001 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 321</b><span>1998 · Zeiljacht</span></li>
-      <li><b>LM 33 Vitesse</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Dynamic 37</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Victoire 933</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Van De Stadt 40 Caribbean</b><span>1990 · Zeiljacht</span></li>
-      <li><b>Contest 36 Ketch</b><span>1976 · Zeiljacht</span></li>
-      <li><b>Kelt 39 Di</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Dufour 32 Classic</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Waarschip 1220</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Dufour Gib'Sea 33</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Etap 30i</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Gib Sea 35 Master</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Wauquiez Gladiateur 33</b><span>1977 · Zeiljacht</span></li>
-      <li><b>Bavaria 32 Holiday</b><span>1997 · Zeiljacht</span></li>
-      <li><b>Hallberg Rassy 352</b><span>1979 · Zeiljacht</span></li>
-      <li><b>Etap 32i</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Dufour 30 CLASSIC</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Carver 320 Flybridge</b><span>1994 · Motorjacht</span></li>
-      <li><b>Dynamic 37</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Hood 38 MK I Centreboard</b><span>1980 · Zeiljacht</span></li>
-      <li><b>Etap 28i</b><span>1996 · Zeiljacht</span></li>
-      <li><b>Gillissen 1260 Ketch Rig</b><span>1973 · Zeiljacht</span></li>
-      <li><b>Maxi 999</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 29.2</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Dehler 34 Top</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Dehler 34 Optima 106</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Granada 375</b><span>1986 · Zeiljacht</span></li>
-      <li><b>Etap 32i</b><span>1993 · Zeiljacht</span></li>
-      <li><b>Phantom</b><span>1978 · Zeiljacht</span></li>
-      <li><b>Chris Craft 322 Crown</b><span>1993 · Motorjacht</span></li>
-      <li><b>Beneteau Oceanis 350</b><span>1989 · Zeiljacht</span></li>
-      <li><b>Dehler 31</b><span>1992 · Zeiljacht</span></li>
-      <li><b>Van Well MC 10.50</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Antaris Cabinato 720</b><span>1999 · Sloep</span></li>
-      <li><b>Sun Cruiser 32 Eclipse</b><span>1992 · Speed- en sportboten</span></li>
-      <li><b>Taling 33</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Beneteau First 435</b><span>1986 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun 2500</b><span>2011 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 29.2</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Westerly STORM 33</b><span>1987 · Zeiljacht</span></li>
-      <li><b>Stevenvlet 870 OK</b><span>1988 · Motorjacht</span></li>
-      <li><b>Comfortina 32</b><span>1983 · Zeiljacht</span></li>
-      <li><b>Beneteau First 27.7S</b><span>2004 · Zeiljacht</span></li>
-      <li><b>Carena 32</b><span>1969 · Zeiljacht</span></li>
-      <li><b>Hunter 30</b><span>1991 · Zeiljacht</span></li>
-      <li><b>Hanse 291</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Dehler 28</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Beneteau First 260 Spirit</b><span>2003 · Zeiljacht</span></li>
-      <li><b>Taling 33</b><span>1988 · Zeiljacht</span></li>
-      <li><b>Beneteau First 29</b><span>1985 · Zeiljacht</span></li>
-      <li><b>Beneteau 25 Platu</b><span>1999 · Zeiljacht</span></li>
-      <li><b>Hanse 370</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Babro Kruiser 13.40</b><span>2002 · Motorjacht</span></li>
-      <li><b>Spirit 425S</b><span>2002 · Zeiljacht</span></li>
-      <li><b>Bavaria 38-3</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Elling E3 Executive</b><span>1998 · Motorjacht</span></li>
-      <li><b>Combi Spiegelkotter 1400</b><span>2008 · Motorjacht</span></li>
-      <li><b>Hanse 400</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Fairline Phantom 43</b><span>2004 · Motorjacht</span></li>
-      <li><b>Hanse 325</b><span>2012 · Zeiljacht</span></li>
-      <li><b>Dehler 35 CWS</b><span>1994 · Zeiljacht</span></li>
-      <li><b>Jeanneau Sun Odyssey 42 DS</b><span>2006 · Zeiljacht</span></li>
-      <li><b>Dehler 36 JV</b><span>2001 · Zeiljacht</span></li>
-      <li><b>Wauquiez Centurion 57</b><span>2013 · Zeiljacht</span></li>
-      <li><b>Noorse Jol 12,70</b><span>2000 · Zeiljacht</span></li>
-      <li><b>Linssen Grand Sturdy 40.9 AC</b><span>2008 · Motorjacht</span></li>
-      <li><b>Barkas 1040</b><span>1998 · Motorjacht</span></li>
-      <li><b>Maxi 1050</b><span>2005 · Zeiljacht</span></li>
-      <li><b>Drammer 820 Classic</b><span>2005 · Motorjacht</span></li>
-      <li><b>Thomasz Tristan Business Class 32 OK</b><span>2004 · Motorjacht</span></li>
-      <li><b>Van De Stadt 36 Zeehond / Seal</b><span>1991 · Zeiljacht</span></li>
-    </ul>
   </div>
 </section>
 <section class="sectie" aria-labelledby="ookjouw-kop">

@@ -17,7 +17,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/hero-bord-1000.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/img/hero-breed-1400.webp" as="image" fetchpriority="high" media="(min-width: 761px)">
+  <link rel="preload" href="assets/img/hero-breed-mobiel.webp" as="image" fetchpriority="high" media="(max-width: 760px)">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/motion.css">
   <script type="application/ld+json">
@@ -103,10 +104,13 @@
 
 <main id="inhoud">
 
-  <!-- hero: gesplitst, de 6 als watermerk, het bord als lichtbron -->
-  <section class="hero" data-hero data-parallax aria-label="Welkom bij Gastrobar 6">
-    <span class="hero-zes" aria-hidden="true">6</span>
-    <div class="wrap hero-grid">
+  <!-- hero: full bleed, het bord als lichtbron in het donker -->
+  <section class="hero" data-hero aria-label="Welkom bij Gastrobar 6">
+    <picture class="hero-foto">
+      <source media="(max-width: 760px)" srcset="assets/img/hero-breed-mobiel.webp" width="1000" height="1000">
+      <img src="assets/img/hero-breed-1400.webp" srcset="assets/img/hero-breed-1400.webp 1400w, assets/img/hero-breed.webp 2400w" sizes="100vw" alt="Een gang van Gastrobar 6: rund op een gespikkeld bord, de jus wordt er aan tafel bij geschonken" width="2400" height="1400" fetchpriority="high" data-hero-beeld>
+    </picture>
+    <div class="wrap hero-inhoud">
       <div class="hero-tekst">
         <p class="eyebrow" data-hero-item><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-wijn"/></svg> Casual fine dining<span class="mobiel-weg"> · Karrenstraat 6, Den Bosch</span></p>
         <h1 data-hero-item aria-label="Zes gangen lang vergeet je de tijd"><span class="regel"><span class="goud">Zes gangen</span> lang</span><span class="regel">vergeet je de tijd</span></h1>
@@ -119,20 +123,14 @@
           <a class="knop knop-vol" href="reserveren.html" data-reserveer-open>Reserveer een tafel</a>
           <a class="knop knop-lijn" href="menukaart.html">Bekijk de menukaart</a>
         </div>
-        <div class="hero-chips" data-hero-item>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gastrobar%206%20Karrenstraat%206%20's-Hertogenbosch" rel="noopener" target="_blank">4,6 <span class="sterren" aria-hidden="true">★★★★★</span> 315 Google-reviews</a>
-          <span class="chip" data-open-status><span class="stip" aria-hidden="true"></span> Ma, wo, do vanaf 16.00 · vr vanaf 15.00 · za, zo vanaf 14.00</span>
-        </div>
+        <p class="hero-open" data-hero-item><span class="chip" data-open-status><span class="stip" aria-hidden="true"></span> Ma, wo, do vanaf 16.00 · vr vanaf 15.00 · za, zo vanaf 14.00</span></p>
       </div>
-      <div class="hero-beeld">
-        <div class="kader" data-hero-beeld>
-          <img src="assets/img/hero-bord-1000.webp" srcset="assets/img/hero-bord-1000.webp 1000w, assets/img/hero-bord.webp 2000w" sizes="(max-width: 1020px) 90vw, 560px" alt="Een gerecht van Gastrobar 6 op een donkerblauw bord: krokant, crème en bloemen" width="1000" height="666" fetchpriority="high">
-          <span class="hero-rand"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg> Travellers' Choice 2026</span>
-        </div>
-        <a class="hero-badge" href="https://www.tripadvisor.nl/Restaurant_Review-g188581-d8777914-Reviews-Gastrobar_6-Den_Bosch_North_Brabant_Province.html" rel="noopener" target="_blank" data-zweef="6">
-          <strong>Nr. 2</strong>
-          <span>van 419 restaurants in Den Bosch<br>op TripAdvisor</span>
-        </a>
+    </div>
+    <div class="hero-eer" data-hero-item>
+      <div class="wrap">
+        <a href="https://www.tripadvisor.nl/Restaurant_Review-g188581-d8777914-Reviews-Gastrobar_6-Den_Bosch_North_Brabant_Province.html" rel="noopener" target="_blank"><strong>Nr. 2</strong><span>van 419 restaurants in Den Bosch, TripAdvisor</span></a>
+        <span><strong>2026</strong><span>Travellers' Choice</span></span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Gastrobar%206%20Karrenstraat%206%20's-Hertogenbosch" rel="noopener" target="_blank"><strong>4,6</strong><span>uit 315 Google-reviews</span></a>
       </div>
     </div>
   </section>
@@ -230,46 +228,83 @@
     </div>
   </section>
 
-  <!-- signatuur: zo verloopt je avond, met de gangenteller -->
-  <section class="sectie" aria-label="Zo verloopt je avond" id="avond">
+  <!-- signatuur: zo verloopt je avond. Het beeld blijft staan, de avond schuift erlangs -->
+  <section class="sectie avond" aria-label="Zo verloopt je avond" id="avond">
     <div class="wrap">
       <div class="kop-blok" data-rev>
         <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg> Zo verloopt je avond</span>
         <h2>Van aanschuiven tot <span class="goud">nagenieten</span></h2>
         <hr class="goudlijn" aria-hidden="true">
       </div>
-      <div class="avond-grid">
-        <div class="teller" data-teller aria-hidden="true">
-          <div class="teller-cijfer"><span class="aan">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-          <span class="teller-van">van zes</span>
-          <div class="teller-lijn"><i></i></div>
+      <div class="avond-toneel" data-avond>
+        <div class="avond-beeld" aria-hidden="true">
+          <div class="avond-fotos">
+          <img class="aan" src="assets/img/gin-tonic.webp" alt="" loading="lazy" width="1000" height="1000">
+          <img src="assets/img/gerecht-schaal.webp" alt="" loading="lazy" width="1400" height="932">
+          <img src="assets/img/gerecht-lepel.webp" alt="" loading="lazy" width="1400" height="933">
+          <img src="assets/img/druiven-hand.webp" alt="" loading="lazy" width="1024" height="682">
+          <img src="assets/img/kaasplank.webp" alt="" loading="lazy" width="1400" height="933">
+          <img src="assets/img/gerecht-friandises.webp" alt="" loading="lazy" width="1400" height="933">
+          </div>
+          <div class="avond-teller">
+            <span class="avond-cijfer"><span class="aan">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span>
+            <span class="avond-van">van zes</span>
+          </div>
         </div>
-        <ol class="gangen" data-gangen>
-          <li class="gang actief" data-rev>
-            <div class="gang-foto"><img src="assets/img/gin-tonic.webp" alt="" loading="lazy" width="1000" height="1000"></div>
-            <div><h3><em>01</em> Aanschuiven</h3><p>Aan een tafel of aan de bartafel, de meest gewilde plek in de zaak. Eerst een glas: cava, een cocktail of een gin-tonic.</p></div>
+        <ol class="avond-stappen">
+          <li class="stap actief">
+            <span class="stap-nr" aria-hidden="true">01</span>
+            <div class="stap-tekst">
+              <img class="stap-foto" src="assets/img/gin-tonic.webp" alt="Een gin-tonic op de bar" loading="lazy" width="1000" height="1000">
+              <h3>Aanschuiven</h3>
+              <p>Aan een tafel of aan de bartafel, de meest gewilde plek in de zaak. Eerst een glas: cava, een cocktail of een gin-tonic.</p>
+            </div>
           </li>
-          <li class="gang" data-rev>
-            <div class="gang-foto"><img src="assets/img/gerecht-schaal.webp" alt="" loading="lazy" width="1400" height="932"></div>
-            <div><h3><em>02</em> Kiezen</h3><p>Vier, vijf of zes gangen, of gewoon à la carte. Geef je wensen door, de keuken doet de rest.</p></div>
+          <li class="stap">
+            <span class="stap-nr" aria-hidden="true">02</span>
+            <div class="stap-tekst">
+              <img class="stap-foto" src="assets/img/gerecht-schaal.webp" alt="Een gerecht in een diepe aardewerken schaal" loading="lazy" width="1400" height="932">
+              <h3>Kiezen</h3>
+              <p>Vier, vijf of zes gangen, of gewoon à la carte. Geef je wensen door, de keuken doet de rest.</p>
+            </div>
           </li>
-          <li class="gang" data-rev>
-            <div class="gang-foto"><img src="assets/img/gerecht-lepel.webp" alt="" loading="lazy" width="1400" height="933"></div>
-            <div><h3><em>03</em> Proeven</h3><p>Elk bord wordt aan tafel toegelicht: wat erop ligt, waar het vandaan komt en waarom het bij elkaar past.</p></div>
+          <li class="stap">
+            <span class="stap-nr" aria-hidden="true">03</span>
+            <div class="stap-tekst">
+              <img class="stap-foto" src="assets/img/gerecht-lepel.webp" alt="Een gang op een gespikkeld groen bord" loading="lazy" width="1400" height="933">
+              <h3>Proeven</h3>
+              <p>Elk bord wordt aan tafel toegelicht: wat erop ligt, waar het vandaan komt en waarom het bij elkaar past.</p>
+            </div>
           </li>
-          <li class="gang" data-rev>
-            <div class="gang-foto"><img src="assets/img/druiven-hand.webp" alt="" loading="lazy" width="1024" height="682"></div>
-            <div><h3><em>04</em> Wijn</h3><p>Bij elke gang een glas dat is uitgezocht op het gerecht, half of heel, met uitleg van Geert en het team.</p></div>
+          <li class="stap">
+            <span class="stap-nr" aria-hidden="true">04</span>
+            <div class="stap-tekst">
+              <img class="stap-foto" src="assets/img/druiven-hand.webp" alt="Twee handen vol blauwe druiven" loading="lazy" width="1024" height="682">
+              <h3>Wijn</h3>
+              <p>Bij elke gang een glas dat is uitgezocht op het gerecht, half of heel, met uitleg van Geert en het team.</p>
+            </div>
           </li>
-          <li class="gang" data-rev>
-            <div class="gang-foto"><img src="assets/img/kaasplank.webp" alt="" loading="lazy" width="1400" height="933"></div>
-            <div><h3><em>05</em> Kaas</h3><p>Vier of zes Nederlandse kazen met vruchtenbrood en zuidvruchten, als supplement of als afsluiter.</p></div>
+          <li class="stap">
+            <span class="stap-nr" aria-hidden="true">05</span>
+            <div class="stap-tekst">
+              <img class="stap-foto" src="assets/img/kaasplank.webp" alt="Kaasplank met vruchtenbrood op leisteen" loading="lazy" width="1400" height="933">
+              <h3>Kaas</h3>
+              <p>Vier of zes Nederlandse kazen met vruchtenbrood en zuidvruchten, als supplement of als afsluiter.</p>
+            </div>
           </li>
-          <li class="gang" data-rev>
-            <div class="gang-foto"><img src="assets/img/gerecht-friandises.webp" alt="" loading="lazy" width="1400" height="933"></div>
-            <div><h3><em>06</em> Nagenieten</h3><p>Dessert, koffie, een glas port aan de bar. We sluiten pas om 01.00 uur, dus niemand hoeft te haasten.</p></div>
+          <li class="stap">
+            <span class="stap-nr" aria-hidden="true">06</span>
+            <div class="stap-tekst">
+              <img class="stap-foto" src="assets/img/gerecht-friandises.webp" alt="Dessert op een donker bord" loading="lazy" width="1400" height="933">
+              <h3>Nagenieten</h3>
+              <p>Dessert, koffie, een glas port aan de bar. We sluiten pas om 01.00 uur, dus niemand hoeft te haasten.</p>
+            </div>
           </li>
         </ol>
+      </div>
+      <div class="avond-slot" data-rev>
+        <p>Zin in zo'n avond? Je ziet meteen of er plek is.</p>
+        <a class="knop knop-vol" href="reserveren.html" data-reserveer-open>Reserveer een tafel</a>
       </div>
     </div>
   </section>
