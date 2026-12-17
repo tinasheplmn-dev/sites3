@@ -467,6 +467,7 @@ p { max-width: 62ch; }
 .formulier-voet { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; }
 .formulier-voet small { color: var(--dim); font-size: .95rem; max-width: 38ch; }
 .bevestiging { background: #fff; border-radius: var(--radius); padding: 2.4rem; box-shadow: var(--schaduw-2); display: grid; gap: 1rem; justify-items: start; }
+.bevestiging[hidden] { display: none; }
 .bevestiging .bol { width: 64px; height: 64px; background: var(--merk); color: #fff; }
 .bevestiging .bol .ikoon { width: 30px; height: 30px; }
 .contactkaart { background: var(--inkt); color: var(--dim-op-donker); border-radius: var(--radius); padding: clamp(1.6rem, 3vw, 2.2rem); display: grid; gap: 1.3rem; position: sticky; top: 110px; }

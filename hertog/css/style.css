@@ -474,7 +474,7 @@ html:not(.js) .deur { display: none; }
 .formulier .keuzes { display: flex; flex-wrap: wrap; gap: .5rem; }
 .keuze { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1rem; border-radius: 999px; border: 1.5px solid rgba(28,23,20,.3); cursor: pointer; font-weight: 600; min-height: 48px; }
 .keuze:has(input:checked) { background: var(--cta); border-color: var(--cta); }
-.keuze input { accent-color: var(--inkt); }
+.formulier .keuze input { accent-color: var(--inkt); flex: none; width: 1.15rem; height: 1.15rem; min-height: 0; padding: 0; margin: 0; }
 .formulier .verwachting { font-size: .95rem; color: var(--dim); }
 .bevestiging { display: grid; gap: .8rem; padding: 1.8rem; border-radius: var(--radius); background: var(--papier-2); border: 1.5px solid var(--tweede-diep); justify-items: start; }
 .bevestiging .nummer { font-family: var(--display); font-size: 1.6rem; color: var(--merk-tekst); }
