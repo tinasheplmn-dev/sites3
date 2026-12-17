@@ -237,7 +237,7 @@ a.chip:hover { background: rgba(7, 19, 31, .85); }
 
 /* de waterlijn onder de hero: een golf die meebeweegt */
 .waterlijn { position: absolute; left: 0; right: 0; bottom: -1px; height: 34px; z-index: 1; color: var(--papier); pointer-events: none; }
-.waterlijn svg { width: 200%; height: 100%; animation: deining 14s linear infinite; }
+.waterlijn svg { width: 200%; max-width: none; height: 100%; animation: deining 14s linear infinite; }
 @keyframes deining { to { transform: translateX(-50%); } }
 
 /* subpagina-kop */
