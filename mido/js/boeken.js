@@ -279,7 +279,7 @@
   function ics(data) {
     var start = new Date(data.datum + 'T' + data.tijd + ':00'), eind = new Date(start.getTime() + (keuze.duur || 30) * 60000);
     var f = function (d) { return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '00'; };
-    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//Afspraak//NL', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@' + C.sleutel, 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(start), 'DTEND:' + f(eind), 'SUMMARY:' + C.zaak + ': ' + keuze.naam, 'LOCATION:' + C.adres.replace(/,/g, '\\,'), 'DESCRIPTION:Verzetten of afzeggen? App ' + C.telefoon + '.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//Afspraak//NL', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@' + C.sleutel, 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(start), 'DTEND:' + f(eind), 'SUMMARY:' + C.zaak + ': ' + keuze.naam, 'LOCATION:' + C.adres.replace(/,/g, '\\,'), 'DESCRIPTION:Verzetten of afzeggen? App ' + C.telefoon + '.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
   }
   function toonBevestiging(id, data, viaServer) {
     if (!bevestiging) return;

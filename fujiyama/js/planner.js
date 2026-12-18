@@ -105,7 +105,7 @@
   function ics(les, m) {
     var dag = iso(m.datum).replace(/-/g, '');
     var t = function (x) { return x.replace('.', '') + '00'; };
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//Proefles//NL', 'BEGIN:VEVENT',
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//Proefles//NL', 'BEGIN:VEVENT',
       'UID:proefles-' + dag + t(m.start) + '@' + location.hostname,
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       'DTSTART:' + dag + 'T' + t(m.start), 'DTEND:' + dag + 'T' + t(m.eind),
