@@ -19,6 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="preload" href="assets/img/hero-vuur-1400.webp" as="image" fetchpriority="high" media="(min-width: 761px)">
+  <link rel="preload" href="assets/img/hero-vuur-mobiel.webp" as="image" fetchpriority="high" media="(max-width: 760px)">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -111,6 +113,10 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" data-hero aria-label="Introductie">
+      <picture class="hero-foto">
+        <source media="(max-width: 760px)" srcset="assets/img/hero-vuur-mobiel.webp" width="1000" height="1250">
+        <img src="assets/img/hero-vuur-1400.webp" srcset="assets/img/hero-vuur-1400.webp 1400w, assets/img/hero-vuur.webp 2400w" sizes="100vw" alt="Dönervlees aan het spit, goudbruin gegrild bij open vuur" width="2400" height="1400" fetchpriority="high" data-hero-beeld>
+      </picture>
       <div class="wrap">
         <div class="tekst">
           <p class="eyebrow" data-hero-item>Dönerzaak in Winkelcentrum Woensel, Eindhoven</p>
@@ -133,31 +139,11 @@
             <span class="chip" data-open-status><span class="stip" aria-hidden="true"></span> ma t/m za vanaf 10.00, zo vanaf 12.00 uur</span>
           </div>
         </div>
-        <div class="hero-beeld" data-parallax>
-          <div class="ovaal-rand diepte-kader" data-laag style="--laag: 6">
-            <figure class="ovaal">
-              <img src="assets/img/hero-spit.webp" alt="Dönervlees wordt vers van het draaiende spit gesneden" width="900" height="1125" fetchpriority="high" data-hero-beeld>
-            </figure>
-          </div>
-          <div class="stempel" data-laag style="--laag: 18" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs><path id="stempelboog" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-              <g class="draai">
-                <text font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#8E0F17" style="text-transform:uppercase">
-                  <textPath href="#stempelboog">De echte döner · vers van het spit ·</textPath>
-                </text>
-              </g>
-              <ellipse cx="60" cy="60" rx="27" ry="21" fill="none" stroke="#C81225" stroke-width="2"/>
-              <ellipse cx="60" cy="60" rx="22" ry="16.5" fill="none" stroke="#C81225" stroke-width="1"/>
-              <text x="60" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#C81225" font-family="'Big Shoulders Display',sans-serif">HAKIKI</text>
-            </svg>
-          </div>
-          <blockquote class="hero-reviewkaart diepte-laag" data-laag style="--laag: 12">
-            <span class="sterren" aria-hidden="true">★★★★★</span>
-            <p>"Naar mijn mening de beste döner van de regio."</p>
-            <strong>Addy Jansen · Google</strong>
-          </blockquote>
-        </div>
+        <blockquote class="hero-citaat" data-hero-item>
+          <span class="sterren" aria-hidden="true">★★★★★</span>
+          <p>"Naar mijn mening de beste döner van de regio."</p>
+          <footer>Addy Jansen, Google</footer>
+        </blockquote>
       </div>
     </section>
 
