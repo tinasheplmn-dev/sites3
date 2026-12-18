@@ -3,7 +3,11 @@
 (function () {
   'use strict';
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dagen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  /* Engelse homepage (en/): zelfde rooster, Engelse woorden */
+  var EN = document.documentElement.lang === 'en';
+  var dagen = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var LES_EN = { 'Boksen': 'Boxing', 'Boksen no sparring': 'Boxing, no sparring', 'Bokszak': 'Heavy bag', 'Jeugd boksen': 'Youth boxing', 'Ladies boksen': 'Ladies boxing', 'Rox vrij': 'Rox open training', 'Thursday Terror Rox (vrij)': 'Thursday Terror Rox (open training)', 'Wedstrijdteam': 'Competition team' };
+  var lesNaam = function (n) { return EN ? (LES_EN[n] || n) : n; };
 
   /* ---------- volgende groepsles in de hero ---------- */
   var rooster = [];
@@ -22,8 +26,9 @@
       });
     }
     if (beste) {
-      var wanneer = beste.i === 0 ? 'vandaag' : beste.i === 1 ? 'morgen' : dagen[beste.r.d];
-      chip.textContent = beste.bezig
+      var wanneer = beste.i === 0 ? (EN ? 'today' : 'vandaag') : beste.i === 1 ? (EN ? 'tomorrow' : 'morgen') : dagen[beste.r.d];
+      if (EN) chip.textContent = beste.bezig ? 'On now: ' + lesNaam(beste.r.les) + ', until ' + beste.r.e : 'Next class: ' + wanneer + ' ' + beste.r.s + ', ' + lesNaam(beste.r.les);
+      else chip.textContent = beste.bezig
         ? 'Nu bezig: ' + beste.r.les + ', tot ' + beste.r.e
         : 'Volgende les: ' + wanneer + ' ' + beste.r.s + ', ' + beste.r.les.toLowerCase();
     }

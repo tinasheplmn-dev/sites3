@@ -134,7 +134,8 @@
     const nu = new Date();
     const m = nu.getHours() * 60 + nu.getMinutes();
     const open = (OPEN[dag] || []).some(([h1, m1, h2, m2]) => m >= h1 * 60 + m1 && m < h2 * 60 + m2);
-    nuEl.textContent = open ? '● Nu geopend' : '● Nu gesloten';
+    const en = document.documentElement.lang === 'en';
+    nuEl.textContent = open ? (en ? '● Open now' : '● Nu geopend') : (en ? '● Closed now' : '● Nu gesloten');
     nuEl.style.color = open ? '#3ec97e' : '#e07a5f';
   }
 

@@ -832,6 +832,27 @@ address { font-style: normal; font-size: 1.25rem; font-weight: 650; margin: 1.2r
   .planner h3, .zij-kaart h3 { font-size: 1.3rem; }
 }
 
+/* ---- taalkeuze NL / EN (alleen op de homepage, altijd zichtbaar, ook op mobiel) ---- */
+.kop .wrap > .nav:has(+ .taal) { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 2px; flex: none; border: 1px solid var(--lijn-licht); border-radius: var(--radius); }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--radius); font-family: var(--display); font-size: 1.05rem; letter-spacing: .05em; color: var(--dim-op-donker); transition: background-color var(--duur), color var(--duur); }
+.taal a[aria-current] { background: var(--merk); color: var(--inkt); }
+.taal a:not([aria-current]):hover { color: var(--papier); }
+.kop .logo { flex: none; }
+/* met de taalknop erbij past het volle menu niet meer onder 1180: dan klapt het in (alleen op de homepage) */
+@media (max-width: 1180px) {
+  .kop .wrap > .nav:has(+ .taal) { display: none; }
+  .kop .wrap:has(.taal) .menuknop { display: grid; }
+  .kop .wrap:has(.taal) { gap: .75rem; }
+  body:has(.kop .taal) .mobiel-menu { display: flex; }
+  .taal { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .taal { padding: 0; border: 0; }
+  .taal a[aria-current] { display: none; }
+  .taal a { width: 50px; height: 50px; border: 1px solid var(--lijn-licht); color: var(--papier); }
+}
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.

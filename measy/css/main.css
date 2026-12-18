@@ -116,6 +116,12 @@ html.js .leader.actief { display: flex; }
 .kop-tc { margin-left: 28px; color: rgba(147, 161, 173, .55); font-size: .6rem; }
 .kop-menu { display: none; }
 
+/* Taalkeuze NL / EN: altijd zichtbaar, ook op mobiel */
+.taal { flex: none; display: flex; align-items: center; border: 1px solid var(--lijn); }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; font-family: var(--mono); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-decoration: none; color: var(--grijs); transition: color .25s, background .25s; }
+.taal a:hover { color: var(--wit); }
+.taal a[aria-current] { color: var(--inkt); background: var(--ijs); }
+
 /* ── Knoppen ── */
 .knop {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -570,9 +576,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .kop-tc { display: none; }
 }
 
-@media (max-width: 760px) {
-  :root { --balk-h: 12px; }
-  .kop { padding: 12px 18px; }
+/* menu klapt in onder 1080px: met de taalknop erbij past het volle menu daar niet meer op één regel */
+@media (max-width: 1080px) {
   .kop-nav {
     position: fixed; inset: 0; background: rgba(2, 3, 4, .96); backdrop-filter: blur(10px);
     flex-direction: column; justify-content: center; gap: 8px;
@@ -589,6 +594,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .kop-menu span:last-child { width: auto; height: auto; background: none; font-family: var(--mono); font-size: .5rem; letter-spacing: .3em; color: var(--grijs); margin-top: 3px; }
   .kop-menu[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
   .kop-menu[aria-expanded="true"] span:nth-child(2) { transform: rotate(-45deg); }
+  .taal { margin-left: auto; }
+  .kop-menu { margin-left: 0; }
+}
+@media (max-width: 400px) {
+  /* heel smal: alleen de andere taal als knop naast MENU */
+  .taal a[aria-current] { display: none; }
+  .taal a { color: var(--wit); }
+}
+
+@media (max-width: 760px) {
+  :root { --balk-h: 12px; }
+  .kop { padding: 12px 18px; }
 
   .hero { padding-inline: 18px; }
   .hero-slate, .scrub-kader { left: 18px; right: 18px; }

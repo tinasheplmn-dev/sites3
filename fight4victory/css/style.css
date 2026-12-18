@@ -133,13 +133,18 @@ body:not(.heeft-hero) .balk { background: var(--inkt); box-shadow: 0 1px 0 var(-
 .logo-mark::after { content: ''; position: absolute; right: -10px; top: 6px; bottom: 6px; width: 5px; background: var(--neon); transform: skewX(var(--schuin)); }
 .logo-woord { display: grid; line-height: .9; font-family: var(--display); font-style: italic; font-weight: 900; font-stretch: 78%; text-transform: uppercase; font-size: 1.15rem; letter-spacing: .01em; }
 .logo-woord small { font-size: .62rem; font-weight: 700; font-stretch: 100%; letter-spacing: .26em; color: var(--neon); margin-top: .3rem; font-style: normal; }
-.nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); }
+.nav { margin-left: auto; display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); }
 .nav ul { display: flex; gap: clamp(.9rem, 1.8vw, 1.8rem); }
 .nav ul a { position: relative; font-weight: 600; font-size: .98rem; padding-block: .5rem; }
 .nav ul a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--neon); transform: scaleX(0) skewX(var(--schuin)); transform-origin: left; transition: transform .25s var(--vlot); }
 .nav ul a:hover::after, .nav ul a[aria-current="page"]::after { transform: scaleX(1) skewX(var(--schuin)); }
 .nav .knop { min-height: 50px; padding: .7rem 1.5rem; font-size: .98rem; }
 .menuknop { display: none; width: 48px; height: 48px; place-items: center; color: var(--tekst); }
+.taal { display: inline-flex; flex: none; border: 2px solid rgba(243, 246, 236, .35); overflow: hidden; font-family: var(--display); font-style: italic; font-weight: 800; font-size: .95rem; letter-spacing: .06em; }
+.taal a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 .6rem; color: var(--tekst); transition: background .2s, color .2s; }
+.taal a:hover { background: rgba(243, 246, 236, .08); }
+.taal a[aria-current="page"] { background: var(--neon); color: var(--inkt); }
+.nav ul a { white-space: nowrap; }
 .menuknop .icoon { width: 28px; height: 28px; }
 
 .mobiel-menu { position: fixed; inset: 0; z-index: 100; background: var(--inkt); display: flex; flex-direction: column; padding: 1.2rem var(--gutter) 2rem; transform: translateX(100%); visibility: hidden; transition: transform .4s var(--vlot), visibility 0s linear .4s; }

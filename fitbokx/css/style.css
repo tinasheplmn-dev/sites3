@@ -190,6 +190,12 @@ html.js [data-rev].in .tl { animation: tl-aan 1s steps(1, end) .15s both; }
 .hoofdnav a:hover { color: var(--merk); }
 .hoofdnav a:hover::after, .hoofdnav a[aria-current="page"]::after { transform: scaleX(1); }
 .menuknop { display: none; width: 48px; height: 48px; position: relative; margin-left: auto; }
+/* Taalknop NL | EN (alleen op de homepage) */
+.taal { display: inline-flex; flex: none; border: 2px solid var(--lijn); border-radius: 2px; overflow: hidden; font-weight: 800; font-size: .9rem; letter-spacing: .06em; }
+.taal a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 .55rem; color: var(--tekst); transition: color var(--duur), background var(--duur); }
+.taal a:hover { color: var(--merk); }
+.taal a[aria-current="page"] { background: var(--merk); color: var(--inkt); }
+.hoofdnav a { white-space: nowrap; }
 .menuknop span { position: absolute; left: 11px; right: 11px; height: 3px; background: var(--tekst); transition: transform .25s var(--vlot), opacity .2s; }
 .menuknop span:nth-child(1) { top: 15px; } .menuknop span:nth-child(2) { top: 23px; } .menuknop span:nth-child(3) { top: 31px; }
 .menu-open .menuknop span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -559,10 +565,19 @@ footer { background: #070806; border-top: 4px solid var(--merk); padding-block: 
   .app-stappen { grid-template-columns: 1fr 1fr; }
   .kaartjes { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 860px) {
+/* Kop met taalknop: iets compacter, en eerder naar het menu (was 860px) */
+@media (max-width: 1120px) {
+  .kop-in { gap: 1.1rem; }
+  .hoofdnav a { padding: .7rem .6rem; }
+}
+@media (max-width: 980px) {
   .hoofdnav, .kop-cta { display: none; }
   .menuknop { display: block; }
   .kop-in { min-height: 70px; }
+  .taal { margin-left: auto; }
+  .taal ~ .menuknop { margin-left: .4rem; margin-right: -.5rem; }
+}
+@media (max-width: 860px) {
   .hero { min-height: auto; }
   .hero-beeld img { object-position: 62% 50%; }
   .hero-sluier { background: linear-gradient(0deg, rgba(11, 13, 9, .97) 0%, rgba(11, 13, 9, .86) 48%, rgba(11, 13, 9, .45) 100%); }

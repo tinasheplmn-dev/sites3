@@ -3,6 +3,9 @@
   'use strict';
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobiel = window.matchMedia('(max-width: 860px)').matches;
+  /* Engelse homepage staat in en/: paden en labels daarop aanpassen */
+  var EN = document.documentElement.lang === 'en';
+  var BASIS = EN ? '../' : '';
 
   /* menu sluiten vanuit het menu zelf */
   var sluit = document.querySelector('[data-menusluit]');
@@ -13,15 +16,15 @@
   var video = document.querySelector('[data-hero-video]');
   var vknop = document.querySelector('[data-video-knop]');
   if (video) {
-    var bron = mobiel ? 'assets/video/hero-mobiel.mp4' : (window.innerWidth <= 1400 ? 'assets/video/hero-720.mp4' : 'assets/video/hero-1080.mp4');
-    if (mobiel) video.poster = 'assets/img/hero-poster-mobiel.webp';
+    var bron = BASIS + (mobiel ? 'assets/video/hero-mobiel.mp4' : (window.innerWidth <= 1400 ? 'assets/video/hero-720.mp4' : 'assets/video/hero-1080.mp4'));
+    if (mobiel) video.poster = BASIS + 'assets/img/hero-poster-mobiel.webp';
     video.innerHTML = '';
     video.src = bron;
     var zetKnop = function () {
       if (!vknop) return;
       var loopt = !video.paused;
-      vknop.innerHTML = '<svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#' + (loopt ? 'i-pauze' : 'i-play') + '"/></svg>';
-      vknop.setAttribute('aria-label', loopt ? 'Video pauzeren' : 'Video afspelen');
+      vknop.innerHTML = '<svg class="icoon" aria-hidden="true"><use href="' + BASIS + 'assets/iconen.svg#' + (loopt ? 'i-pauze' : 'i-play') + '"/></svg>';
+      vknop.setAttribute('aria-label', EN ? (loopt ? 'Pause video' : 'Play video') : (loopt ? 'Video pauzeren' : 'Video afspelen'));
     };
     if (kalm) { video.removeAttribute('autoplay'); video.pause(); }
     else { var p = video.play(); if (p && p.catch) p.catch(function () {}); }

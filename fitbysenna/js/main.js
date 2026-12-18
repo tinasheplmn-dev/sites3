@@ -4,13 +4,16 @@
   var dag = new Date().getDay(); // 0 = zondag
   var namen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var wie = { 1: 'Senna', 2: 'Henni', 3: 'Senna', 4: 'Henni', 5: 'Senna', 6: 'Henni' };
+  var EN = document.documentElement.lang === 'en';   /* Engelse homepage: en/index.html */
 
   /* Vandaag-chip in de hero: wie traint er vandaag? */
   var chip = document.querySelector('[data-vandaag-tekst]');
   if (chip) {
-    chip.textContent = wie[dag]
-      ? 'Vandaag groepsles met ' + wie[dag] + (dag === 6 ? ' en Girls Only' : '')
-      : 'Morgen weer groepsles met Senna';
+    chip.textContent = EN
+      ? (wie[dag] ? 'Group class with ' + wie[dag] + ' today' + (dag === 6 ? ', plus Girls Only' : '') : 'Group class with Senna again tomorrow')
+      : wie[dag]
+        ? 'Vandaag groepsles met ' + wie[dag] + (dag === 6 ? ' en Girls Only' : '')
+        : 'Morgen weer groepsles met Senna';
   }
 
   /* Weekstok: vandaag oplichten en op mobiel naar vandaag schuiven */
@@ -51,7 +54,7 @@
   /* Proefles gepland? Dan heet de knop in het menu "Mijn proefles" */
   try {
     var pl = JSON.parse(localStorage.getItem('fitbysenna-proefles'));
-    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = EN ? 'My trial class' : 'Mijn proefles'; });
   } catch (e) {}
 
   /* Vraagformulier: stelt een WhatsApp- of mailbericht op, er gaat niets naar een server */

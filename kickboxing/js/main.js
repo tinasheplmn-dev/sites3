@@ -51,6 +51,15 @@
     { d: 6, van: '09:30', tot: '10:30', les: 'Hardlopen Drunense Duinen', lv: 'a', grp: 'ochtend' },
   ];
   const vandaagIdx = (new Date().getDay() + 6) % 7; // 0 = maandag
+  // Engelse homepage (en/index.html): dagen, niveaus en lesnamen in het Engels
+  const EN = document.documentElement.lang === 'en';
+  const DAGEN_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const NIVEAU_EN = { b: 'Beginners', g: 'Advanced', a: 'All levels' };
+  const LES_EN = {
+    'Kickboksen 12–15 jr': 'Kickboxing 12–15 yrs', 'Kickboksen 16+': 'Kickboxing 16+', 'Kickboksen 12+': 'Kickboxing 12+',
+    'Kids Kata 7–11 jr': 'Kids Kata 7–11 yrs', 'Zaktraining 16+': 'Bag training 16+', 'Pads-training': 'Pad training',
+    'Kracht & uithouding': 'Strength & endurance', 'Sparren': 'Sparring', 'Hardlopen Drunense Duinen': 'Running in the Drunense Duinen',
+  };
 
   /* ---------- count-in + hero-inslag ---------- */
   const countEl = $('.count-in');
@@ -278,14 +287,15 @@
   const prev = $('#vandaag-list');
   if (prev) {
     const items = ROOSTER.filter(k => k.d === vandaagIdx);
-    $('#vandaag-dag').textContent = DAGEN[vandaagIdx];
+    $('#vandaag-dag').textContent = (EN ? DAGEN_EN : DAGEN)[vandaagIdx];
     prev.innerHTML = items.length ? items.map(k =>
       `<div class="klas lv-${k.lv === 'b' ? 'beginners' : k.lv === 'g' ? 'gevorderden' : 'alle'}">
         <div class="tijd">${k.van} – ${k.tot}</div>
-        <div class="naam">${k.les}</div>
-        <div class="niveau">${NIVEAU[k.lv]}</div>
+        <div class="naam">${EN ? (LES_EN[k.les] || k.les) : k.les}</div>
+        <div class="niveau">${(EN ? NIVEAU_EN : NIVEAU)[k.lv]}</div>
       </div>`).join('')
-      : '<p class="lede">Vandaag geen groepslessen — rustdag. Morgen staat de mat weer klaar.</p>';
+      : (EN ? '<p class="lede">No group classes today — rest day. The mat is ready again tomorrow.</p>'
+            : '<p class="lede">Vandaag geen groepslessen — rustdag. Morgen staat de mat weer klaar.</p>');
   }
 
   /* ---------- proefles-formulier → mail ---------- */

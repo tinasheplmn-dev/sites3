@@ -597,3 +597,37 @@ a.les-row:hover { padding-left: 14px; }
   body::after { animation: none; }
   .rv, .impact-line > span { opacity: 1; transform: none; filter: none; }
 }
+
+/* ---------- taalkeuze NL / EN (altijd zichtbaar, ook op mobiel) ---------- */
+.taal { display: flex; align-items: center; gap: 2px; padding: 2px; flex: none; border: 1px solid var(--line); border-radius: 999px; }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--bone-dim); transition: background .25s, color .25s; }
+.taal a[aria-current] { background: var(--gold); color: var(--ink); }
+.taal a:not([aria-current]):hover { color: var(--bone); }
+@media (max-width: 1080px) {
+  .header-in { gap: 14px; }
+  .taal { margin-left: auto; }
+  .taal + .menu-btn { margin-left: 0; }
+}
+/* smal: alleen de andere taal als ronde knop, menuknop zonder woord (aria-label blijft) */
+@media (max-width: 560px) {
+  .header-in { gap: 10px; }
+  .taal { padding: 0; border: 0; }
+  .taal a[aria-current] { display: none; }
+  .taal a { border: 1px solid var(--line-gold); color: var(--bone); }
+  .menu-btn { padding: 13px 14px; gap: 0; font-size: 0; min-height: 44px; }
+}
+@media (max-width: 400px) {
+  .brand svg { width: 40px; height: 40px; }
+  .brand { gap: 10px; }
+  .brand-word b { font-size: 18px; }
+  .brand-word span { font-size: 8.5px; letter-spacing: .22em; }
+}
+.main-nav a { white-space: nowrap; }
+@media (max-width: 1500px) { .main-nav, .header-in { gap: 18px; } .main-nav a { letter-spacing: .1em; } }
+/* met de taalknop erbij past het volle menu niet meer onder 1280: dan klapt het in */
+@media (max-width: 1280px) {
+  .main-nav { display: none; }
+  .menu-btn { display: inline-flex; }
+  .taal { margin-left: auto; }
+  .taal + .menu-btn { margin-left: 0; }
+}

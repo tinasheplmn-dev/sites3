@@ -612,3 +612,25 @@ footer { background: #070d08; color: #eef4ec; padding-block: 4.5rem 2rem; }
   .momenten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proef-teaser { border-radius: var(--radius); }
 }
+
+/* ---- taalkeuze NL / EN (alleen op de homepage, altijd zichtbaar, ook op mobiel) ---- */
+.taal { display: flex; align-items: center; gap: 2px; padding: 2px; flex: none; border: 1.5px solid var(--lijn); border-radius: 999px; }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: .85rem; letter-spacing: .04em; color: var(--dim); transition: background var(--duur), color var(--duur); }
+.taal a[aria-current] { background: var(--mint); color: var(--inkt); }
+.taal a:not([aria-current]):hover { background: var(--papier-2); color: var(--inkt); }
+.kop-in:has(.taal) { gap: 1.25rem; }
+/* met de taalknop erbij past het volle menu niet meer onder 1120: dan klapt het in (alleen op de homepage) */
+@media (max-width: 1120px) {
+  .kop-in:has(.taal) .hoofdnav, .kop-in:has(.taal) .kop-cta { display: none; }
+  .kop-in:has(.taal) .menuknop { display: block; }
+}
+@media (max-width: 1120px) {
+  .kop-in:has(.taal) { gap: .75rem; }
+  .taal { margin-left: auto; }
+  .taal + .menuknop { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .taal { padding: 0; border: 0; }
+  .taal a[aria-current] { display: none; }
+  .taal a { width: 48px; height: 48px; border: 1.5px solid var(--inkt); color: var(--inkt); }
+}

@@ -576,3 +576,33 @@ address a { color: var(--inkt); text-decoration: underline; text-underline-offse
   .hero-icoon svg { width: 18px; height: 18px; }
   .wedstrijdkaart h2 { font-size: 1.6rem; }
 }
+
+/* ---------- taalkeuze NL / EN (altijd zichtbaar, ook op mobiel) ---------- */
+.kop-binnen .nav { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 2px; flex: none; border: 1px solid var(--lijn); border-radius: var(--knop-radius); }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--radius); font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: .06em; color: var(--dim-op-donker); transition: background var(--duur), color var(--duur); }
+.taal a[aria-current] { background: var(--merk); color: var(--papier); }
+.taal a:not([aria-current]):hover { color: var(--inkt); }
+@media (max-width: 860px) {
+  .kop-binnen { gap: .75rem; }
+  .taal { margin-left: auto; }
+}
+/* smal: alleen de andere taal als knop naast het menu */
+@media (max-width: 520px) {
+  .taal { padding: 0; border: 0; }
+  .taal a[aria-current] { display: none; }
+  .taal a { border: 1px solid rgba(255, 255, 255, .3); color: var(--inkt); }
+}
+.merk { flex: none; }
+.merk-naam small { white-space: nowrap; }
+/* met de taalknop erbij past het volle menu niet meer onder 1060: dan klapt het in */
+@media (min-width: 1061px) and (max-width: 1180px) {
+  .kop-binnen { gap: 1rem; }
+  .nav { gap: .9rem; }
+}
+@media (max-width: 1060px) {
+  .nav { display: none; }
+  .menu-knop { display: inline-flex; }
+  .kop-binnen { gap: .75rem; }
+  .taal { margin-left: auto; }
+}

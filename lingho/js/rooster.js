@@ -143,12 +143,17 @@
   if (preview) {
     const kaart = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
     let d = kaart[new Date().getDay()];
-    let titel = 'Vandaag';
-    if (!R[d] || !R[d].length) { d = 'ma'; titel = 'Maandag'; }
+    // Engelse homepage (en/): dezelfde data, Engelse labels
+    const EN = document.documentElement.lang === 'en';
+    const DAG = EN ? { ma: 'Monday', di: 'Tuesday', wo: 'Wednesday', do: 'Thursday', vr: 'Friday', za: 'Saturday', zo: 'Sunday' } : DAG_NAAM;
+    const CAT = EN ? { kickboksen: 'Kickboxing', boksen: 'Boxing', mma: 'MMA', kids: 'Kids & Youth', girls: 'Girls Only', kracht: 'Strength & Conditioning', fightteam: 'Sparring & Fight Team' } : CAT_NAAM;
+    const les = (n) => !EN ? n : n.replace('Mobiliteit Training', 'Mobility training').replace('Padstraining', 'Pad training').replace('Bokszaktraining Conditie', 'Heavy bag conditioning').replace('Kickboksen', 'Kickboxing').replace('Boksen', 'Boxing').replace('Jeugd', 'Youth').replace('Worstelen', 'Wrestling').replace('Sparren', 'Sparring').replace(/ jr\b/, ' yrs');
+    let titel = EN ? 'Today' : 'Vandaag';
+    if (!R[d] || !R[d].length) { d = 'ma'; titel = DAG.ma; }
     const kop = document.querySelector('[data-rooster-vandaag-kop]');
-    if (kop) kop.textContent = `${titel} · ${DAG_NAAM[d]}`;
+    if (kop) kop.textContent = `${titel} · ${DAG[d]}`;
     preview.innerHTML = R[d].map((r) =>
-      `<div class="rooster-rij"><div class="rooster-tijd">${r[0]}–${r[1]}</div><div class="rooster-les">${r[2]}<small>met ${r[3]}</small></div><div class="rooster-cat">${CAT_NAAM[r[4]]}</div></div>`
+      `<div class="rooster-rij"><div class="rooster-tijd">${r[0]}–${r[1]}</div><div class="rooster-les">${les(r[2])}<small>${EN ? 'with' : 'met'} ${r[3]}</small></div><div class="rooster-cat">${CAT[r[4]]}</div></div>`
     ).join('');
   }
 })();

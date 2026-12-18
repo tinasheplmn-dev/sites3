@@ -7,6 +7,7 @@
 
   var NUMMER = '31652355636';                 /* ter bevestiging, bron S-Port */
   var MAIL = 'trainingdewit@gmail.com';        /* ter bevestiging, bron S-Port */
+  var EN = document.documentElement.lang === 'en';   /* Engelse homepage: en/index.html */
 
   /* ---- header vast na scrollen ---- */
   var kop = $('.kop');
@@ -22,7 +23,7 @@
     if (aan) { menu.hidden = false; requestAnimationFrame(function () { menu.classList.add('open'); }); }
     else { menu.classList.remove('open'); setTimeout(function () { menu.hidden = true; }, 400); }
     open.setAttribute('aria-expanded', aan ? 'true' : 'false');
-    open.setAttribute('aria-label', aan ? 'Menu sluiten' : 'Menu openen');
+    open.setAttribute('aria-label', EN ? (aan ? 'Close menu' : 'Open menu') : (aan ? 'Menu sluiten' : 'Menu openen'));
     document.body.style.overflow = aan ? 'hidden' : '';
   }
   open.addEventListener('click', function () { toggleMenu(true); });
@@ -38,8 +39,12 @@
     { dag: 6, van: '11:00', tot: '12:30', naam: 'dames en heren' }
   ];
   var dagen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  if (EN) {
+    dagen = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    lessen.forEach(function (l) { l.naam = l.naam === 'jeugd' ? 'kids' : 'women and men'; });
+  }
   var min = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; };
-  var punt = function (t) { return t.replace(':', '.'); };
+  var punt = function (t) { return EN ? t : t.replace(':', '.'); };
   var nu = new Date();
   var dagNr = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
@@ -48,7 +53,7 @@
   $$('#tijdenTabel tr[data-dag="' + dagNr + '"]').forEach(function (r) { r.classList.add('vandaag'); });
   $$('.dag.vandaag .les').forEach(function (les) {
     if (minuten >= min(les.dataset.van) && minuten < min(les.dataset.tot)) {
-      var chip = document.createElement('span'); chip.className = 'nu'; chip.textContent = 'Nu bezig';
+      var chip = document.createElement('span'); chip.className = 'nu'; chip.textContent = EN ? 'Now on' : 'Nu bezig';
       les.appendChild(chip);
     }
   });
@@ -68,10 +73,12 @@
       if (bezig) break;
     }
     if (bezig) {
-      liveTekst.textContent = 'Nu training bezig: ' + bezig.naam + ', tot ' + punt(bezig.tot) + ' uur';
+      liveTekst.textContent = EN ? 'Training now: ' + bezig.naam + ', until ' + punt(bezig.tot)
+        : 'Nu training bezig: ' + bezig.naam + ', tot ' + punt(bezig.tot) + ' uur';
     } else if (volgende) {
-      var wanneer = volgende.over === 0 ? 'vandaag' : volgende.over === 1 ? 'morgen' : dagen[volgende.les.dag];
-      liveTekst.textContent = 'Volgende training: ' + wanneer + ' ' + punt(volgende.les.van) + ' uur, ' + volgende.les.naam;
+      var wanneer = volgende.over === 0 ? (EN ? 'today' : 'vandaag') : volgende.over === 1 ? (EN ? 'tomorrow' : 'morgen') : dagen[volgende.les.dag];
+      liveTekst.textContent = EN ? 'Next training: ' + wanneer + ' ' + punt(volgende.les.van) + ', ' + volgende.les.naam
+        : 'Volgende training: ' + wanneer + ' ' + punt(volgende.les.van) + ' uur, ' + volgende.les.naam;
       live.classList.add('dicht');
     }
   }
@@ -93,6 +100,13 @@
       return ok;
     }
     function bericht() {
+      if (EN) {
+        return 'Hi Hermano’s, I’d like to book a free trial class.\n' +
+          'Name: ' + v('fNaam') + '\n' +
+          'Age: ' + v('fLeeftijd') + '\n' +
+          'Phone: ' + v('fContact') + '\n' +
+          'Class: ' + v('fLes');
+      }
       return 'Hoi Hermano’s, ik wil graag een gratis proefles.\n' +
         'Naam: ' + v('fNaam') + '\n' +
         'Leeftijd: ' + v('fLeeftijd') + '\n' +
@@ -111,7 +125,7 @@
     });
     $('#mailKnop').addEventListener('click', function () {
       if (!geldig()) return;
-      window.location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Gratis proefles') + '&body=' + encodeURIComponent(bericht());
+      window.location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(EN ? 'Free trial class' : 'Gratis proefles') + '&body=' + encodeURIComponent(bericht());
       klaar();
     });
   }

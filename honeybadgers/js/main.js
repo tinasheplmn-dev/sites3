@@ -28,6 +28,8 @@
   var lessen = [];
   if (dataEl) { try { lessen = JSON.parse(dataEl.textContent); } catch (e) { lessen = []; } }
   var dagNamen = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
+  var EN = document.documentElement.lang === 'en';   /* Engelse homepage: en/index.html */
+  if (EN) dagNamen = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var nu = new Date();
   var dagIndex = (nu.getDay() + 6) % 7; /* 0 = maandag */
 
@@ -41,12 +43,16 @@
     var vandaag = lessen.filter(function (l) { return l.dag === dagIndex; }).sort(function (a, b) { return a.van.localeCompare(b.van); });
     var bezig = vandaag.filter(function (l) { return naarMin(l.van) <= minuten && naarMin(l.tot) > minuten; })[0];
     var volgende = vandaag.filter(function (l) { return naarMin(l.van) > minuten; })[0];
-    if (bezig) { tekst.textContent = 'Nu bezig: ' + bezig.les + ' tot ' + bezig.tot; }
-    else if (volgende) { tekst.textContent = 'Vandaag les om ' + volgende.van + ': ' + volgende.les; }
+    if (bezig) { tekst.textContent = (EN ? 'On now: ' + bezig.les + ' until ' : 'Nu bezig: ' + bezig.les + ' tot ') + bezig.tot; }
+    else if (volgende) { tekst.textContent = (EN ? 'Class today at ' : 'Vandaag les om ') + volgende.van + ': ' + volgende.les; }
     else {
       var d = dagIndex, n = 0, eerste = null;
       while (n < 7 && !eerste) { d = (d + 1) % 7; n++; eerste = lessen.filter(function (l) { return l.dag === d; }).sort(function (a, b) { return a.van.localeCompare(b.van); })[0]; }
-      if (eerste) { tekst.textContent = (n === 1 ? 'Morgen' : dagNamen[d].charAt(0).toUpperCase() + dagNamen[d].slice(1)) + ' weer les, vanaf ' + eerste.van; stip.classList.add('dicht'); }
+      if (eerste) {
+        tekst.textContent = EN ? 'Next class ' + (n === 1 ? 'tomorrow' : 'on ' + dagNamen[d]) + ', from ' + eerste.van
+          : (n === 1 ? 'Morgen' : dagNamen[d].charAt(0).toUpperCase() + dagNamen[d].slice(1)) + ' weer les, vanaf ' + eerste.van;
+        stip.classList.add('dicht');
+      }
     }
   }
 
@@ -58,7 +64,8 @@
     var lijst = lessen.filter(function (l) { return l.dag === toonDag; });
     if (!lijst.length) {
       var n2 = 0; while (n2 < 7 && !lijst.length) { toonDag = (toonDag + 1) % 7; n2++; lijst = lessen.filter(function (l) { return l.dag === toonDag; }); }
-      if (kop) kop.textContent = (n2 === 1 ? 'Morgen' : dagNamen[toonDag].charAt(0).toUpperCase() + dagNamen[toonDag].slice(1)) + ' staat dit op de mat';
+      if (kop) kop.textContent = EN ? 'On the mat ' + (n2 === 1 ? 'tomorrow' : 'on ' + dagNamen[toonDag])
+        : (n2 === 1 ? 'Morgen' : dagNamen[toonDag].charAt(0).toUpperCase() + dagNamen[toonDag].slice(1)) + ' staat dit op de mat';
     }
     lijst.sort(function (a, b) { return a.van.localeCompare(b.van); });
     vandaagVak.innerHTML = lijst.map(function (l) {

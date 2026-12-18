@@ -143,6 +143,14 @@ p { max-width: 62ch; }
 .nav .knop { min-height: 50px; padding: .65rem 1.4rem; font-size: 1rem; }
 .menuknop { display: none; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--inkt); color: #fff; }
 .menuknop .icoon { width: 24px; height: 24px; }
+/* taalkeuze NL / EN (alleen op de homepage), altijd zichtbaar, ook op mobiel */
+.balk .nav { margin-left: auto; }
+.taal { flex: none; display: flex; gap: 2px; padding: 2px; border: 1.5px solid var(--lijn); border-radius: 999px; }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-weight: 600; font-size: .9rem; letter-spacing: .04em; color: var(--inkt); transition: background .2s, color .2s; }
+.taal a:hover { background: rgba(18,21,18,.06); }
+.taal a[aria-current] { background: var(--inkt); color: #fff; }
+/* smal scherm: alleen de andere taal als ronde knop naast het menu, zodat het logo niet in de knel komt */
+@media (max-width: 480px) { .taal { padding: 0; } .taal a[aria-current] { display: none; } }
 .mobiel-menu { position: fixed; inset: 0; z-index: 100; background: var(--inkt); color: #fff; display: flex; flex-direction: column; padding: 1rem var(--gutter) 2rem; transform: translateX(100%); visibility: hidden; transition: transform .4s var(--vlot), visibility 0s linear .4s; overflow-y: auto; }
 .mobiel-menu.open { transform: none; visibility: visible; transition: transform .4s var(--vlot); }
 .mobiel-menu .kop-rij { display: flex; justify-content: space-between; align-items: center; min-height: 60px; }

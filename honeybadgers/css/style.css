@@ -587,3 +587,27 @@ strong { font-weight: 700; }
   html { scroll-behavior: auto; }
   .bandbalk b { transition: none; }
 }
+
+/* ---- taalkeuze NL / EN (alleen op de homepage, altijd zichtbaar, ook op mobiel) ---- */
+.sitekop .nav { margin-left: auto; }
+.taal { display: flex; align-items: center; gap: 2px; padding: 2px; flex: none; border: 1.5px solid var(--lijn-op-donker); border-radius: 999px; }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: .9rem; letter-spacing: .06em; color: var(--dim-op-donker); transition: background .2s var(--vlot), color .2s var(--vlot); }
+.taal a[aria-current] { background: var(--merk-diep); color: #fff; }
+.taal a:not([aria-current]):hover { color: #fff; }
+.logo { flex: none; }
+@media (min-width: 861px) and (max-width: 1180px) {
+  .sitekop .wrap { gap: 1rem; }
+  .nav { gap: .9rem; }
+}
+/* met de taalknop erbij past het volle menu niet meer onder 1060: dan klapt het in */
+@media (max-width: 1060px) {
+  .sitekop .taal + .menuknop, .sitekop .nav:has(+ .taal) ~ .menuknop { display: inline-flex; }
+  .sitekop .nav:has(+ .taal) { display: none; }
+  .sitekop .wrap { gap: .75rem; }
+  .taal { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .taal { padding: 0; border: 0; }
+  .taal a[aria-current] { display: none; }
+  .taal a { border: 1.5px solid var(--lijn-op-donker); color: #fff; }
+}

@@ -129,6 +129,12 @@ h1, h2, h3, .display {
 .nav-links a:not(.btn):hover::after, .nav-links a[aria-current="page"]:not(.btn)::after { transform: scaleX(1); transform-origin: left; }
 .nav-toggle { display: none; }
 
+/* ---------- Taalkeuze NL / EN: altijd zichtbaar, ook op mobiel ---------- */
+.taal { order: 5; flex: none; display: flex; align-items: center; gap: 2px; padding: 2px; margin-left: clamp(14px, 1.8vw, 26px); border: 1.5px solid var(--line-dark); border-radius: 4px; }
+.taal a { min-width: 42px; min-height: 44px; display: grid; place-items: center; border-radius: 2px; font-family: var(--display); font-weight: 720; font-size: 16px; letter-spacing: .08em; text-decoration: none; color: var(--bone); transition: background .2s, color .2s; }
+.taal a[aria-current] { background: var(--gold); color: var(--navy-deep); }
+.taal a:not([aria-current]):hover { color: var(--gold); }
+
 /* ---------- Knoppen ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -562,7 +568,8 @@ h1, h2, h3, .display {
   .prijs-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 780px) {
+/* menu klapt in onder 1100px: met de taalknop erbij past het volle menu daar niet meer op één regel */
+@media (max-width: 1100px) {
   .nav-toggle {
     display: grid; place-items: center; width: 46px; height: 46px;
     background: transparent; border: 1.5px solid var(--line-dark); border-radius: 4px; color: var(--bone);
@@ -579,7 +586,9 @@ h1, h2, h3, .display {
   .nav-links.open a:not(.btn) { opacity: 1; transform: none; }
   .nav-links .btn { margin-top: 16px; }
   .nav-sluit { position: absolute; top: 16px; right: max(20px, 5vw); }
-
+  .taal { order: 0; margin-left: auto; margin-right: 10px; padding: 0; gap: 0; }
+}
+@media (max-width: 780px) {
   .waarom, .contact-grid, .club-inner { grid-template-columns: 1fr; }
   .waarom-beeld { max-width: 480px; }
   .badge-1986 { width: 84px; height: 84px; top: -18px; right: -6px; }
@@ -615,6 +624,10 @@ h1, h2, h3, .display {
   .fam-dots button.actief { background: var(--gold); }
 }
 @media (max-width: 480px) {
+  /* smal scherm: alleen de andere taal, als vierkante knop naast de menuknop */
+  .taal { margin-right: 8px; padding: 0; }
+  .taal a[aria-current] { display: none; }
+  .taal a { width: 44px; min-width: 0; height: 44px; min-height: 0; }
   .trainer-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .trainer-kaart h3 { font-size: 16.5px; }
   .footer-grid { grid-template-columns: 1fr; }

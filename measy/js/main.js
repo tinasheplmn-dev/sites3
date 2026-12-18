@@ -8,6 +8,9 @@
   const verminderd = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (navigator.webdriver || document.visibilityState === 'hidden') doc.classList.add('capture');
 
+  // Engelse homepage staat in en/: paden en teksten daarop aanpassen
+  const EN = doc.lang === 'en';
+  const BASIS = EN ? '../' : '';
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 
@@ -17,8 +20,8 @@
   const heroVideo = $('#heroVideo');
   const mobiel = matchMedia('(max-width: 760px)');
   function zetHeroBron() {
-    const bron = mobiel.matches ? 'assets/video/hero-mobile.mp4' : 'assets/video/film.mp4';
-    const poster = mobiel.matches ? 'assets/img/poster-hero-mobile.jpg' : 'assets/img/poster-hero-desktop.jpg';
+    const bron = BASIS + (mobiel.matches ? 'assets/video/hero-mobile.mp4' : 'assets/video/film.mp4');
+    const poster = BASIS + (mobiel.matches ? 'assets/img/poster-hero-mobile.jpg' : 'assets/img/poster-hero-desktop.jpg');
     if (heroVideo.getAttribute('src') !== bron) {
       heroVideo.setAttribute('poster', poster);
       heroVideo.setAttribute('src', bron);
@@ -168,7 +171,7 @@
   const frames = new Array(AANTAL);
   let geladen = 0, scrubActief = false, laatsteFrame = -1;
 
-  function framePad(i) { return `assets/scrub/frame_${String(i).padStart(3, '0')}.jpg`; }
+  function framePad(i) { return `${BASIS}assets/scrub/frame_${String(i).padStart(3, '0')}.jpg`; }
   function laadFrames() {
     if (geladen) return;
     geladen = 1;
@@ -212,7 +215,7 @@
       while (k >= 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
       if (k >= 0 && tekenFrame(frames[k])) {
         laatsteFrame = i;
-        scrubTeller.textContent = `KADER ${String(i + 1).padStart(3, '0')}/0${AANTAL}`;
+        scrubTeller.textContent = `${EN ? 'FRAME' : 'KADER'} ${String(i + 1).padStart(3, '0')}/0${AANTAL}`;
       }
     }
     const beatIndex = Math.min(beats.length - 1, Math.floor(p * beats.length));
@@ -311,7 +314,15 @@
     const contact = (d.get('contact') || '').toString().trim();
     if (!naam || !contact) { fout.hidden = false; return; }
     fout.hidden = true;
-    const regels = [
+    const regels = EN ? [
+      `Hi Mehdi,`, ``,
+      `I'd like to book a trial session.`, ``,
+      `What I want to do: ${d.get('doel')}`,
+      `My experience: ${d.get('ervaring')}`,
+      `Training format: ${d.get('vorm')}`,
+      `Name: ${naam}`,
+      `Contact: ${contact}`,
+    ] : [
       `Hoi Mehdi,`, ``,
       `Ik wil graag een proefles boeken.`, ``,
       `Wat ik wil doen: ${d.get('doel')}`,
@@ -321,17 +332,19 @@
       `Bereikbaar op: ${contact}`,
     ];
     const bericht = (d.get('bericht') || '').toString().trim();
-    if (bericht) regels.push(`Mijn doel: ${bericht}`);
-    regels.push(``, `Groet,`, naam);
+    if (bericht) regels.push(`${EN ? 'My goal' : 'Mijn doel'}: ${bericht}`);
+    regels.push(``, EN ? `Kind regards,` : `Groet,`, naam);
     location.href = 'mailto:mehdi@measyfit.nl?subject=' +
-      encodeURIComponent(`Proefles: ${naam}`) +
+      encodeURIComponent(`${EN ? 'Trial session' : 'Proefles'}: ${naam}`) +
       '&body=' + encodeURIComponent(regels.join('\n'));
   });
   // WhatsApp-knop krijgt de gekozen focus mee
   $('#waKnop').addEventListener('click', function () {
     const d = new FormData(formulier);
     const naam = (d.get('naam') || '').toString().trim();
-    const tekst = `Hoi Mehdi, ik wil graag een proefles ${d.get('doel') ? '(' + d.get('doel').toString().toLowerCase() + ') ' : ''}boeken!${naam ? ' Groet, ' + naam : ''}`;
+    const tekst = EN
+      ? `Hi Mehdi, I'd like to book a trial session ${d.get('doel') ? '(' + d.get('doel').toString().toLowerCase() + ') ' : ''}!${naam ? ' Kind regards, ' + naam : ''}`.replace(' !', '!')
+      : `Hoi Mehdi, ik wil graag een proefles ${d.get('doel') ? '(' + d.get('doel').toString().toLowerCase() + ') ' : ''}boeken!${naam ? ' Groet, ' + naam : ''}`;
     this.href = 'https://wa.me/31636191914?text=' + encodeURIComponent(tekst);
   });
 

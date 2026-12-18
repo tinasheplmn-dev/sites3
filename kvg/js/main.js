@@ -23,7 +23,11 @@
 
   /* ---------- Rooster: vandaag en eerstvolgende les ---------- */
   var R = window.KVG_ROOSTER || [];
-  var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  // Engelse homepage (en/): zelfde rooster, Engelse woorden
+  var EN = document.documentElement.lang === 'en';
+  var DAGEN = EN ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var LES_EN = { 'Kabouters 4-6 jaar': 'Kabouters 4-6 years', 'Kinderen 7-11 jaar': 'Children 7-11 years', 'Jeugd 12-17 jaar': 'Teens 12-17 years', 'Techniek & sparren': 'Technique & sparring', 'Bokszaktraining': 'Heavy bag training', 'Kickboksbootcamp': 'Kickboxing bootcamp', 'Kickboksen outdoor': 'Outdoor kickboxing', 'Ladies only': 'Ladies only' };
+  var les = function (n) { return EN ? (LES_EN[n] || n) : n; };
   var nu = new Date(), dag = nu.getDay(), m = nu.getHours() * 60 + nu.getMinutes();
   var min = function (t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; };
   var punt = function (t) { return t.replace(':', '.'); };
@@ -35,14 +39,14 @@
     var vandaag = R.filter(function (r) { return r[0] === dag; }).sort(function (a, b) { return min(a[1]) - min(b[1]); });
     for (var i = 0; i < vandaag.length; i++) {
       var r = vandaag[i];
-      if (m >= min(r[1]) && m < min(r[2])) { tekst = 'Nu bezig: ' + r[3] + ', tot ' + punt(r[2]); break; }
-      if (m < min(r[1])) { tekst = 'Vandaag nog: ' + r[3] + ' om ' + punt(r[1]); break; }
+      if (m >= min(r[1]) && m < min(r[2])) { tekst = EN ? 'On now: ' + les(r[3]) + ', until ' + r[2] : 'Nu bezig: ' + r[3] + ', tot ' + punt(r[2]); break; }
+      if (m < min(r[1])) { tekst = EN ? 'Still today: ' + les(r[3]) + ' at ' + r[1] : 'Vandaag nog: ' + r[3] + ' om ' + punt(r[1]); break; }
     }
     if (!tekst) {
       for (var d = 1; d <= 7; d++) {
         var dd = (dag + d) % 7;
         var lessen = R.filter(function (x) { return x[0] === dd; }).sort(function (a, b) { return min(a[1]) - min(b[1]); });
-        if (lessen.length) { tekst = 'Eerstvolgende les: ' + (d === 1 ? 'morgen' : DAGEN[dd]) + ' ' + punt(lessen[0][1]); break; }
+        if (lessen.length) { tekst = EN ? 'Next class: ' + (d === 1 ? 'tomorrow' : DAGEN[dd]) + ' ' + lessen[0][1] : 'Eerstvolgende les: ' + (d === 1 ? 'morgen' : DAGEN[dd]) + ' ' + punt(lessen[0][1]); break; }
       }
     }
     if (tekst) chip.innerHTML = '<span class="stip" aria-hidden="true"></span>' + tekst;
@@ -125,7 +129,7 @@
   try {
     var pl = JSON.parse(localStorage.getItem('kvg-proefles') || 'null');
     if (pl && pl.account && pl.boeking) {
-      document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+      document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = document.documentElement.lang === 'en' ? 'My trial class' : 'Mijn proefles'; });
     }
   } catch (e) {}
 })();

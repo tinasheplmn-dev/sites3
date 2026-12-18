@@ -5,13 +5,17 @@
   var dag = nu.getDay();
   var minuten = nu.getHours() * 60 + nu.getMinutes();
   var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  /* Engelse homepage (en/index.html): dagen en lesnamen in het Engels */
+  var EN = document.documentElement.lang === 'en';
+  if (EN) DAGEN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var LES_EN = { 'Boksen': 'Boxing', 'Kickboksen': 'Kickboxing', 'Kickboksen jeugd': 'Kids’ kickboxing', 'Bokszaktraining': 'Bag training', '(Kick)bokszaktraining': '(Kick)boxing bag training' };
   var naarMin = function (t) { var p = t.split('.'); return +p[0] * 60 + +p[1]; };
 
   /* vandaag markeren in rooster en openingstijden */
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
     el.classList.add('vandaag');
     var h = el.querySelector('h3');
-    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = 'vandaag'; h.appendChild(s); }
+    if (h && !h.querySelector('small')) { var s = document.createElement('small'); s.textContent = EN ? 'today' : 'vandaag'; h.appendChild(s); }
   });
   document.querySelectorAll('.tijden li[data-dag="' + dag + '"]').forEach(function (el) { el.classList.add('vandaag'); });
 
@@ -33,12 +37,13 @@
       for (var j = 0; j < lessen.length; j++) {
         var start = naarMin(lessen[j][1].split('-')[0]);
         var eind = naarMin(lessen[j][1].split('-')[1]);
-        if (i > 0 || eind > minuten) { gevonden = { i: i, d: d, naam: lessen[j][0], start: lessen[j][1].split('-')[0], bezig: i === 0 && start <= minuten }; break; }
+        if (i > 0 || eind > minuten) { gevonden = { i: i, d: d, naam: EN ? (LES_EN[lessen[j][0]] || lessen[j][0]) : lessen[j][0], start: lessen[j][1].split('-')[0], bezig: i === 0 && start <= minuten }; break; }
       }
     }
     if (gevonden) {
-      var wanneer = gevonden.bezig ? 'nu bezig' : gevonden.i === 0 ? 'vandaag ' + gevonden.start : gevonden.i === 1 ? 'morgen ' + gevonden.start : DAGEN[gevonden.d] + ' ' + gevonden.start;
-      chip.innerHTML = '<span class="stip" aria-hidden="true"></span><span>Volgende les: <strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>';
+      var tijd = EN ? gevonden.start.replace('.', ':') : gevonden.start;
+      var wanneer = gevonden.bezig ? (EN ? 'on now' : 'nu bezig') : gevonden.i === 0 ? (EN ? 'today ' : 'vandaag ') + tijd : gevonden.i === 1 ? (EN ? 'tomorrow ' : 'morgen ') + tijd : DAGEN[gevonden.d] + ' ' + tijd;
+      chip.innerHTML = '<span class="stip" aria-hidden="true"></span><span>' + (EN ? 'Next class: ' : 'Volgende les: ') + '<strong>' + gevonden.naam + '</strong>, ' + wanneer + '</span>';
     }
   }
 

@@ -147,6 +147,11 @@ p { color: var(--dim-op-donker); }
 .menuknop span:nth-child(2) { top: 26px; background: var(--tweede); }
 .menuknop[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
 .menuknop[aria-expanded="true"] span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); background: #fff; }
+/* taalkeuze NL / EN (alleen op de homepage), altijd zichtbaar, ook op mobiel */
+.taal { flex: none; display: flex; gap: 2px; padding: 2px; border: 1.5px solid var(--lijn-donker); border-radius: 999px; margin-left: -.6rem; }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 999px; font-weight: 700; font-size: .9rem; letter-spacing: .06em; color: var(--dim-op-donker); transition: color .2s, background .2s; }
+.taal a:hover { color: #fff; }
+.taal a[aria-current] { color: var(--inkt); background: var(--tweede); }
 .mobiel-menu { position: fixed; inset: 0; z-index: 80; background: var(--inkt); padding: 8.5rem var(--gutter) 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity .28s var(--vlot), transform .28s var(--vlot), visibility 0s .28s; }
 .mobiel-menu.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
 .mobiel-menu nav a { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-weight: 700; font-size: 1.7rem; letter-spacing: -.02em; padding-block: .75rem; border-bottom: 1px solid var(--lijn-donker); }
@@ -528,6 +533,8 @@ html.js .kiezer-paneel + .kiezer-paneel { margin-top: 0; }
 @media (max-width: 860px) {
   .hoofdnav, .kop-cta { display: none; }
   .menuknop { display: block; }
+  .taal { margin-left: auto; }
+  .taal + .menuknop { margin-left: 0; }
   .actiebalk { display: grid; }
   .wa { display: none; }
   .kompasrond, .koos, .twee, .lesblok, .kiezer-paneel { grid-template-columns: minmax(0, 1fr); }
