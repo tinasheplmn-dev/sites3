@@ -100,42 +100,5 @@
     if (v) v.addEventListener('click', function () { stap(-1); });
     if (n2) n2.addEventListener('click', function () { stap(1); });
   }
-
-  /* ---------- proefles-formulier: bericht klaarzetten in WhatsApp of mail ---------- */
-  var f = document.querySelector('[data-intake]');
-  if (f) {
-    var maak = function () {
-      var regels = ['Hoi Knockout, ik wil graag een gratis proefles.', ''];
-      f.querySelectorAll('input, select, textarea').forEach(function (el) {
-        var v = (el.value || '').trim();
-        var lab = f.querySelector('label[for="' + el.id + '"]');
-        if (v && lab) regels.push(lab.textContent.trim() + ': ' + v);
-      });
-      return encodeURIComponent(regels.join('\n'));
-    };
-    var check = function () {
-      var ok = true;
-      ['naam', 'telefoon'].forEach(function (n) {
-        var el = f.elements[n], fout = f.querySelector('[data-fout="' + n + '"]');
-        var goed = !!el.value.trim();
-        if (fout) fout.hidden = goed;
-        el.setAttribute('aria-invalid', goed ? 'false' : 'true');
-        if (!goed) ok = false;
-      });
-      return ok;
-    };
-    var klaar = function () { f.hidden = true; var b = document.querySelector('[data-bedankt]'); if (b) b.hidden = false; };
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!check()) return;
-      window.location.href = 'mailto:boxingclubknockout@gmail.com?subject=' + encodeURIComponent('Proefles aanvragen') + '&body=' + maak();
-      klaar();
-    });
-    var wa = f.querySelector('[data-wa]');
-    if (wa) wa.addEventListener('click', function () {
-      if (!check()) return;
-      window.open('https://wa.me/31648755585?text=' + maak(), '_blank', 'noopener');
-      klaar();
-    });
-  }
+  /* de proefles plant een bezoeker zelf in proefles.html: zie js/proefles.js */
 })();
