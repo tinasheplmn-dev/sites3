@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plan je gratis proefles | Ling Ho Gym Den Bosch</title>
-  <meta name="description" content="Plan zelf je gratis proefles bij Ling Ho Gym in Den Bosch. Kies kickboksen, boksen, MMA, Girls Only, Power WOD of jeugd en een moment uit het echte rooster. Binnen een minuut geregeld.">
-  <meta property="og:title" content="Plan je gratis proefles | Ling Ho Gym Den Bosch">
-  <meta property="og:description" content="Kies je les en een moment uit het rooster, en je eerste training bij Ling Ho Gym staat vast. Gratis.">
+  <title>Vraag je gratis proefles aan | Ling Ho Gym Den Bosch</title>
+  <meta name="description" content="Vraag je gratis proefles aan bij Ling Ho Gym in Den Bosch. Kies kickboksen, boksen, MMA, Girls Only, Power WOD of jeugd en een moment uit het echte rooster. Wij bevestigen je proefles per mail.">
+  <meta property="og:title" content="Vraag je gratis proefles aan | Ling Ho Gym Den Bosch">
+  <meta property="og:description" content="Kies je les en een moment uit het rooster en stuur je aanvraag. Ling Ho Gym bevestigt je gratis proefles per mail.">
   <meta property="og:image" content="assets/img/gym-2-1280.webp">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -79,6 +79,7 @@
     .samenvatting div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-dark); }
     .samenvatting dt { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); padding-top: 3px; }
     .samenvatting dd { font-weight: 600; }
+    .samenvatting-noot { display: block; margin-top: 4px; font-weight: 400; font-size: 14px; color: rgba(243, 239, 230, .7); }
     .vink { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; font-size: 15.5px; cursor: pointer; }
     .vink input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--gold); }
 
@@ -173,8 +174,8 @@
   <section class="page-hero kort">
     <div class="wrap">
       <p class="kicker reveal">Je eerste les is gratis</p>
-      <h1 class="reveal">Plan je <span style="color:var(--gold)">proefles</span></h1>
-      <p class="lede reveal">Kies je les en een moment uit het rooster, en je eerste training staat vast. Geen account, geen wachtwoord. Je naam en mailadres zijn genoeg.</p>
+      <h1 class="reveal">Vraag je <span style="color:var(--gold)">proefles</span> aan</h1>
+      <p class="lede reveal">Kies je les en een moment uit het rooster en stuur je aanvraag. Wij bevestigen je gratis proefles zo snel mogelijk per mail. Geen account, geen wachtwoord: je naam en mailadres zijn genoeg.</p>
     </div>
   </section>
 
@@ -186,9 +187,9 @@
         <ol class="planner-stappen" aria-label="Stappen van de planner">
           <li class="actief" data-stapknop="1"><span>Stap 1</span>Wie komt er</li>
           <li data-stapknop="2"><span>Stap 2</span>Les en moment</li>
-          <li data-stapknop="3"><span>Stap 3</span>Bevestigen</li>
+          <li data-stapknop="3"><span>Stap 3</span>Versturen</li>
         </ol>
-        <noscript><p class="planner-melding">De planner heeft JavaScript nodig. Bel of app 06 43 96 15 16, dan plannen we je proefles samen.</p></noscript>
+        <noscript><p class="planner-melding">De planner heeft JavaScript nodig. Bel of app 06 43 96 15 16, dan regelen we je proefles samen.</p></noscript>
 
         <form class="planner-stap" data-stap="1" novalidate>
           <h2>Wie komt er trainen?</h2>
@@ -203,7 +204,7 @@
           </div></fieldset>
           <p class="planner-melding" data-melding role="alert" hidden></p>
           <div class="planner-knoppen"><button class="btn btn-gold" type="submit">Kies je les en moment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-          <p class="planner-klein">★ Je gegevens gebruiken we alleen voor je proefles.</p>
+          <p class="planner-klein">★ Je gegevens gebruiken we alleen voor je aanvraag.</p>
         </form>
 
         <form class="planner-stap" data-stap="2" novalidate hidden>
@@ -218,7 +219,7 @@
           </div></fieldset>
           <fieldset class="keuzeveld"><legend>Kies een moment in de komende twee weken</legend><p class="les-uitleg" data-lesuitleg aria-live="polite"></p><div class="momenten" data-momenten></div></fieldset>
           <p class="planner-melding" data-melding role="alert" hidden></p>
-          <div class="planner-knoppen"><button class="btn btn-ghost" type="button" data-terug="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button><button class="btn btn-gold" type="submit">Controleer je proefles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          <div class="planner-knoppen"><button class="btn btn-ghost" type="button" data-terug="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button><button class="btn btn-gold" type="submit">Controleer je aanvraag <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </form>
 
         <form class="planner-stap" data-stap="3" novalidate hidden>
@@ -226,15 +227,15 @@
           <dl class="samenvatting" data-samenvatting></dl>
           <label class="vink"><input type="checkbox" name="akkoord"><span>Ik ben gezond genoeg om te sporten en meld blessures vooraf bij de trainer</span></label>
           <p class="planner-melding" data-melding role="alert" hidden></p>
-          <div class="planner-knoppen"><button class="btn btn-ghost" type="button" data-terug="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button><button class="btn btn-gold" type="submit">Bevestig mijn proefles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          <div class="planner-knoppen"><button class="btn btn-ghost" type="button" data-terug="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button><button class="btn btn-gold" type="submit">Verstuur aanvraag <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </form>
 
         <div class="planner-stap planner-klaar" data-stap="klaar" hidden>
           <div class="ticket">
             <div class="ticket-datum"><span data-k-weekdag>dag</span><strong data-k-dagnr>00</strong><span data-k-maand>maand</span></div>
             <div class="ticket-info">
-              <p class="ticket-label" data-k-label>Je gratis proefles staat</p>
-              <h2 data-k-titel>Tot op de mat</h2>
+              <p class="ticket-label" data-k-label>Wacht op bevestiging</p>
+              <h2 data-k-titel>Je aanvraag is verstuurd</h2>
               <ul class="ticket-regels">
                 <li data-k-tijd>Tijd</li>
                 <li>Helftheuvelweg 11, Jamfabriek loods D0.05</li>
@@ -244,22 +245,21 @@
           </div>
           <p class="planner-melding goed" data-k-melding role="status" hidden></p>
           <div class="klaar-acties">
-            <button class="btn btn-gold" type="button" data-agenda>Zet in mijn agenda</button>
+            <button class="btn btn-ghost" type="button" data-verplaats>Wijzig moment</button>
+            <button class="btn btn-ghost" type="button" data-annuleer><span>Trek aanvraag in</span></button>
             <a class="btn btn-ghost" href="https://maps.google.com/?q=Helftheuvelweg+11,+5222AV+'s-Hertogenbosch" target="_blank" rel="noopener">Route ↗</a>
-            <button class="btn btn-ghost" type="button" data-verplaats>Verplaats</button>
-            <button class="btn btn-ghost" type="button" data-annuleer><span>Annuleer</span></button>
           </div>
           <div class="verplaats" data-verplaatspaneel hidden>
-            <h3>Kies een nieuw moment</h3>
+            <h3>Kies een ander moment</h3>
             <div class="momenten" data-momenten-verplaats></div>
-            <p class="planner-klein">★ Verplaatsen kan tot twee uur voor de les.</p>
+            <p class="planner-klein">★ Je aanvraag wijzigen kan tot twee uur voor de les. We bevestigen het nieuwe moment per mail.</p>
           </div>
           <div class="klaar-blok">
             <h3>Dit neem je mee</h3>
             <ul class="meenemen"><li>Sportkleding waarin je goed kunt bewegen</li><li>Een bidon water en een handdoek</li><li>Eigen handschoenen of scheenbeschermers? Neem ze mee</li><li>Kom tien minuten eerder, dan maak je kennis met de trainer</li></ul>
           </div>
           <div class="klaar-blok">
-            <h3>Deze mails krijg je vanzelf</h3>
+            <h3>Zo gaat het verder</h3>
             <ol class="mails" data-mails></ol>
           </div>
           <div class="klaar-blok">
@@ -271,12 +271,12 @@
             </div>
           </div>
         </div>
-        <p class="demo-noot">★ Voorbeeld: deze planner verstuurt nog geen mails en bewaart je gegevens alleen op dit apparaat. De lessen en tijden komen uit het echte rooster.</p>
+        <p class="demo-noot">★ Voorbeeld: deze planner verstuurt nog geen aanvragen of mails en bewaart je gegevens alleen op dit apparaat. De lessen en tijden komen uit het echte rooster.</p>
       </div>
 
       <aside class="planner-zij reveal" style="--rd:.1s">
         <ul class="usp-lijst">
-          <li><span class="usp-nr">01</span><div><h3>Je eerste les is gratis</h3><p>Je zit nergens aan vast. Proef de sfeer en kijk of het bij je past.</p></div></li>
+          <li><span class="usp-nr">01</span><div><h3>Je eerste les is gratis</h3><p>Je zit nergens aan vast. Proef de sfeer en kijk of het bij je past. Na je aanvraag mailen we je de bevestiging.</p></div></li>
           <li><span class="usp-nr">02</span><div><h3>Ieder niveau welkom</h3><p>Van eerste training tot wedstrijdvechter: de trainer kijkt waar je staat.</p></div></li>
           <li><span class="usp-nr">03</span><div><h3>Daarna lid worden</h3><p>Abonnementen zijn maandelijks opzegbaar, zonder inschrijfgeld. Je lessen boek je in de Ling Ho Gym-app.</p></div></li>
           <li><span class="usp-nr">04</span><div><h3>Zo vind je ons</h3><p>Jamfabriek, loods D0.05, tegenover de Makro. Parkeer aan de Helftheuvelweg, direct voor de poort.</p></div></li>
