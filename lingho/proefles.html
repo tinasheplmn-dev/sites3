@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan je gratis proefles | Ling Ho Gym Den Bosch</title>
+  <meta name="description" content="Plan zelf je gratis proefles bij Ling Ho Gym in Den Bosch. Kies kickboksen, boksen, MMA, Girls Only, Power WOD of jeugd en een moment uit het echte rooster. Binnen een minuut geregeld.">
+  <meta property="og:title" content="Plan je gratis proefles | Ling Ho Gym Den Bosch">
+  <meta property="og:description" content="Kies je les en een moment uit het rooster, en je eerste training bij Ling Ho Gym staat vast. Gratis.">
+  <meta property="og:image" content="assets/img/gym-2-1280.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background: var(--navy-deep); }
+    .page-hero.kort { padding-bottom: 40px; }
+    .page-hero.kort h1 { font-size: clamp(52px, 8vw, 112px); }
+    .planner-sectie { padding-top: clamp(40px, 6vh, 64px); }
+
+    /* proeflesplanner (js/proefles.js): de kaart van contact, de gouden keuzes van het rooster */
+    .planner-raster { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+    .planner {
+      border: 1px solid var(--line-dark); border-radius: 5px; background: rgba(243, 239, 230, .04);
+      padding: clamp(20px, 2.6vw, 34px); display: grid; gap: 26px; min-width: 0; scroll-margin-top: 92px;
+    }
+    .planner-stappen { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .planner-stappen li {
+      display: grid; gap: 3px; padding: 10px 14px 11px; border-radius: 3px; border: 1.5px solid var(--line-dark);
+      font-family: var(--display); font-weight: 720; font-size: 19px; letter-spacing: .05em; text-transform: uppercase; line-height: 1.05;
+      color: rgba(243, 239, 230, .7); transition: background .22s var(--ease-smooth), color .22s, border-color .22s;
+    }
+    .planner-stappen li span { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .18em; color: var(--gold); }
+    .planner-stappen li.gedaan { border-color: rgba(227, 169, 60, .55); color: var(--bone); }
+    .planner-stappen li.actief { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+    .planner-stappen li.actief span { color: var(--navy-deep); }
+    .planner.is-klaar .planner-stappen { display: none; }
+    .planner-stap { display: grid; gap: 20px; min-width: 0; }
+    .planner [hidden] { display: none !important; }
+    .planner h2 { font-size: clamp(34px, 3.4vw, 50px); letter-spacing: .02em; }
+    .planner h3 { font-size: 24px; letter-spacing: .04em; margin-bottom: 12px; }
+    .planner .veld { margin-bottom: 0; }
+    .planner .form-rij { gap: 14px; }
+    .keuzeveld { border: 0; min-width: 0; display: grid; gap: 10px; }
+    .keuzeveld legend { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; padding: 0; }
+    .keuzes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .keuze, .moment { position: relative; display: block; }
+    .keuze input, .moment input { position: absolute; opacity: 0; pointer-events: none; }
+    .keuze > span {
+      display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 100%; min-height: 70px; padding: 12px 15px;
+      border: 1.5px solid var(--line-dark); border-radius: 3px; background: rgba(243, 239, 230, .03); cursor: pointer;
+      font-family: var(--display); font-weight: 720; font-size: 21px; letter-spacing: .05em; text-transform: uppercase; line-height: 1;
+      transition: background .22s var(--ease-smooth), border-color .22s, color .22s;
+    }
+    .keuze small { font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: .1em; text-transform: none; color: rgba(243, 239, 230, .6); line-height: 1.35; }
+    .keuze > span:hover, .moment > span:hover { border-color: var(--gold); }
+    .keuze input:checked + span { border-color: var(--gold); background: rgba(227, 169, 60, .12); color: var(--gold); }
+    .keuze input:checked + span small { color: rgba(243, 239, 230, .8); }
+    .keuze input:focus-visible + span, .moment input:focus-visible + span, .vink input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .les-uitleg { font-size: 15px; color: rgba(243, 239, 230, .8); max-width: 62ch; }
+    .momenten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .momenten .planner-melding { grid-column: 1 / -1; }
+    .moment > span {
+      display: grid; gap: 4px; align-content: center; min-height: 92px; padding: 12px 14px;
+      border: 1.5px solid var(--line-dark); border-radius: 3px; background: rgba(243, 239, 230, .03); cursor: pointer;
+      transition: background .22s var(--ease-smooth), border-color .22s, color .22s;
+    }
+    .moment-dag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    .moment-nr { font-family: var(--display); font-weight: 780; font-size: 30px; letter-spacing: .02em; text-transform: uppercase; line-height: .95; }
+    .moment-tijd { font-family: var(--mono); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: rgba(243, 239, 230, .8); }
+    .moment input:checked + span { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+    .moment input:checked + span .moment-dag, .moment input:checked + span .moment-tijd { color: var(--navy-deep); }
+    .planner-melding { border-left: 3px solid var(--gold); background: rgba(227, 169, 60, .1); padding: 12px 16px; font-size: 15px; font-weight: 600; }
+    .planner-melding[hidden] { display: none; }
+    .planner-melding.goed { border-left-color: #3ec97e; background: rgba(62, 201, 126, .1); }
+    .planner-knoppen, .klaar-acties { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .planner .btn svg { width: 18px; height: 18px; flex: none; }
+    .planner-klein { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: rgba(243, 239, 230, .58); }
+    .samenvatting { display: grid; border-top: 1px solid var(--line-dark); }
+    .samenvatting div { display: grid; grid-template-columns: 11rem 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line-dark); }
+    .samenvatting dt { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); padding-top: 3px; }
+    .samenvatting dd { font-weight: 600; }
+    .vink { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; font-size: 15.5px; cursor: pointer; }
+    .vink input { width: 22px; height: 22px; flex: none; margin-top: 1px; accent-color: var(--gold); }
+
+    /* eindkaart: een fight-night-ticket */
+    .ticket { display: grid; grid-template-columns: auto 1fr; border: 1.5px solid var(--gold); border-radius: 5px; overflow: clip; background: linear-gradient(120deg, rgba(227, 169, 60, .14), rgba(243, 239, 230, .03) 60%); }
+    .ticket-datum {
+      display: grid; align-content: center; justify-items: center; gap: 4px; min-width: 9.5rem; padding: 22px 24px;
+      background: var(--gold); color: var(--navy-deep); font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; line-height: 1;
+    }
+    .ticket-datum strong { font-family: var(--display); font-weight: 820; font-size: 84px; line-height: .82; letter-spacing: 0; }
+    .ticket-info { padding: 22px 26px; display: grid; gap: 10px; align-content: center; min-width: 0; }
+    .ticket-label { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); display: inline-flex; gap: 8px; align-items: center; }
+    .ticket-label::before { content: '★'; font-size: 10px; }
+    .ticket h2 { font-size: clamp(32px, 3.2vw, 46px); }
+    .ticket-regels { list-style: none; display: grid; gap: 4px; font-size: 15px; color: rgba(243, 239, 230, .85); }
+    .ticket-regels li { padding-left: 22px; position: relative; }
+    .ticket-regels li::before { content: '★'; position: absolute; left: 0; top: 2px; color: var(--gold); font-size: 11px; }
+    .verplaats { display: grid; gap: 12px; padding: 18px; border: 1px dashed rgba(227, 169, 60, .5); border-radius: 4px; }
+    .verplaats[hidden] { display: none; }
+    .verplaats h3 { margin: 0; }
+    .klaar-blok { border-top: 1px solid var(--line-dark); padding-top: 20px; }
+    .meenemen { list-style: none; display: grid; gap: 7px; font-size: 15px; color: rgba(243, 239, 230, .85); }
+    .meenemen li { padding-left: 22px; position: relative; }
+    .meenemen li::before { content: '★'; position: absolute; left: 0; top: 2px; color: var(--gold); font-size: 11px; }
+    .mails { list-style: none; display: grid; gap: 8px; }
+    .mails details { border: 1px solid var(--line-dark); border-radius: 4px; background: rgba(243, 239, 230, .03); }
+    .mails summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 56px; font-weight: 600; }
+    .mails summary::-webkit-details-marker { display: none; }
+    .mails summary::after { content: '+'; margin-left: auto; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; color: var(--gold); transition: transform .25s var(--ease-smooth); }
+    .mails details[open] summary::after { transform: rotate(45deg); }
+    .mail-moment { flex: none; min-width: 7.4rem; padding: 4px 10px; border: 1px solid var(--gold); border-radius: 20px; text-align: center; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+    .mail-onderwerp { min-width: 0; }
+    .mail-tekst { display: grid; gap: 10px; margin: 0 16px 16px; padding: 16px 18px; border-radius: 3px; background: var(--bone); color: var(--ink); font-size: 15px; }
+    .mail-knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mail-knoppen span { padding: 5px 14px; border-radius: 3px; background: var(--navy); color: var(--bone); font-family: var(--display); font-weight: 720; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+    .demo-noot { padding-top: 16px; border-top: 1px solid var(--line-dark); font-family: var(--mono); font-size: 11px; letter-spacing: .06em; line-height: 1.6; color: rgba(243, 239, 230, .55); }
+    .planner-zij { position: sticky; top: 100px; display: grid; gap: 22px; min-width: 0; }
+    .planner-zij .usp-lijst { margin-top: 0; }
+    .planner-zij .usp-lijst h3 { font-size: 22px; }
+    .planner-zij .usp-lijst p { font-size: 14.5px; }
+    .planner-zij .info-kaart .btn { margin-top: 14px; font-size: 16px; padding: 11px 20px 12px; }
+
+    @media (max-width: 1020px) {
+      .planner-raster { grid-template-columns: 1fr; }
+      .planner-zij { position: static; }
+    }
+    @media (max-width: 640px) {
+      .planner { padding: 18px 16px 20px; gap: 22px; }
+      .planner-stappen li { padding: 8px 9px 9px; font-size: 16px; }
+      .planner-stappen li span { font-size: 9.5px; letter-spacing: .12em; }
+      .keuzes, .momenten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .keuzes.drie { grid-template-columns: 1fr; }
+      .keuzes.drie .keuze > span { min-height: 54px; }
+      .keuze > span { font-size: 19px; padding: 11px 12px; }
+      .moment > span { min-height: 84px; }
+      .samenvatting div { grid-template-columns: 1fr; gap: 2px; }
+      .ticket { grid-template-columns: 1fr; }
+      .ticket-datum { grid-auto-flow: column; justify-content: start; align-items: end; gap: 12px; padding: 16px 20px; }
+      .ticket-datum strong { font-size: 60px; }
+      .ticket-info { padding: 18px 20px; }
+      .planner-knoppen .btn, .klaar-acties .btn { width: 100%; }
+      .mail-moment { min-width: 0; }
+    }
+  </style>
+</head>
+<body class="dark">
+
+<header class="site-header">
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a class="brand" href="index.html" aria-label="Ling Ho Gym, naar home">
+      <img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" width="46" height="46">
+      <span><span class="brand-name">Ling Ho Gym</span><span class="brand-sub">Thai · Kick · Boxing</span></span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Menu openen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li class="nav-sluit"><button class="nav-toggle" aria-label="Menu sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></li>
+      <li><a href="lessen.html">Lessen</a></li>
+      <li><a href="lesrooster.html">Lesrooster</a></li>
+      <li><a href="prijzen.html">Prijzen</a></li>
+      <li><a href="trainers.html">Trainers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="btn btn-gold" href="proefles.html" aria-current="page">Gratis proefles</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="dark" style="position:relative">
+  <div class="spot" aria-hidden="true"></div>
+
+  <section class="page-hero kort">
+    <div class="wrap">
+      <p class="kicker reveal">Je eerste les is gratis</p>
+      <h1 class="reveal">Plan je <span style="color:var(--gold)">proefles</span></h1>
+      <p class="lede reveal">Kies je les en een moment uit het rooster, en je eerste training staat vast. Geen account, geen wachtwoord. Je naam en mailadres zijn genoeg.</p>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ropes" style="color:var(--bone)" aria-hidden="true"><span></span><span></span><span></span></div></div>
+
+  <section class="section planner-sectie" aria-label="Proeflesplanner">
+    <div class="wrap planner-raster">
+      <div class="planner" id="planner" data-planner data-adres="Helftheuvelweg 11, 5222 AV 's-Hertogenbosch" data-telnr="06 43 96 15 16" data-mail="info@linghogym.com">
+        <ol class="planner-stappen" aria-label="Stappen van de planner">
+          <li class="actief" data-stapknop="1"><span>Stap 1</span>Wie komt er</li>
+          <li data-stapknop="2"><span>Stap 2</span>Les en moment</li>
+          <li data-stapknop="3"><span>Stap 3</span>Bevestigen</li>
+        </ol>
+        <noscript><p class="planner-melding">De planner heeft JavaScript nodig. Bel of app 06 43 96 15 16, dan plannen we je proefles samen.</p></noscript>
+
+        <form class="planner-stap" data-stap="1" novalidate>
+          <h2>Wie komt er trainen?</h2>
+          <div class="form-rij">
+            <div class="veld"><label for="p-naam">Voornaam</label><input id="p-naam" name="naam" type="text" autocomplete="given-name" required placeholder="Je voornaam"></div>
+            <div class="veld"><label for="p-mail">E-mailadres</label><input id="p-mail" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="jij@voorbeeld.nl"></div>
+          </div>
+          <fieldset class="keuzeveld"><legend>Heb je al eens gevochten?</legend><div class="keuzes drie">
+            <label class="keuze"><input type="radio" name="ervaring" value="Nog nooit getraind" checked><span>Nog nooit<small>De trainer begint bij de basis</small></span></label>
+            <label class="keuze"><input type="radio" name="ervaring" value="Een beetje ervaring"><span>Een beetje<small>Ooit eens getraind</small></span></label>
+            <label class="keuze"><input type="radio" name="ervaring" value="Veel ervaring"><span>Ja, vaak<small>Ik ken het klappen</small></span></label>
+          </div></fieldset>
+          <p class="planner-melding" data-melding role="alert" hidden></p>
+          <div class="planner-knoppen"><button class="btn btn-gold" type="submit">Kies je les en moment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          <p class="planner-klein">★ Je gegevens gebruiken we alleen voor je proefles.</p>
+        </form>
+
+        <form class="planner-stap" data-stap="2" novalidate hidden>
+          <h2>Welke les wil je proberen?</h2>
+          <fieldset class="keuzeveld"><legend>Kies je les</legend><div class="keuzes">
+            <label class="keuze"><input type="radio" name="les" value="Kickboksen" checked><span>Kickboksen<small>V.a. 14 jaar · geen sparren</small></span></label>
+            <label class="keuze"><input type="radio" name="les" value="Boksen"><span>Boksen<small>Ma, wo en vr</small></span></label>
+            <label class="keuze"><input type="radio" name="les" value="MMA"><span>MMA<small>Ieder niveau</small></span></label>
+            <label class="keuze"><input type="radio" name="les" value="Girls Only"><span>Girls Only<small>Kickboksen · dames-trainers</small></span></label>
+            <label class="keuze"><input type="radio" name="les" value="Power WOD"><span>Power WOD<small>Kracht · alle niveaus</small></span></label>
+            <label class="keuze"><input type="radio" name="les" value="Jeugd"><span>Jeugd 8–17<small>Ma, wo, do en vr</small></span></label>
+          </div></fieldset>
+          <fieldset class="keuzeveld"><legend>Kies een moment in de komende twee weken</legend><p class="les-uitleg" data-lesuitleg aria-live="polite"></p><div class="momenten" data-momenten></div></fieldset>
+          <p class="planner-melding" data-melding role="alert" hidden></p>
+          <div class="planner-knoppen"><button class="btn btn-ghost" type="button" data-terug="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button><button class="btn btn-gold" type="submit">Controleer je proefles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </form>
+
+        <form class="planner-stap" data-stap="3" novalidate hidden>
+          <h2>Klopt alles?</h2>
+          <dl class="samenvatting" data-samenvatting></dl>
+          <label class="vink"><input type="checkbox" name="akkoord"><span>Ik ben gezond genoeg om te sporten en meld blessures vooraf bij de trainer</span></label>
+          <p class="planner-melding" data-melding role="alert" hidden></p>
+          <div class="planner-knoppen"><button class="btn btn-ghost" type="button" data-terug="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Terug</button><button class="btn btn-gold" type="submit">Bevestig mijn proefles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </form>
+
+        <div class="planner-stap planner-klaar" data-stap="klaar" hidden>
+          <div class="ticket">
+            <div class="ticket-datum"><span data-k-weekdag>dag</span><strong data-k-dagnr>00</strong><span data-k-maand>maand</span></div>
+            <div class="ticket-info">
+              <p class="ticket-label" data-k-label>Je gratis proefles staat</p>
+              <h2 data-k-titel>Tot op de mat</h2>
+              <ul class="ticket-regels">
+                <li data-k-tijd>Tijd</li>
+                <li>Helftheuvelweg 11, Jamfabriek loods D0.05</li>
+                <li data-k-wie>Voor jou</li>
+              </ul>
+            </div>
+          </div>
+          <p class="planner-melding goed" data-k-melding role="status" hidden></p>
+          <div class="klaar-acties">
+            <button class="btn btn-gold" type="button" data-agenda>Zet in mijn agenda</button>
+            <a class="btn btn-ghost" href="https://maps.google.com/?q=Helftheuvelweg+11,+5222AV+'s-Hertogenbosch" target="_blank" rel="noopener">Route ↗</a>
+            <button class="btn btn-ghost" type="button" data-verplaats>Verplaats</button>
+            <button class="btn btn-ghost" type="button" data-annuleer><span>Annuleer</span></button>
+          </div>
+          <div class="verplaats" data-verplaatspaneel hidden>
+            <h3>Kies een nieuw moment</h3>
+            <div class="momenten" data-momenten-verplaats></div>
+            <p class="planner-klein">★ Verplaatsen kan tot twee uur voor de les.</p>
+          </div>
+          <div class="klaar-blok">
+            <h3>Dit neem je mee</h3>
+            <ul class="meenemen"><li>Sportkleding waarin je goed kunt bewegen</li><li>Een bidon water en een handdoek</li><li>Eigen handschoenen of scheenbeschermers? Neem ze mee</li><li>Kom tien minuten eerder, dan maak je kennis met de trainer</li></ul>
+          </div>
+          <div class="klaar-blok">
+            <h3>Deze mails krijg je vanzelf</h3>
+            <ol class="mails" data-mails></ol>
+          </div>
+          <div class="klaar-blok">
+            <h3>Vraag aan de trainer?</h3>
+            <div class="klaar-acties">
+              <a class="btn btn-ghost" href="tel:+31643961516">Bel 06 43 96 15 16</a>
+              <a class="btn btn-ghost" href="https://wa.me/31643961516?text=Hoi%20Ling%20Ho%20Gym!%20Ik%20heb%20een%20vraag%20over%20mijn%20proefles." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-ghost" data-k-maillink href="mailto:info@linghogym.com">Mail</a>
+            </div>
+          </div>
+        </div>
+        <p class="demo-noot">★ Voorbeeld: deze planner verstuurt nog geen mails en bewaart je gegevens alleen op dit apparaat. De lessen en tijden komen uit het echte rooster.</p>
+      </div>
+
+      <aside class="planner-zij reveal" style="--rd:.1s">
+        <ul class="usp-lijst">
+          <li><span class="usp-nr">01</span><div><h3>Je eerste les is gratis</h3><p>Je zit nergens aan vast. Proef de sfeer en kijk of het bij je past.</p></div></li>
+          <li><span class="usp-nr">02</span><div><h3>Ieder niveau welkom</h3><p>Van eerste training tot wedstrijdvechter: de trainer kijkt waar je staat.</p></div></li>
+          <li><span class="usp-nr">03</span><div><h3>Daarna lid worden</h3><p>Abonnementen zijn maandelijks opzegbaar, zonder inschrijfgeld. Je lessen boek je in de Ling Ho Gym-app.</p></div></li>
+          <li><span class="usp-nr">04</span><div><h3>Zo vind je ons</h3><p>Jamfabriek, loods D0.05, tegenover de Makro. Parkeer aan de Helftheuvelweg, direct voor de poort.</p></div></li>
+        </ul>
+        <div class="info-kaart">
+          <h3>Kids van 3 tot 7?</h3>
+          <p>Worstelen kids (3–7 jaar) en kickboksen kids (4–7 jaar) plannen we samen met je in. App ons, dan zoeken we de juiste groep.</p>
+          <a class="btn btn-ghost" href="https://wa.me/31643961516?text=Hoi%20Ling%20Ho%20Gym!%20Ik%20wil%20graag%20een%20proefles%20voor%20mijn%20kind%20plannen." target="_blank" rel="noopener">App ons</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:1px solid var(--line-dark)">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-merk"><img src="assets/img/lh-logo-160.png" alt="Ling Ho Gym logo" loading="lazy" width="74" height="74">
+          <div><strong style="font-family:var(--display);font-size:22px;letter-spacing:.05em;text-transform:uppercase">Ling Ho Gym</strong>
+          <p style="font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--gold)">THAI · KICK · BOXING</p></div>
+        </div>
+        <p style="margin-top:16px">De gezelligste vechtsportschool van Den Bosch. Sinds 1986, opgericht door oud-wereldkampioen John de Ling.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="lessen.html">Lessen</a></li>
+          <li><a href="lesrooster.html">Lesrooster</a></li>
+          <li><a href="prijzen.html">Prijzen</a></li>
+          <li><a href="trainers.html">Trainers</a></li>
+          <li><a href="contact.html">Contact &amp; proefles</a></li>
+          <li><a href="https://www.linghogym.com/webshop" target="_blank" rel="noopener">Webshop ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=Helftheuvelweg+11,+5222AV+'s-Hertogenbosch" target="_blank" rel="noopener">Helftheuvelweg 11<br>5222 AV 's-Hertogenbosch</a></li>
+          <li><a href="tel:+31643961516">06 43 96 15 16</a></li>
+          <li><a href="mailto:info@linghogym.com">info@linghogym.com</a></li>
+          <li><a href="https://www.instagram.com/teamlingho/" target="_blank" rel="noopener">Instagram @teamlingho</a></li>
+          <li><a href="https://www.facebook.com/linghogym" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Openingstijden</h4>
+        <table class="uren-tabel">
+          <tr data-dag="1"><td>Ma</td><td>09:00–11:00 · 16:00–22:00</td></tr>
+          <tr data-dag="2"><td>Di</td><td>09:00–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="3"><td>Wo</td><td>06:30–11:00 · 14:00–22:00</td></tr>
+          <tr data-dag="4"><td>Do</td><td>06:30–11:00 · 16:30–22:00</td></tr>
+          <tr data-dag="5"><td>Vr</td><td>07:00–11:00 · 16:30–20:00</td></tr>
+          <tr data-dag="6"><td>Za</td><td>09:00–13:00</td></tr>
+          <tr data-dag="0"><td>Zo</td><td>09:00–13:00</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-onder">
+      <span>© 2026 Ling Ho Gym · Helftheuvelweg 11, 's-Hertogenbosch</span>
+      <span>With fighting spirit ★</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/31643961516?text=Hoi%20Ling%20Ho%20Gym!%20Ik%20wil%20graag%20een%20gratis%20proefles%20boeken." target="_blank" rel="noopener" aria-label="WhatsApp Ling Ho Gym">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.2c1.9 1 3.9 1.5 4.7 1.5 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.7c-.3.8-1.5 1.5-2.4 1.7-.6.1-1.4.2-4.1-.9-3.4-1.4-5.6-4.9-5.8-5.1-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4.9-.4h.6c.2 0 .5-.1.7.6.3.8.9 2.6 1 2.8.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.8 1.7 3.2 1.9.4.2.6.2.8-.1.2-.2 1-1.1 1.2-1.5.3-.4.5-.3.9-.2.4.1 2.1 1 2.5 1.2.4.2.6.3.7.5.1.1.1.9-.2 1.6z"/></svg>
+</a>
+
+<script src="js/main.js" defer></script>
+<script src="js/rooster.js" defer></script>
+<!-- De lessen van de planner: de tijden haalt js/proefles.js uit het weekrooster (js/rooster.js), op de lesnaam -->
+<script>window.PLANNER = {
+  sleutel: 'lingho-proefles', club: 'Ling Ho Gym', standaard: 'Kickboksen',
+  lessen: {
+    'Kickboksen': { naam: 'Kickboksen', rooster: ['Kickboksen'], uitleg: 'Kickboksen vanaf 14 jaar, voor mannen en vrouwen. Veel techniek, en elke training eindigt met een trappend of stotend toetje. In deze les wordt niet gespard.' },
+    'Boksen': { naam: 'Boksen', rooster: ['Boksen'], uitleg: 'Alles draait om het stoten: voetenwerk, ontwijken en verdedigen. Je werkt op elkaars handschoenen en dekking; sparren hoort bij de boksles.' },
+    'MMA': { naam: 'MMA', rooster: ['MMA'], uitleg: 'Worstelen, kickboksen en boksen komen samen, met de focus op grondwerk en aan het eind een paar rondes sparren. Complexe sport, gemoedelijke sfeer, voor ieder niveau.' },
+    'Girls Only': { naam: 'Girls Only Kickboksen', rooster: ['Girls Only Kickboksen'], uitleg: 'Kickboksen voor vrouwen vanaf 14 jaar, altijd gegeven door dames-trainers. Samen werken aan conditie en kracht.' },
+    'Power WOD': { naam: 'Power WOD', rooster: ['Power WOD'], uitleg: 'Een pittige work-out met de focus op kracht. Elke dag een nieuwe samenstelling van oefeningen, en je leert veilig trainen. Voor alle niveaus.' },
+    'Jeugd': { naam: 'Jeugd 8–17 jaar', rooster: ['Jeugd 8–17 jr'], uitleg: 'Voor jongens en meiden van 8 tot en met 17 jaar. Spelenderwijs techniek leren, met discipline en zelfvertrouwen als bonus.' }
+  }
+};</script>
+<script src="js/proefles.js" defer></script>
+</body>
+</html>
