@@ -128,8 +128,10 @@
     var fout = vlies.querySelector('[data-optie-fout]');
     fout.hidden = true;
     vlies.querySelector('[data-optie-groepen]').innerHTML = item.opties.map(function (g, gi) {
-      var enkel = (g.max || 1) <= 1;
-      var noot = g.verplicht ? 'kies er één' : (enkel ? 'niet verplicht' : 'mag meer dan één');
+      /* één losse, niet-verplichte extra (bijv. het ijs): een vinkje dat ook weer uit kan */
+      var los = !g.verplicht && g.keuzes.length === 1;
+      var enkel = (g.max || 1) <= 1 && !los;
+      var noot = g.verplicht ? 'kies er één' : (enkel || los ? 'niet verplicht' : 'mag meer dan één');
       return '<fieldset class="optie-groep"><h4><legend style="display:contents">' + esc(g.groep) + '</legend> <small>' + noot + '</small></h4>' +
         g.keuzes.map(function (kz, ki) {
           var type = enkel ? 'radio' : 'checkbox';
