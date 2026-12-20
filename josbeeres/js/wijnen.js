@@ -53,7 +53,7 @@
   var STEMPEL = '<svg class="stempel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#8b181b"/><circle cx="50" cy="50" r="36" fill="#fffdf9"/><path d="M36 51l9 9 19-20" fill="none" stroke="#d9962c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text font-family="Albert Sans, sans-serif" font-size="9.5" font-weight="700" fill="#fff" letter-spacing="1.6"><textPath href="#stempelpad" startOffset="2%">GEPROEFD DOOR JOS · SINDS 1879 ·</textPath></text></svg>';
   function ik(id) { return '<svg class="ikoon" aria-hidden="true"><use href="' + prefix + 'assets/iconen.svg#' + id + '"/></svg>'; }
   function kaart(p) {
-    var beeld = p.f ? '<img src="' + prefix + 'assets/img/producten/' + p.id + '.webp" alt="' + esc(p.n) + '" loading="lazy" width="520" height="904">' : '<div>' + ik('i-fles') + 'Foto volgt</div>';
+    var beeld = p.f ? '<img src="' + (p.fu || prefix + 'assets/img/producten/' + p.id + '.webp') + '" alt="' + esc(p.n) + '" loading="lazy" width="520" height="904">' : '<div>' + ik('i-fles') + 'Foto volgt</div>';
     var labels = (p.aanb ? '<span class="label">Aanbieding</span>' : '') + (p.nieuw ? '<span class="label nieuw">Nieuw</span>' : '') + (p.bio ? '<span class="label bio">Bio</span>' : '');
     var m = /^([\d.,]+)\/10/.exec(p.rt || '');
     var sc = m ? '<span class="score">' + ik('i-tp') + String(Math.round(parseFloat(m[1].replace(',', '.')) * 10) / 10).replace('.', ',') + '</span>' : '';
